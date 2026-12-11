@@ -1,0 +1,65 @@
+{
+  "packages": [
+    {
+      "id": "paket-01",
+      "title": "Paket 01",
+      "status": "active",
+      "current": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "ruleVersion": "panrb-674-2026-v1",
+          "files": [
+            "data/paket-01-twk.json",
+            "data/paket-01-tiu.json",
+            "data/paket-01-tkp.json"
+          ]
+        }
+      }
+    },
+    {
+      "id": "paket-02",
+      "title": "Paket 02",
+      "status": "unavailable"
+    },
+    {
+      "id": "paket-03",
+      "title": "Paket 03",
+      "status": "unavailable"
+    },
+    {
+      "id": "paket-04",
+      "title": "Paket 04",
+      "status": "unavailable"
+    },
+    {
+      "id": "paket-05",
+      "title": "Paket 05",
+      "status": "unavailable"
+    },
+    {
+      "id": "paket-06",
+      "title": "Paket 06",
+      "status": "unavailable"
+    },
+    {
+      "id": "paket-07",
+      "title": "Paket 07",
+      "status": "unavailable"
+    },
+    {
+      "id": "paket-08",
+      "title": "Paket 08",
+      "status": "unavailable"
+    },
+    {
+      "id": "paket-09",
+      "title": "Paket 09",
+      "status": "unavailable"
+    },
+    {
+      "id": "paket-10",
+      "title": "Paket 10",
+      "status": "unavailable"
+    }
+  ]
+}
