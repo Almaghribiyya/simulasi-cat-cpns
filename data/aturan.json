@@ -1,0 +1,84 @@
+{
+  "current": "panrb-674-2026-v1",
+  "versions": {
+    "panrb-674-2026-v1": {
+      "title": "Kepmen PANRB Nomor 674 Tahun 2026",
+      "effective": "2026-11-19",
+      "checked": "2026-12-11",
+      "status": "JDIH PANRB mencatat dokumen ini berstatus berlaku. Penelusuran kanal resmi tidak menemukan perubahan atas ketentuan SKD yang digunakan di simulasi ini.",
+      "durationMinutes": 100,
+      "questionCount": 110,
+      "maxScore": 550,
+      "correctPoints": 5,
+      "blankPoints": 0,
+      "subtests": {
+        "TWK": {
+          "name": "Tes Wawasan Kebangsaan",
+          "count": 30,
+          "threshold": 65,
+          "topics": {
+            "Nasionalisme": 6,
+            "Integritas": 6,
+            "Bela negara": 6,
+            "Empat konsensus kebangsaan": 6,
+            "Bahasa Indonesia": 6
+          },
+          "max": 150,
+          "scoring": "keyed"
+        },
+        "TIU": {
+          "name": "Tes Intelegensia Umum",
+          "count": 35,
+          "threshold": 80,
+          "topics": {
+            "Silogisme": 4,
+            "Penalaran induktif": 4,
+            "Analitis": 3,
+            "Berhitung": 3,
+            "Deret angka": 4,
+            "Perbandingan kuantitatif": 3,
+            "Soal cerita": 4,
+            "Serial": 3,
+            "Analogi gambar": 3,
+            "Penalaran matriks": 4
+          },
+          "max": 175,
+          "scoring": "keyed"
+        },
+        "TKP": {
+          "name": "Tes Karakteristik Pribadi",
+          "count": 45,
+          "threshold": 166,
+          "topics": {
+            "Pelayanan publik": 8,
+            "Jejaring kerja": 7,
+            "Sosial budaya": 7,
+            "Adaptasi terhadap perkembangan teknologi informasi dan komunikasi": 8,
+            "Profesionalisme": 8,
+            "Anti radikalisme": 7
+          },
+          "max": 225,
+          "scoring": "weighted"
+        }
+      },
+      "sources": [
+        {
+          "label": "Status di JDIH PANRB",
+          "url": "https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-674-tahun-2026-tentang-2140"
+        },
+        {
+          "label": "Ketentuan SKD · Lampiran I F",
+          "url": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=15"
+        },
+        {
+          "label": "Ambang kebutuhan umum · Lampiran II B",
+          "url": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=23"
+        },
+        {
+          "label": "Pembanding · Kepmen PANRB 321/2024",
+          "url": "https://data-jdih.menpan.go.id/dokumen/2024kepmenpanrb321.pdf"
+        }
+      ]
+    }
+  }
+}
