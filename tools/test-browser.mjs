@@ -5,12 +5,72 @@ import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
 
 const [browser, ...flags] = process.argv.slice(2);
 if (!browser) throw new Error("Jalankan dengan path Chrome atau Chromium sebagai argumen pertama.");
-const preview = flags.includes("--draft");
-const imageDir = flags.find((flag) => flag.startsWith("--images="))?.slice("--images=".length);
+const { values: args } = parseArgs({ args: flags, options: {
+  paket: { type: "string", default: "paket-01" },
+  draft: { type: "boolean" },
+  fixture: { type: "boolean" },
+  images: { type: "string" },
+} });
+const imageDir = args.images;
 const root = fileURLToPath(new URL("../", import.meta.url));
+const readJSON = async path => JSON.parse(await readFile(join(root, path), "utf8"));
+const originalCatalog = await readJSON("data/paket.json");
+const catalog = structuredClone(originalCatalog);
+const rules = await readJSON("data/aturan.json");
+const overrides = {};
+const selectedEntry = catalog.packages.find(entry => entry.id === args.paket);
+const oldEntry = catalog.packages.find(entry => entry.id === "paket-01");
+
+async function fixtureRelease(entry, version) {
+  const old = oldEntry.versions[originalCatalog.packages.find(item => item.id === oldEntry.id).current];
+  const files = [];
+  for (const [index, path] of old.files.entries()) {
+    const file = await readJSON(path);
+    file.packageId = entry.id;
+    file.version = version;
+    for (const question of file.questions) question.id = `${entry.id}-uji-${question.id}`;
+    file.questions.sort((a, b) => Number(Boolean(b.asset)) - Number(Boolean(a.asset)));
+    const fixturePath = `data/uji-${entry.id}-${version}-${index}.json`;
+    overrides["/" + fixturePath] = file;
+    files.push(fixturePath);
+  }
+  return { files, ruleVersion: old.ruleVersion };
+}
+
+if (args.fixture) {
+  assert.ok(args.draft && selectedEntry?.status === "unavailable",
+    `Data uji memerlukan --draft dan slot kosong: ${args.paket}`);
+  const version = "0.1.0";
+  selectedEntry.title = `Draf uji ${args.paket}`;
+  selectedEntry.status = "draft";
+  selectedEntry.current = version;
+  selectedEntry.versions = { [version]: await fixtureRelease(selectedEntry, version) };
+}
+assert.equal(selectedEntry?.status, args.draft ? "draft" : "active",
+  `Paket target harus ${args.draft ? "berstatus draf" : "aktif"}: ${args.paket}`);
+if (args.draft) {
+  selectedEntry.status = "active";
+  overrides["/data/paket.json"] = catalog;
+}
+const release = selectedEntry.versions?.[selectedEntry.current];
+const rule = rules.versions[release?.ruleVersion];
+assert.ok(rule && release.files?.length, `Manifest atau bank soal belum tersedia: ${args.paket}`);
+const questions = (await Promise.all(release.files.map(path => overrides["/" + path] ?? readJSON(path))))
+  .flatMap(file => file.questions);
+assert.equal(questions.length, rule.questionCount, `Bank soal belum lengkap: ${args.paket}`);
+const count = questions.length;
+const title = selectedEntry.title;
+const questionHeading = number => `Soal ${number} dari ${count}`;
+const keyed = questions[0];
+const picked = keyed.correctId ?? Object.keys(keyed.weights).find(id => keyed.weights[id] === 5);
+const alternate = keyed.options.find(option => option.id !== picked).id;
+const radio = id => `input[value="${id}"]`;
+const figuralNumbers = questions.flatMap((question, index) => question.asset ? [index + 1] : []);
+const weighted = questions.flatMap((question, index) => question.weights ? [{ question, number: index + 1 }] : []);
 const profile = await mkdtemp(join(tmpdir(), "cat-skd-browser-"));
 const events = [];
 const sockets = [];
@@ -30,12 +90,12 @@ from pathlib import Path
 root = Path(sys.argv[1])
 class Handler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
-        if sys.argv[2] == "draft" and self.path == "/data/paket.json":
-            catalog = json.loads((root / "data/paket.json").read_text(encoding="utf-8"))
-            catalog["packages"][0]["status"] = "active"
-            body = json.dumps(catalog).encode()
+        overrides = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+        if self.path in overrides:
+            body = json.dumps(overrides[self.path]).encode()
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
+            self.send_header("Cache-Control", "no-store")
             self.end_headers()
             self.wfile.write(body)
             return
@@ -64,7 +124,7 @@ class Tab {
     const tab = new Tab(ws, page.id);
     await tab.send("Page.enable");
     await tab.send("Network.enable");
-    await tab.send("Emulation.setDeviceMetricsOverride", { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
+    await tab.send("Emulation.setDeviceMetricsOverride", { width: 1366, height: 768, deviceScaleFactor: 1, mobile: false });
     return tab;
   }
 
@@ -133,6 +193,12 @@ class Tab {
     await this.until((content) => document.querySelector("h1")?.textContent.includes(content), text, text);
   }
 
+  async key(key, code, windowsVirtualKeyCode) {
+    for (const type of ["keyDown", "keyUp"]) {
+      await this.send("Input.dispatchKeyEvent", { type, key, code, windowsVirtualKeyCode });
+    }
+  }
+
   async image(name, full = false) {
     if (!imageDir) return;
     const size = full ? { captureBeyondViewport: true, clip: await this.run(() => ({
@@ -150,7 +216,7 @@ const session = () => JSON.parse(localStorage.getItem("cat-skd-cpns:percobaan:v1
 const jump = async (tab, n) => {
   const number = `[aria-label^="Soal ${n},"]`;
   await tab.click(number);
-  await tab.heading(`Soal ${n} dari 110`);
+  await tab.heading(questionHeading(n));
 };
 const goHome = async tab => {
   await tab.click("nav a[href='#beranda']");
@@ -159,7 +225,9 @@ const goHome = async tab => {
 
 try {
   const portFile = join(profile, "python-port");
-  server = spawn("py", ["-3", "-u", "-c", serverCode, root, preview ? "draft" : "active", portFile],
+  const overlay = join(profile, "overlay.json");
+  await writeFile(overlay, JSON.stringify(overrides));
+  server = spawn("py", ["-3", "-u", "-c", serverCode, root, overlay, portFile],
     { stdio: "ignore", windowsHide: true });
   await waitFor(async () => {
     const address = await readFile(portFile, "utf8").catch(() => "");
@@ -183,41 +251,85 @@ try {
   let tab = await Tab.open(port);
   await tab.send("Page.navigate", { url: base });
   await tab.heading("CAT SKD CPNS 2026");
-  assert.equal(await tab.run(() => document.querySelectorAll(".catalog li").length), 10);
+  assert.equal(await tab.run(() => document.querySelectorAll(".catalog li").length), catalog.packages.length);
   assert.equal(await tab.run(() => [...document.querySelectorAll(".catalog li span")]
-    .filter(node => node.textContent === "Belum tersedia").length), 9);
+    .filter(node => node.textContent === "Belum tersedia").length), catalog.packages.filter(entry => entry.status !== "active").length);
   await tab.image("beranda");
-  await tab.clickText("Lihat petunjuk");
-  await tab.heading("Paket 01");
+  await tab.click(`.catalog a[href="#paket/${args.paket}"]`);
+  await tab.heading(title);
   assert.equal((await tab.run(records)).length, 0);
   await tab.clickText("Mulai simulasi");
-  await tab.heading("Soal 1 dari 110");
-  assert.equal(await tab.run(() => document.querySelectorAll(".number").length), 110);
+  await tab.heading(questionHeading(1));
+  assert.equal(await tab.run(() => document.querySelectorAll(".number").length), count);
   assert.equal(await tab.run(() => document.querySelector("#review-list")), null);
   const started = await tab.run(session);
   const examUrl = await tab.run(() => location.href);
-  assert.equal(started.deadline - started.startedAt, 6_000_000);
-  await tab.click("input[data-focus='o1']");
-  await tab.until(() => /tersimpan/.test(document.querySelector(".response-status")?.textContent), "jawaban disimpan");
-  await tab.click("input[data-focus='o2']");
-  await tab.until(() => document.querySelector(".selected input")?.value === "o2", "ubah pilihan");
+  assert.equal(started.packageId, args.paket);
+  assert.equal(started.packageVersion, selectedEntry.current);
+  assert.equal(started.ruleVersion, release.ruleVersion);
+  assert.equal(started.deadline - started.startedAt, rule.durationMinutes * 60_000);
+  assert.ok(await tab.run(() => document.querySelector("#timer").getBoundingClientRect().bottom <= innerHeight));
+  await tab.clickText("Ke soal ditandai berikutnya");
+  await tab.until(() => document.querySelector("#attention-status").textContent === "Tidak ada soal ditandai.", "tanpa penanda");
+  await tab.run((id) => {
+    const save = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key.startsWith("cat-skd-cpns:percobaan:")) {
+        Storage.prototype.setItem = save;
+        throw new Error("Gangguan penyimpanan uji");
+      }
+      return save.call(this, key, value);
+    };
+    document.querySelector(`input[value="${id}"]`).click();
+  }, picked);
+  await tab.until(() => document.querySelector(".response-status[role=alert]")?.textContent.includes("Gangguan penyimpanan uji"),
+    "galat simpan terlihat di soal");
+  assert.deepEqual((await tab.run(session)).answers, {});
+  await tab.run((id) => document.querySelector(`input[value="${id}"]`).focus(), picked);
+  await tab.key(" ", "Space", 32);
+  await tab.until(id => document.querySelector(".selected input")?.value === id &&
+    document.activeElement.value === id, "jawaban keyboard tersimpan dan fokus pulih", picked);
+  await tab.click(radio(alternate));
+  await tab.until(id => document.querySelector(".selected input")?.value === id, "ubah pilihan", alternate);
   await tab.clickText("Hapus pilihan");
   await tab.until(() => document.querySelector(".response-status")?.textContent === "Belum dijawab.", "hapus pilihan");
-  await tab.click("input[data-focus='o1']");
-  await tab.until(() => document.querySelector(".selected input")?.value === "o1", "pilih ulang");
-  await jump(tab, 2);
-  await tab.clickText("◇ Tandai ragu-ragu");
+  await tab.run(id => {
+    const lock = navigator.locks.request.bind(navigator.locks);
+    navigator.locks.request = (...parameters) => new Promise(resolve => setTimeout(resolve, 180))
+      .then(() => lock(...parameters));
+    document.querySelector(`input[value="${id}"]`).click();
+    const next = [...document.querySelectorAll("button")].find(button => button.textContent === "Berikutnya →");
+    next.click();
+    next.click();
+    navigator.locks.request = lock;
+  }, picked);
+  await tab.heading(questionHeading(2));
+  assert.deepEqual((await tab.run(session)).answers, { [keyed.id]: picked });
+  await tab.run(() => document.querySelector("[data-focus=mark]").focus());
+  await tab.key(" ", "Space", 32);
   await tab.until(() => document.querySelector("[data-focus=mark]")?.getAttribute("aria-pressed") === "true", "tanda tersimpan");
+  await tab.clickText("Ke soal ditandai berikutnya");
+  await tab.until(() => document.querySelector("#attention-status").textContent.includes("Hanya soal"), "satu penanda");
   await tab.send("Page.reload");
-  await tab.heading("Soal 2 dari 110");
+  await tab.heading(questionHeading(2));
   const afterReload = await tab.run(session);
   assert.equal(afterReload.deadline, started.deadline);
-  assert.deepEqual(afterReload.marked, { "p01-twk-02": true });
-  assert.deepEqual(afterReload.answers, { "p01-twk-01": "o1" });
-  await tab.until(() => document.querySelector("#timer")?.textContent !== "100:00", "timer tetap berjalan");
+  assert.deepEqual(afterReload.marked, { [questions[1].id]: true });
+  assert.deepEqual(afterReload.answers, { [keyed.id]: picked });
+  await tab.until(minutes => document.querySelector("#timer")?.textContent !== `${minutes}:00`, "timer tetap berjalan", rule.durationMinutes);
+  const boundary = questions.findIndex(question => question.subtest !== keyed.subtest);
+  await jump(tab, boundary);
+  await tab.clickText("Ke soal kosong berikutnya");
+  await tab.heading(questionHeading(boundary + 1));
+  await jump(tab, count);
+  await tab.clickText("Tinjau sebelum selesai");
+  await tab.clickText("Ke soal kosong berikutnya", "#modal");
+  await tab.heading(questionHeading(2));
+  assert.equal((await tab.run(session)).deadline, started.deadline);
+  await jump(tab, figuralNumbers[0] ?? 2);
 
   const imageRows = [];
-  for (let n = 56; n <= 65; n += 1) {
+  for (const n of figuralNumbers) {
     await jump(tab, n);
     const images = await tab.run(async () => {
       const imgs = [...document.querySelectorAll(".question img")];
@@ -236,48 +348,98 @@ try {
     assert.equal(images.sources.length, 6);
     assert.ok(images.readable, `Aset tidak terbaca pada soal ${n}`);
     assert.equal(images.unique, 5, `Opsi gambar identik pada soal ${n}`);
-    imageRows.push(images.sources);
+    imageRows.push([n, images.sources]);
   }
-  await tab.image("figural-laptop");
-  await tab.clickText("Perbesar stimulus");
-  await tab.until(() => document.querySelector("#modal[open] img")?.naturalWidth > 0, "gambar pada dialog zoom");
-  await tab.clickText("Tutup", "#modal");
+  if (figuralNumbers.length) {
+    await tab.image("figural-laptop");
+    await tab.run(() => document.querySelector(".stimulus figcaption button").focus());
+    await tab.key(" ", "Space", 32);
+    await tab.until(() => document.querySelector("#modal[open] img")?.naturalWidth > 0, "gambar pada dialog zoom");
+    await tab.key("Escape", "Escape", 27);
+    await tab.until(() => document.activeElement.matches(".stimulus figcaption button") &&
+      !document.querySelector("#modal").open, "Escape dan fokus kembali dari pembesaran");
+  }
   await tab.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   const widthFits = () => document.documentElement.scrollWidth <= innerWidth;
   assert.ok(await tab.run(widthFits));
+  await tab.clickText("Peta soal");
+  await tab.until(() => document.activeElement.id === "exam-map", "peta pada viewport ponsel");
+  await tab.clickText("Kembali ke soal");
+  await tab.until(() => document.activeElement.id === "question-title", "fokus kembali ke soal");
+  await tab.send("Emulation.setPageScaleFactor", { pageScaleFactor: 2 });
+  assert.equal(await tab.run(() => visualViewport.scale), 2);
+  await tab.send("Emulation.setPageScaleFactor", { pageScaleFactor: 1 });
   await tab.image("figural-ponsel");
-  await tab.send("Emulation.setDeviceMetricsOverride", { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
+  await tab.send("Emulation.setDeviceMetricsOverride", { width: 1366, height: 768, deviceScaleFactor: 1, mobile: false });
 
   const peer = await Tab.open(port);
   await peer.send("Page.navigate", { url: examUrl });
-  await peer.heading("Soal 65 dari 110");
-  await jump(peer, 66);
-  await tab.heading("Soal 66 dari 110");
+  await peer.heading(questionHeading(figuralNumbers.at(-1) ?? 2));
+  await jump(peer, weighted[0].number);
+  await tab.heading(questionHeading(weighted[0].number));
+  for (const [index, value] of [4, 5].entries()) {
+    const { question, number } = weighted[index];
+    if (index) await jump(tab, number);
+    const option = Object.keys(question.weights).find(id => question.weights[id] === value);
+    await tab.click(radio(option));
+    await tab.until(id => document.querySelector(".selected input")?.value === id, "TKP tersimpan", option);
+    if (!index) {
+      await tab.clickText("◇ Tandai ragu-ragu");
+      await tab.until(() => document.querySelector("[data-focus=mark]")?.getAttribute("aria-pressed") === "true", "TKP terjawab ditandai");
+    }
+  }
   await tab.clickText("Selesaikan ujian");
-  await tab.until(() => document.querySelector("#modal[open] p")?.textContent.includes("109 soal kosong dan 1 soal ditandai"), "konfirmasi data sesi");
+  await tab.until(total => document.querySelector("#modal[open] p")?.textContent.includes(`${total - 3} soal kosong dan 2 soal ditandai`), "konfirmasi data sesi", count);
+  await tab.clickText("Ke soal ditandai berikutnya", "#modal");
+  await tab.heading(questionHeading(2));
+  await tab.clickText("Ke soal ditandai berikutnya");
+  await tab.heading(questionHeading(weighted[0].number));
+  await tab.run(() => document.querySelector(".exam-actions .primary").focus());
+  await tab.key(" ", "Space", 32);
+  await tab.until(() => document.querySelector("#modal")?.open, "dialog selesai lewat keyboard");
+  await tab.key("Escape", "Escape", 27);
+  await tab.until(() => document.activeElement.matches(".exam-actions .primary") &&
+    !document.querySelector("#modal").open, "fokus kembali dari dialog selesai");
+  await tab.clickText("Selesaikan ujian");
   await tab.clickText("Ya, selesaikan", "#modal");
-  await tab.heading("Hasil Paket 01");
-  await peer.heading("Hasil Paket 01");
+  await tab.heading(`Hasil ${title}`);
+  await peer.heading(`Hasil ${title}`);
   const final = await tab.run(session);
   assert.equal(final.finishReason, "manual");
-  assert.equal(final.result.total, 5);
+  assert.equal(final.packageId, args.paket);
+  assert.equal(final.packageVersion, selectedEntry.current);
+  assert.equal(final.result.total, 14);
+  assert.equal(final.result.subtests.TKP.points, 9);
   await tab.click(".review-item summary");
   await tab.until(() => document.querySelector(".review-item details, .review-item .review-body")?.textContent.includes("Kunci"), "ulasan dan kunci");
-  const filtered = await tab.run(() => {
-    const filter = document.querySelector("#filter-answer");
-    filter.value = "weighted";
-    filter.dispatchEvent(new Event("change"));
-    return document.querySelectorAll(".review-item").length;
-  });
-  assert.equal(filtered, 45);
+  const filter = (id, value) => tab.run((selector, next) => {
+    const field = document.querySelector(selector);
+    field.value = next;
+    field.dispatchEvent(new Event("change"));
+    return [...document.querySelectorAll(".review-item")].map(item => Number(item.dataset.number));
+  }, id, value);
+  await tab.clickText("Ulas TKP");
+  assert.deepEqual(await filter("#filter-answer", "weighted"), [weighted[0].number]);
   await tab.click(".review-item summary");
   await tab.until(() => document.querySelectorAll(".weight").length === 5, "seluruh bobot TKP");
+  await tab.until(() => document.querySelectorAll(".review-comparison > div").length === 2, "bandingkan bobot 5 dan 4");
+  await tab.click("#filter-marked");
+  assert.deepEqual(await filter("#filter-answer", "weighted"), [weighted[0].number]);
+  await tab.click("#filter-marked");
+  const blanks = await filter("#filter-answer", "blank");
+  assert.equal(blanks.length, weighted.length - 2);
+  await tab.click(".review-item summary");
+  await tab.clickText(`Soal ${blanks[1]} berikutnya dalam filter →`);
+  assert.equal(await tab.run(() => Number(document.activeElement.closest(".review-item")?.dataset.number)), blanks[1]);
+  await tab.click(".topic-group:last-of-type summary");
+  await tab.clickText(weighted[0].question.topic);
+  assert.equal(await tab.run(() => document.querySelector("#filter-topic").value), weighted[0].question.topic);
   await tab.image("hasil");
 
   await tab.clickText("Ulangi paket");
-  await tab.heading("Paket 01");
+  await tab.heading(title);
   await tab.clickText("Mulai simulasi");
-  await tab.heading("Soal 1 dari 110");
+  await tab.heading(questionHeading(1));
   const second = await tab.run(session);
   assert.notEqual(second.id, final.id);
   assert.deepEqual(second.answers, {});
@@ -289,24 +451,26 @@ try {
   await tab.heading("Riwayat latihan");
   assert.equal(await tab.run(() => document.querySelectorAll(".history-list li").length), 2);
   await tab.clickText("Buka hasil");
-  await tab.heading("Hasil Paket 01");
+  await tab.heading(`Hasil ${title}`);
   assert.deepEqual(await tab.run(session), final);
   await tab.send("Page.navigate", { url: secondUrl });
-  await tab.heading("Soal 1 dari 110");
+  await tab.heading(questionHeading(1));
   assert.equal((await tab.run(session)).deadline, second.deadline);
-  await tab.run((time) => {
-    Date.now = () => time;
-    document.querySelector("input[data-focus='o1']").click();
-  }, second.deadline + 20);
-  await tab.heading("Hasil Paket 01");
+  await tab.clickText("Selesaikan ujian");
+  await tab.until(() => document.querySelector("#modal").open, "dialog menjelang tenggat");
+  await tab.run((time) => { Date.now = () => time; }, second.deadline);
+  await tab.heading(`Hasil ${title}`);
   const expired = await tab.run(session);
   assert.deepEqual(expired.answers, {});
   assert.equal(expired.finishReason, "expired");
   assert.equal(expired.finishedAt, second.deadline);
   assert.equal(expired.revision, 1);
   assert.equal(expired.result.total, 0);
+  await tab.until(() => !document.querySelector("#modal").open, "dialog ditutup saat waktu habis");
+  await tab.until(() => document.querySelector(".result-comparison")?.textContent.includes("Total -14 poin"),
+    "bandingkan dengan percobaan selesai sebelumnya");
   await tab.send("Page.reload");
-  await tab.heading("Hasil Paket 01");
+  await tab.heading(`Hasil ${title}`);
   assert.deepEqual(await tab.run(session), expired);
   assert.equal((await tab.run(records)).length, 2);
 
@@ -323,10 +487,10 @@ try {
     await tab.run(async (rows) => {
       const visual = document.createElement("main");
       visual.style.cssText = "max-width:none;padding:10px;background:white;";
-      for (const [i, sources] of rows.entries()) {
+      for (const [number, sources] of rows) {
         const row = document.createElement("div");
         row.style.cssText = "display:grid;grid-template-columns:40px 250px repeat(5,112px);gap:9px;align-items:center;border-bottom:1px solid #a9b9b1;margin-bottom:5px;";
-        row.append(String(i + 56));
+        row.append(String(number));
         for (const src of sources) {
           const img = new Image();
           img.style.cssText = "display:block;width:100%;height:110px;object-fit:contain;background:#f2f7f4;";
@@ -341,10 +505,14 @@ try {
     await tab.image("semua-figural", true);
   }
   const resources = events.filter(url => /^https?:/u.test(url));
-  assert.ok(resources.length > 60);
+  assert.ok(release.files.every(path => resources.includes(base + "/" + path)));
   assert.ok(resources.every(url => url.startsWith(base + "/")), "Permintaan aset eksternal");
-  assert.ok(resources.every(url => !/paket-0[2-9]|paket-10/u.test(url)), "Bank slot kosong diminta");
-  console.log("Browser Chromium: katalog, petunjuk, 110 nomor, 60 SVG, layar 390 px, simpan/ubah/hapus, penanda, muat ulang, dua tab, akhir manual, filter/ulasan, riwayat, percobaan baru, jawaban terlambat, waktu habis tepat sekali, pemulihan catatan rusak, dan permintaan lokal lulus.");
+  const permittedFiles = new Set(catalog.packages.filter(entry => entry.status === "active")
+    .flatMap(entry => Object.values(entry.versions).flatMap(version => version.files)));
+  const banks = resources.map(url => new URL(url).pathname.slice(1))
+    .filter(path => path.startsWith("data/") && !["data/paket.json", "data/aturan.json"].includes(path));
+  assert.ok(banks.every(path => permittedFiles.has(path)), "Bank slot kosong diminta");
+  console.log(`Browser Chromium: ${args.paket}@${selectedEntry.current}, ${count} soal, ${figuralNumbers.length * 6} SVG. Navigasi dan dialog lewat keyboard, penyimpanan tertunda, dua tab, filter, penilaian, riwayat, waktu habis, layar 390 px, dan permintaan lokal lulus.`);
 } finally {
   for (const socket of sockets) socket.close();
   chrome?.kill();
