@@ -11,7 +11,6 @@ let store;
 let routeRevision = 0;
 let exam;
 let notice;
-let saving = false;
 let opening = false;
 
 function setContent(content, focus = true) {
@@ -154,6 +153,39 @@ function statusOf(record, question) {
   return [record.answers[question.id] ? "Terjawab" : "Kosong", record.marked[question.id] ? "Ditandai" : ""].filter(Boolean);
 }
 
+function focusSection(selector) {
+  const target = main.querySelector(selector);
+  target?.focus({ preventScroll: true });
+  target?.scrollIntoView({ block: "start" });
+}
+
+function jumpToAttention(kind) {
+  const { pack, record } = exam;
+  const matches = kind === "blank"
+    ? question => !record.answers[question.id]
+    : question => Boolean(record.marked[question.id]);
+  for (let step = 1; step < pack.questions.length; step += 1) {
+    const position = (record.position + step) % pack.questions.length;
+    if (matches(pack.questions[position])) {
+      closeDialog();
+      return change({ type: "position", value: position }, "question");
+    }
+  }
+  const group = kind === "blank" ? "kosong" : "ditandai";
+  const message = matches(pack.questions[record.position])
+    ? `Hanya soal saat ini yang ${group}.`
+    : `Tidak ada soal ${group}.`;
+  const status = modal.open ? modal.querySelector(".attention-status") : main.querySelector("#attention-status");
+  if (status) status.textContent = message;
+}
+
+function attentionButtons() {
+  return [
+    button("Ke soal kosong berikutnya", () => jumpToAttention("blank"), "button small"),
+    button("Ke soal ditandai berikutnya", () => jumpToAttention("marked"), "button small"),
+  ];
+}
+
 function palette(pack, record) {
   const groups = Object.keys(pack.rule.subtests).map((subtest) => {
     const buttons = pack.questions.flatMap((question, index) => {
@@ -168,8 +200,14 @@ function palette(pack, record) {
     });
     return h("div", {}, h("h3", {}, subtest), h("div", { class: "numbers" }, buttons));
   });
-  return h("nav", { class: "panel palette", "aria-label": "Navigasi soal" },
-    h("h2", {}, "Peta soal"), h("div", { class: "map-legend" },
+  const { blank, marked } = summaryCounts(record, pack);
+  return h("nav", { class: "panel palette", "aria-label": "Navigasi soal", id: "exam-map", tabindex: "-1" },
+    h("div", { class: "section-actions" }, h("h2", {}, "Peta soal"),
+      button("Kembali ke soal", () => focusSection("#question-title"), "button small mobile-map")),
+    h("p", { class: "map-count" }, `${blank} kosong · ${marked} ditandai`),
+    h("div", { class: "attention-actions" }, attentionButtons()),
+    h("p", { id: "attention-status", class: "attention-status", role: "status" }),
+    h("div", { class: "map-legend" },
       h("span", {}, h("i", { class: "legend-box filled", "aria-hidden": "true" }), "Terjawab"),
       h("span", {}, h("i", { class: "legend-box", "aria-hidden": "true" }), "Kosong"),
       h("span", {}, h("i", { class: "legend-mark", "aria-hidden": "true" }, "◆"), "Ditandai")), groups);
@@ -193,12 +231,15 @@ function summaryCounts(record, pack) {
 
 async function confirmFinish() {
   const live = exam;
-  if (!live || saving) return;
+  if (!live || live.saving) return;
   await sync();
-  if (exam !== live || saving || live.record.status !== "active") return;
+  if (exam !== live || live.saving || live.record.status !== "active") return;
   const { blank, marked } = summaryCounts(live.record, live.pack);
   const revision = live.record.revision;
-  dialog("Selesaikan ujian?", h("p", {}, `${blank} soal kosong dan ${marked} soal ditandai. Jawaban akan dikunci dan pembahasan dibuka.`), [
+  dialog("Selesaikan ujian?", h("div", {},
+    h("p", {}, `${blank} soal kosong dan ${marked} soal ditandai. Jawaban akan dikunci dan pembahasan dibuka.`),
+    h("div", { class: "attention-actions" }, attentionButtons()),
+    h("p", { class: "attention-status", role: "status" })), [
     button("Lanjut mengerjakan", closeDialog),
     button("Ya, selesaikan", () => { closeDialog(); change({ type: "finish" }, null, revision); }, "button primary"),
   ]);
@@ -210,12 +251,14 @@ function renderExam(focusKey) {
   const question = pack.questions[record.position];
   const currentAnswer = record.answers[question.id];
   const isMarked = Boolean(record.marked[question.id]);
+  const last = record.position === pack.questions.length - 1;
   const mode = question.topic === "Penalaran matriks" ? "matrix" : "strip";
   setContent(h("div", {},
     h("div", { class: "exam-top panel" },
       h("div", {}, h("p", { class: "eyebrow" }, pack.entry.title),
         h("p", { class: "exam-count", "aria-live": "polite" }, `${answered} terjawab · ${blank} kosong · ${marked} ditandai`)),
       h("div", { class: "exam-actions" },
+        button("Peta soal", () => focusSection("#exam-map"), "button small mobile-map"),
         h("div", { class: "timer" }, h("span", {}, "Sisa waktu"),
           h("strong", { id: "timer", role: "timer", "aria-live": "off" }, formatClock(remaining(record)))),
         button("Selesaikan ujian", confirmFinish, "button primary"))),
@@ -234,13 +277,15 @@ function renderExam(focusKey) {
             question.options.map((option, index) => examOption(option, index, currentAnswer)))),
         h("p", { class: "response-status", role: "status" },
           currentAnswer ? `Jawaban ${letter(question.options.findIndex((option) => option.id === currentAnswer))} tersimpan.` : "Belum dijawab."),
+        last && h("p", { class: "muted last-question" }, "Ini soal terakhir. Periksa peta soal atau tinjau ringkasan sebelum selesai."),
         h("div", { class: "exam-footer" },
           button("← Sebelumnya", () => change({ type: "position", value: record.position - 1 }, "question"),
             "button", { disabled: record.position === 0 }),
           button("Hapus pilihan", () => change({ type: "answer", value: null }, "question"),
-            "button quiet", { disabled: !currentAnswer }),
-          button("Berikutnya →", () => change({ type: "position", value: record.position + 1 }, "question"),
-            "button primary", { disabled: record.position === pack.questions.length - 1 }))),
+            "button quiet", { id: "clear-answer", disabled: !currentAnswer }),
+          last ? button("Tinjau sebelum selesai", confirmFinish, "button primary")
+            : button("Berikutnya →", () => change({ type: "position", value: record.position + 1 }, "question"),
+              "button primary"))),
       palette(pack, record))), false);
   if (focusKey) main.querySelector(`[data-focus="${focusKey}"]`)?.focus({ preventScroll: true });
 }
@@ -267,17 +312,39 @@ function applyRecord(live, response, focus, announce = false) {
 
 async function change(action, focus, expectedRevision = exam?.record.revision) {
   const live = exam;
-  if (!live || saving) return;
-  saving = true;
+  if (!live) return;
+  if (live.saving) {
+    if (action.type === "position") live.nextMove = { action, focus };
+    return;
+  }
+  live.saving = true;
+  const fields = main.querySelector(".answer-set");
+  const marker = main.querySelector('[data-focus="mark"]');
+  const clear = main.querySelector("#clear-answer");
+  const responseStatus = main.querySelector(".response-status");
+  for (const control of [fields, marker, clear]) if (control) control.disabled = true;
+  if (responseStatus) responseStatus.textContent = "Menyimpan perubahan…";
+  let committedRevision;
   try {
-    applyRecord(live, await store.update(live.record.id, live.pack, action, expectedRevision), focus);
+    const response = await store.update(live.record.id, live.pack, action, expectedRevision);
+    applyRecord(live, response, focus);
+    if (!response.stale) committedRevision = response.record.revision;
   } catch (error) {
     if (exam === live) {
       renderExam(focus);
-      showNotice(storageError(error), true);
+      const status = main.querySelector(".response-status");
+      status.setAttribute("role", "alert");
+      status.classList.add("notice", "error");
+      status.textContent = storageError(error);
+      status.scrollIntoView({ block: "nearest" });
     }
   } finally {
-    saving = false;
+    live.saving = false;
+    const move = live.nextMove;
+    live.nextMove = undefined;
+    if (move && exam === live && committedRevision === live.record.revision) {
+      await change(move.action, move.focus, committedRevision);
+    }
   }
 }
 
@@ -302,7 +369,7 @@ function tick() {
     timer.textContent = formatClock(time);
     timer.classList.toggle("ending", time <= 300_000);
   }
-  if (!time && !saving) sync();
+  if (!time && !exam.saving) sync();
 }
 
 function resultPage(pack, record) {

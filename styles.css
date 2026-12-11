@@ -143,6 +143,15 @@ hr { border: 0; border-top: 1px solid var(--line); margin-block: 1.3rem; }
 
 .palette { padding: 15px; }
 .palette h2 { margin-bottom: .65rem; }
+.section-actions { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
+.map-count, .attention-status { color: var(--muted); font-size: .9rem; margin: 0 0 .5rem; }
+.attention-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.palette .attention-actions > button { justify-content: start; width: 100%; }
+.attention-status { margin-top: .5rem; }
+.attention-status:empty { margin: 0; }
+.map-legend { margin-top: .6rem; }
+.mobile-map { display: none; }
+#question-title, #exam-map, #review-title { scroll-margin-top: 14px; }
 .palette h3 { margin: .75rem 0 .37rem; }
 .map-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: .77rem; color: var(--muted); }
 .map-legend span { display: inline-flex; align-items: center; gap: 4px; }
@@ -190,6 +199,7 @@ dialog::backdrop { background: #102a25a0; }
   .numbers { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 }
 @media (max-width: 710px) {
+  .mobile-map { display: inline-flex; }
   .hero, .home-grid, .exam-grid { grid-template-columns: minmax(0, 1fr); }
   .question { min-height: 0; }
   .numbers { grid-template-columns: repeat(10, minmax(0, 1fr)); }
