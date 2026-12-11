@@ -1,6 +1,9 @@
 """Validate the catalog paths and question files served to the application."""
 import argparse
 from collections import Counter
+from difflib import SequenceMatcher
+from hashlib import sha256
+from itertools import combinations
 import json
 from pathlib import Path
 import re
@@ -63,9 +66,10 @@ def asset(value, seen_assets):
         for name, value in element.attrib.items():
             require(not name.rsplit("}", 1)[-1].startswith(("on", "href")) and "url(" not in value,
                     f"Referensi SVG eksternal: {src}")
-    value = ET.tostring(root)
+    value = sha256(ET.canonicalize(ET.tostring(root), strip_text=True).encode()).hexdigest()
     require(value not in seen_assets, f"Aset identik: {src}")
     seen_assets.add(value)
+    return value
 
 
 def check_question(question, rule, seen_ids, seen_text, seen_assets):
@@ -95,56 +99,121 @@ def check_question(question, rule, seen_ids, seen_text, seen_assets):
                 "Bobot TKP harus memuat 1–5 masing-masing sekali")
     else:
         require(question.get("correctId") in ids and "weights" not in question, "Kunci tunggal tidak valid")
+    image = None
     if question["topic"] in FIGURAL:
-        asset(question.get("asset"), seen_assets)
-        for option in options:
-            asset(option.get("asset"), seen_assets)
+        stimulus = asset(question.get("asset"), seen_assets)
+        choices = frozenset(asset(option.get("asset"), seen_assets) for option in options)
+        image = (stimulus, choices)
     else:
         require("asset" not in question and all("asset" not in option for option in options), "Aset pada soal nonfigural")
     for source in question.get("sources", []):
         url = urlsplit(source["url"])
         require(url.scheme == "https" and url.netloc and nonempty(source.get("label")), "Rujukan tidak valid")
+    preferred = max(weights, key=weights.get) if spec["scoring"] == "weighted" else question["correctId"]
+    position = next(index for index, option in enumerate(options) if option["id"] == preferred)
+    return fingerprint, "ABCDE"[position], image
 
 
-def validate_release(entry, version, release, rulebook):
+def repeated_period(positions):
+    overlap = min(10, len(positions) // 2)
+    if overlap < 2:
+        return None
+    return next((size for size in range(1, len(positions) - overlap + 1)
+                 if positions[size:] == positions[:-size]), None)
+
+
+def validate_release(entry, version, release, rulebook, progress=False):
     rule = rulebook["versions"][release["ruleVersion"]]
     require(sum(spec["count"] for spec in rule["subtests"].values()) == rule["questionCount"], "Total aturan tidak konsisten")
     require(sum(spec["max"] for spec in rule["subtests"].values()) == rule["maxScore"], "Skor maksimum tidak konsisten")
     require(len(set(release["files"])) == len(release["files"]) > 0, "Daftar berkas paket ganda atau kosong")
     questions = []
+    errors = []
     for path in release["files"]:
-        file = read_json(path)
-        require(file["packageId"] == entry["id"] and file["version"] == version, f"Identitas berkas keliru: {path}")
-        questions.extend(file["questions"])
+        try:
+            file = read_json(path)
+            require(file["packageId"] == entry["id"] and file["version"] == version, "Identitas berkas keliru")
+            require(isinstance(file["questions"], list), "Daftar soal bukan array")
+            questions.extend(file["questions"])
+        except (ValueError, TypeError, KeyError, OSError) as error:
+            errors.append(f"{path}: {error}")
     ids, stems, assets = set(), set(), set()
     actual = {test: Counter() for test in rule["subtests"]}
+    positions = {test: [] for test in rule["subtests"]}
+    reviewed = []
     for question in questions:
         try:
-            check_question(question, rule, ids, stems, assets)
+            require(isinstance(question, dict), "Format butir bukan objek")
             actual[question["subtest"]][question["topic"]] += 1
+            stem, position, image = check_question(question, rule, ids, stems, assets)
+            positions[question["subtest"]].append(position)
+            reviewed.append((question["id"], stem, image))
         except (ValueError, TypeError, KeyError, ET.ParseError) as error:
-            raise ValueError(f"{question.get('id', '?')}: {error}") from error
-    require(len(questions) == rule["questionCount"], "Jumlah total berbeda dari aturan")
+            ident = question.get("id", "?") if isinstance(question, dict) else "?"
+            errors.append(f"{ident}: {error}")
     print(f"{entry['title']} {version} [{entry['status']}]: {len(questions)} soal, {len(assets)} SVG unik")
     for test, spec in rule["subtests"].items():
-        require(dict(actual[test]) == spec["topics"] and sum(actual[test].values()) == spec["count"],
-                f"Distribusi {test} keliru: {dict(actual[test])}")
-        print(f"  {test} {sum(actual[test].values())}: " + ", ".join(f"{topic} {actual[test][topic]}" for topic in spec["topics"]))
-    return stems
+        print(f"  {test} {sum(actual[test].values())}/{spec['count']}")
+        for topic, target in spec["topics"].items():
+            current = actual[test][topic]
+            gap = f", kurang {target - current}" if current < target else f", lebih {current - target}" if current > target else ""
+            print(f"    {topic} {current}/{target}{gap}")
+            if gap and not progress:
+                errors.append(f"Kuota {test} / {topic}: {current}/{target}")
+        distribution = Counter(positions[test])
+        print(f"    Posisi kunci/bobot 5: " + " ".join(f"{letter}={distribution[letter]}" for letter in "ABCDE"))
+        period = repeated_period(positions[test])
+        if period:
+            print(f"    Telaah posisi {test}: urutan berulang setiap {period} butir.")
+    if len(questions) != rule["questionCount"] and not progress:
+        errors.append(f"Total butir: {len(questions)}/{rule['questionCount']}")
+    return reviewed, errors
+
+
+def stem_signature(stem):
+    tokens = re.findall(r"[\w]+", re.sub(r"\d+(?:[.,]\d+)*", " 0 ", stem))
+    return " ".join(tokens), set(tokens)
+
+
+def compare_questions(releases):
+    rows = [(package, ident, stem, image, *stem_signature(stem))
+            for package, questions in releases for ident, stem, image in questions]
+    errors = []
+    for a, b in combinations(rows, 2):
+        package, ident, stem, image, pattern, terms = a
+        other_pack, other_id, other_stem, other_image, other_pattern, other_terms = b
+        pair = f"{package}/{ident} dan {other_pack}/{other_id}"
+        if stem == other_stem:
+            errors.append(f"Stimulus identik: {pair}")
+        elif len(terms) >= 6 and len(other_terms) >= 6:
+            common = len(terms & other_terms) / len(terms | other_terms)
+            if pattern == other_pattern or (common >= .72 and
+                    SequenceMatcher(None, pattern, other_pattern, autojunk=False).ratio() >= .78):
+                print(f"  Telaah stimulus mirip: {pair}")
+        if package != other_pack and image and other_image:
+            if image[0] == other_image[0]:
+                print(f"  Telaah stimulus SVG identik: {pair}")
+            if image[1] == other_image[1]:
+                print(f"  Telaah set opsi SVG identik: {pair}")
+    return errors
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--draft", help="Sertakan ID satu paket draf dalam validasi.")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--draft", help="Validasi rilis lengkap untuk satu paket draf.")
+    modes.add_argument("--progress", help="Laporkan kemajuan satu paket draf dan butir yang perlu diperbaiki.")
     args = parser.parse_args()
     rulebook = read_json("data/aturan.json")
     require(rulebook["current"] in rulebook["versions"], "Versi aturan aktif tidak ditemukan")
     packages = read_json("data/paket.json")["packages"]
     require([entry["id"] for entry in packages] == [f"paket-{n:02d}" for n in range(1, 11)], "Katalog harus berisi slot berurutan 01–10")
-    if args.draft:
-        require(any(entry["id"] == args.draft and entry["status"] == "draft" for entry in packages),
-                f"Draf tidak ditemukan: {args.draft}")
-    stems = set()
+    target = args.draft or args.progress
+    if target:
+        require(any(entry["id"] == target and entry["status"] == "draft" for entry in packages),
+                f"Draf tidak ditemukan: {target}")
+    releases = []
+    errors = []
     active = 0
     for entry in packages:
         status = entry["status"]
@@ -152,17 +221,20 @@ def main():
         if status == "unavailable":
             require("current" not in entry and "versions" not in entry, f"Slot kosong memuat rujukan bank: {entry['id']}")
             continue
-        if status == "draft" and entry["id"] != args.draft:
+        if status == "draft" and entry["id"] != target:
             continue
         active += status == "active"
         require(entry["current"] in entry["versions"], "Versi aktif paket tidak ditemukan")
         for version, release in entry["versions"].items():
-            version_stems = validate_release(entry, version, release, rulebook)
+            questions, issues = validate_release(entry, version, release, rulebook, progress=entry["id"] == args.progress)
+            errors.extend(f"{entry['id']}@{version} · {issue}" for issue in issues)
             if version == entry["current"]:
-                require(not stems.intersection(version_stems), f"Stimulus identik dengan paket lain: {entry['id']}")
-                stems.update(version_stems)
-    require(active or args.draft, "Tidak ada paket yang diperiksa")
-    print(f"Katalog valid: {active} paket aktif dari {len(packages)} slot.")
+                releases.append((entry["id"], questions))
+    require(active or target, "Tidak ada paket yang diperiksa")
+    errors.extend(compare_questions(releases))
+    require(not errors, "\n" + "\n".join(errors))
+    outcome = "Laporan kemajuan" if args.progress else "Katalog valid"
+    print(f"{outcome}: {active} paket aktif dari {len(packages)} slot.")
 
 
 if __name__ == "__main__":
