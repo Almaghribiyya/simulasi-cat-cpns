@@ -1,0 +1,1896 @@
+{
+  "packageId": "paket-01",
+  "version": "1.0.0",
+  "questions": [
+    {
+      "id": "p01-tkp-01",
+      "subtest": "TKP",
+      "topic": "Pelayanan publik",
+      "difficulty": "mudah",
+      "stem": "Anda petugas meja informasi. Satu jam sebelum loket tutup, seorang warga kurang satu salinan karena papan syarat lama belum menyebutkannya. Fasilitas salin resmi masih buka di lantai yang sama. Apa tindakan Anda?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "Berikan daftar syarat terbaru untuk dibawa pulang.",
+          "reason": "Daftarnya benar, tetapi warga belum tahu bahwa salinan dapat dibuat sekarang."
+        },
+        {
+          "id": "o5",
+          "text": "Terima berkas sebagai lengkap.",
+          "reason": "Status lengkap keliru dan berkas dapat tertolak pada tahap berikutnya."
+        },
+        {
+          "id": "o1",
+          "text": "Jelaskan syarat, arahkan ke fasilitas salin, dan minta koreksi papan.",
+          "reason": "Warga dapat melengkapi berkas hari ini dan pemohon berikutnya tidak terus menerima informasi keliru."
+        },
+        {
+          "id": "o2",
+          "text": "Jelaskan syarat dan tunjukkan fasilitas salin.",
+          "reason": "Warga ini terbantu, tetapi papan lama masih bisa menyesatkan pemohon berikutnya."
+        },
+        {
+          "id": "o4",
+          "text": "Minta warga kembali besok membawa salinan.",
+          "reason": "Penyelesaian tertunda padahal sarana masih tersedia."
+        }
+      ],
+      "explanation": "Jawab kebutuhan warga sekarang dan teruskan koreksi informasi yang menyebabkan pemohon kurang salinan.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-02",
+      "subtest": "TKP",
+      "topic": "Pelayanan publik",
+      "difficulty": "sedang",
+      "stem": "Anda mengarahkan antrean loket. Seorang warga tidak dapat berdiri lama. Kursi berada di luar pandangan loket dan pemanggilan hanya dilakukan dengan suara. Petugas boleh menghubungi warga saat nomornya dipanggil. Apa yang Anda lakukan?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Tawarkan kursi dan sepakati cara panggil tanpa mengubah giliran.",
+          "reason": "Akomodasi mengatasi hambatan fisik dan cara panggil yang disepakati menjaga akses."
+        },
+        {
+          "id": "o4",
+          "text": "Sarankan warga datang pada jam yang lengang.",
+          "reason": "Layanan tertunda padahal akomodasi dapat diberikan sekarang."
+        },
+        {
+          "id": "o2",
+          "text": "Atur kursi dekat area panggilan agar nomor terdengar dan tanyakan apakah letak itu nyaman bagi warga.",
+          "reason": "Warga bisa duduk, tetapi belum ada alternatif jika suara panggilan terlewat."
+        },
+        {
+          "id": "o5",
+          "text": "Panggil warga langsung melewati seluruh nomor.",
+          "reason": "Urutan berubah tanpa kebutuhan atau dasar prioritas yang diketahui."
+        },
+        {
+          "id": "o3",
+          "text": "Tunjukkan kursi dan sarankan warga memeriksa nomor berkala.",
+          "reason": "Warga bisa duduk, tetapi harus mengawasi antrean dari tempat yang tidak terlihat."
+        }
+      ],
+      "explanation": "Temukan cara menerima panggilan bersama warga agar akomodasi dapat digunakan tanpa kehilangan giliran.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-03",
+      "subtest": "TKP",
+      "topic": "Pelayanan publik",
+      "difficulty": "sedang",
+      "stem": "Anda menjawab pengaduan dokumen yang belum terbit. Sistem hanya menunjukkan bahwa pemeriksaan unit lain belum selesai. Warga perlu mengatur janji dan Anda dapat meminta kabar dari unit tersebut. Apa respons Anda?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "Janjikan dokumen terbit sore ini.",
+          "reason": "Waktu terbit di luar kendali Anda dan janji dapat merugikan rencana warga."
+        },
+        {
+          "id": "o4",
+          "text": "Arahkan warga mencari sendiri petugas pemeriksa.",
+          "reason": "Warga harus mencari kontak meskipun Anda memiliki jalur koordinasi."
+        },
+        {
+          "id": "o3",
+          "text": "Berikan batas waktu standar, jelaskan bahwa berkas sedang diperiksa, dan sarankan warga menunggu sampai batas itu sebelum kembali bertanya.",
+          "reason": "Batas waktu memberi patokan, tetapi peluang memperoleh perkembangan lebih dini belum dipakai."
+        },
+        {
+          "id": "o2",
+          "text": "Jelaskan tahap pemeriksaan yang tercatat, berikan nomor pelacakan, lalu pandu warga mengecek perkembangannya lewat kanal resmi.",
+          "reason": "Warga dapat memantau, tetapi masih harus mencari sendiri perkembangan yang diperlukan untuk rencananya."
+        },
+        {
+          "id": "o1",
+          "text": "Minta kabar pemeriksa dan sepakati waktu menghubungi warga dengan status terbaru.",
+          "reason": "Warga mendapat status dan waktu pemberitahuan tanpa janji penerbitan yang belum pasti."
+        }
+      ],
+      "explanation": "Waktu memberi kabar dapat disepakati sambil menunggu kepastian tanggal penerbitan.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-04",
+      "subtest": "TKP",
+      "topic": "Pelayanan publik",
+      "difficulty": "sukar",
+      "stem": "Jaringan pembayaran resmi putus. Loket boleh memeriksa berkas dan memberi nomor tindak lanjut, sedangkan pembayaran hanya lewat kanal resmi. Sebagian pemohon datang dari jauh. Apa langkah Anda?",
+      "options": [
+        {
+          "id": "o2",
+          "text": "Terangkan gangguan dan lakukan pemeriksaan awal beserta pemberian nomor.",
+          "reason": "Proses sah tetap berjalan, tetapi pemohon belum mendapat cara mengetahui pemulihan tanpa mengecek sendiri."
+        },
+        {
+          "id": "o1",
+          "text": "Tawarkan pemeriksaan awal bernomor dan kabar saat pembayaran pulih.",
+          "reason": "Pemohon dapat menghemat waktu tunggu dan tetap tahu bagaimana melanjutkan."
+        },
+        {
+          "id": "o4",
+          "text": "Berhenti melayani sampai kanal pulih dan biarkan pemohon menunggu.",
+          "reason": "Tahap yang bisa dilakukan ikut tertunda dan pemohon kehilangan pilihan."
+        },
+        {
+          "id": "o5",
+          "text": "Tampung pembayaran di rekening petugas untuk disetor nanti.",
+          "reason": "Pemohon membayar lewat jalur yang tidak diperbolehkan tanpa bukti resmi saat transaksi."
+        },
+        {
+          "id": "o3",
+          "text": "Umumkan kanal resmi dan perkiraan pemulihan yang tersedia.",
+          "reason": "Informasi berguna, tetapi tahap pemeriksaan yang dapat menghemat kunjungan belum ditawarkan."
+        }
+      ],
+      "explanation": "Pisahkan pemeriksaan yang masih bisa berjalan dari pembayaran yang harus menunggu kanal resmi.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-05",
+      "subtest": "TKP",
+      "topic": "Pelayanan publik",
+      "difficulty": "mudah",
+      "stem": "Poster perpustakaan menyebut “layanan sore” tanpa jam. Beberapa warga menelepon karena salah mengira layanan sore berlaku setiap hari. Anda boleh memperbarui poster dan naskah jawaban telepon. Apa yang Anda lakukan?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "Siapkan jawaban seragam untuk telepon saja.",
+          "reason": "Penelepon terbantu, sedangkan poster masih menimbulkan dugaan yang sama."
+        },
+        {
+          "id": "o2",
+          "text": "Perbaiki poster dengan menyebutkan hari, jam buka, dan jenis layanan yang dapat dipakai di luar jadwal biasa.",
+          "reason": "Poster lebih jelas, tetapi jawaban telepon masih mungkin berbeda."
+        },
+        {
+          "id": "o4",
+          "text": "Tambahkan kata “terbatas” pada poster.",
+          "reason": "Kata tambahan belum menjawab hari dan jam."
+        },
+        {
+          "id": "o1",
+          "text": "Samakan rincian hari, jam, dan jenis layanan pada kedua kanal.",
+          "reason": "Warga mendapat rincian yang sama sebelum datang, apa pun kanal yang mereka gunakan."
+        },
+        {
+          "id": "o5",
+          "text": "Cabut poster tanpa informasi pengganti.",
+          "reason": "Warga kehilangan salah satu kanal untuk mengetahui jadwal."
+        }
+      ],
+      "explanation": "Jawab sumber salah paham dengan rincian yang dapat dipakai dan samakan informasi antarkanal.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-06",
+      "subtest": "TKP",
+      "topic": "Pelayanan publik",
+      "difficulty": "sedang",
+      "stem": "Warga ingin mengadu tentang tagihan. Meja privat baru kosong 20 menit lagi. Informasi prosedur dapat dijelaskan di meja umum tanpa identitas. Apa respons Anda?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "Foto tagihan dengan ponsel pribadi untuk diproses nanti.",
+          "reason": "Salinan di luar kanal pengaduan menimbulkan risiko yang tidak diperlukan."
+        },
+        {
+          "id": "o1",
+          "text": "Bahas prosedur umum dan tawarkan meja privat atau kanal resmi lain.",
+          "reason": "Warga mendapat bantuan segera dan dapat memilih cara menyampaikan rincian pribadi."
+        },
+        {
+          "id": "o2",
+          "text": "Beri perkiraan waktu tunggu dan pesan meja privat agar rincian tagihan tidak terdengar oleh pengunjung lain.",
+          "reason": "Privasi terjaga, tetapi penjelasan awal dan alternatif belum diberikan."
+        },
+        {
+          "id": "o3",
+          "text": "Berikan formulir tertutup yang boleh diisi sambil menunggu dan minta warga kembali ke meja informasi jika ada bagian yang tidak dipahami.",
+          "reason": "Formulir membantu, tetapi warga belum mendapat gambaran pilihan atau tahap yang harus ditempuh."
+        },
+        {
+          "id": "o4",
+          "text": "Layani di meja umum dengan suara pelan sambil membacakan rincian tagihan.",
+          "reason": "Orang lain masih mungkin mendengar informasi pribadi."
+        }
+      ],
+      "explanation": "Prosedur umum bisa dijelaskan segera. Sampaikan rincian tagihan melalui cara yang menjaga privasi.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-07",
+      "subtest": "TKP",
+      "topic": "Pelayanan publik",
+      "difficulty": "sukar",
+      "stem": "Surat selesai diproses tetapi nama pemohon salah satu huruf. Petugas boleh memulai koreksi setelah memeriksa identitas. Koreksi biasanya selesai besok, sedangkan pemohon memerlukan bukti kunjungan hari ini. Apa tindakan Anda?",
+      "options": [
+        {
+          "id": "o4",
+          "text": "Sarankan memakai surat dengan ejaan keliru untuk sementara.",
+          "reason": "Perbedaan nama dapat mengganggu proses lain yang memakai surat."
+        },
+        {
+          "id": "o3",
+          "text": "Jelaskan cara pemohon mengajukan koreksi sendiri.",
+          "reason": "Jalurnya sah, tetapi menambah beban ketika petugas bisa segera membantu."
+        },
+        {
+          "id": "o2",
+          "text": "Periksa bukti identitas, masukkan pengajuan koreksi nama melalui sistem, dan sampaikan kapan pemohon dapat mengambil surat yang diperbaiki.",
+          "reason": "Dokumen diperbaiki, tetapi kebutuhan bukti kunjungan belum dijawab."
+        },
+        {
+          "id": "o5",
+          "text": "Ubah ejaan dengan pena dan serahkan cetakan sebagai final.",
+          "reason": "Catatan resmi tetap salah dan cetakan berubah tanpa proses yang sah."
+        },
+        {
+          "id": "o1",
+          "text": "Cek identitas, proses koreksi, dan beri bukti kunjungan resmi.",
+          "reason": "Koreksi langsung berjalan dan pemohon mendapat bukti yang sah hari ini."
+        }
+      ],
+      "explanation": "Tanda terima menggambarkan tahap sekarang. Surat baru dapat dipakai setelah koreksi resmi selesai.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-08",
+      "subtest": "TKP",
+      "topic": "Pelayanan publik",
+      "difficulty": "sedang",
+      "stem": "Warga berulang kali masuk antrean salah. Tata ruang tidak dapat diubah minggu ini. Anda dapat memindahkan penunjuk dan mencatat pengaruhnya. Apa langkah Anda?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Perjelas penunjuk sebelum percabangan dengan istilah warga dan ukur salah antre.",
+          "reason": "Informasi terlihat saat dibutuhkan dan pencatatan menunjukkan hasil perubahan."
+        },
+        {
+          "id": "o3",
+          "text": "Tempatkan petugas pemberi arah saat jam sibuk jika tersedia.",
+          "reason": "Sebagian warga terbantu, tetapi layanan bergantung pada ketersediaan petugas."
+        },
+        {
+          "id": "o5",
+          "text": "Hapus penunjuk agar semua warga bertanya saat masuk.",
+          "reason": "Antrean informasi bertambah dan pemilihan jalur tetap memerlukan staf."
+        },
+        {
+          "id": "o2",
+          "text": "Pindah penunjuk yang lebih jelas ke sebelum titik percabangan.",
+          "reason": "Pilihan jalur lebih jelas, tetapi dampaknya belum terukur untuk perbaikan berikutnya."
+        },
+        {
+          "id": "o4",
+          "text": "Perbesar penunjuk yang ada di belakang meja dan minta warga memperhatikan petunjuk itu ketika tiba di depan antrean.",
+          "reason": "Tulisan lebih terlihat setelah warga telanjur memilih jalur."
+        }
+      ],
+      "explanation": "Tempatkan informasi sebelum pengguna memilih dan periksa apakah perubahan mengurangi salah antre.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-09",
+      "subtest": "TKP",
+      "topic": "Jejaring kerja",
+      "difficulty": "sedang",
+      "stem": "Kampus dan kelurahan membuka kelas komputer bersama lima hari lagi. Keduanya sudah menyediakan pengajar, tetapi masing-masing mengira pihak lain menyiapkan perangkat. Anda koordinator. Apa langkah Anda?",
+      "options": [
+        {
+          "id": "o4",
+          "text": "Sewa perangkat memakai anggaran sebelum persetujuan.",
+          "reason": "Pengeluaran mungkin tidak berwenang dan bantuan mitra belum diperiksa."
+        },
+        {
+          "id": "o2",
+          "text": "Hubungi penanggung jawab kampus dan kelurahan, jelaskan jumlah perangkat yang masih kurang, dan mintakan usulan kontribusi.",
+          "reason": "Masalah diketahui, tetapi belum ada orang yang memastikan perangkat tersedia tepat waktu."
+        },
+        {
+          "id": "o5",
+          "text": "Minta kedua pihak mencari perangkat tanpa membagi kebutuhan.",
+          "reason": "Pekerjaan dapat tumpang tindih atau meninggalkan kekurangan."
+        },
+        {
+          "id": "o1",
+          "text": "Sepakati kebutuhan, pemilik tugas, dan tenggat konfirmasi bersama mitra.",
+          "reason": "Selisih asumsi berubah menjadi tugas dan komitmen yang bisa diperiksa."
+        },
+        {
+          "id": "o3",
+          "text": "Minta seorang pengajar membawa perangkat cadangan jika ada.",
+          "reason": "Bantuan mungkin berguna, tetapi jumlah kebutuhan dan ketersediaan belum diketahui."
+        }
+      ],
+      "explanation": "Sepakati kebutuhan dan penanggung jawab sebelum tenggat, lalu jadwalkan konfirmasi.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-10",
+      "subtest": "TKP",
+      "topic": "Jejaring kerja",
+      "difficulty": "sukar",
+      "stem": "Dua unit perlu data dari mitra yang hanya bisa membuat satu rekap bulanan. Unit pertama perlu waktu kedatangan, sedangkan unit kedua cukup dengan jumlah harian. Anda diminta menyatukan permintaan. Apa tindakan Anda?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "Minta mitra mengirimkan catatan mentah lengkap.",
+          "reason": "Beban dan paparan rincian bertambah tanpa kaitan yang jelas dengan tujuan."
+        },
+        {
+          "id": "o4",
+          "text": "Kirim dua permintaan pada waktu berbeda.",
+          "reason": "Mitra tetap harus mengerjakan dua rekap."
+        },
+        {
+          "id": "o1",
+          "text": "Sepakati data minimum bersama dan turunkan jumlah harian dari satu rekap.",
+          "reason": "Satu sumber memenuhi kedua kebutuhan dengan beban yang sanggup ditangani mitra."
+        },
+        {
+          "id": "o3",
+          "text": "Sepakati rekap jumlah harian sebagai keluaran bersama, karena itu tingkat rincian yang paling mudah disiapkan oleh mitra setiap bulan.",
+          "reason": "Permintaan mudah dipenuhi tetapi waktu kedatangan yang dibutuhkan unit pertama hilang."
+        },
+        {
+          "id": "o2",
+          "text": "Tetapkan jadwal pengiriman bulanan dengan mitra dan minta kedua unit mengusulkan variabel yang akan mereka pakai sebelum tanggal pengiriman.",
+          "reason": "Jadwal membantu, tetapi perbedaan definisi dan rincian belum diselesaikan."
+        }
+      ],
+      "explanation": "Gabungkan kebutuhan menjadi satu permintaan. Turunkan ringkasan dari data minimum yang disepakati bersama.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-11",
+      "subtest": "TKP",
+      "topic": "Jejaring kerja",
+      "difficulty": "mudah",
+      "stem": "Bagian distribusi membantu tim Anda memperbaiki keterlambatan paket. Mereka ingin tahu dampak jadwal serah terima yang baru. Anda punya catatan dua pekan. Apa langkah Anda?",
+      "options": [
+        {
+          "id": "o2",
+          "text": "Kirim ringkasan dua pekan dan ucapkan terima kasih.",
+          "reason": "Permintaan terjawab, tetapi dampak pada pekerjaan mitra belum dapat dinilai bersama."
+        },
+        {
+          "id": "o4",
+          "text": "Kirim ucapan terima kasih tanpa membahas hasil.",
+          "reason": "Kerja sama dihargai, tetapi pertanyaan tentang dampak belum dijawab."
+        },
+        {
+          "id": "o5",
+          "text": "Simpan catatan karena masalah di tim Anda sudah selesai.",
+          "reason": "Mitra kehilangan kesempatan mengetahui apakah perubahan membantunya."
+        },
+        {
+          "id": "o3",
+          "text": "Ceritakan kesan sementara saat kebetulan bertemu.",
+          "reason": "Mitra mendapat kabar, tetapi belum menerima catatan yang dapat dipakai bersama."
+        },
+        {
+          "id": "o1",
+          "text": "Bagikan ringkasan, bahas dampaknya dengan mitra, dan jadwalkan tinjauan.",
+          "reason": "Mitra mengetahui hasil dan dapat mengungkap masalah yang tidak terlihat dalam catatan tim Anda."
+        }
+      ],
+      "explanation": "Umpan balik membantu kedua unit menguji apakah perubahan berhasil di seluruh alur kerja.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-12",
+      "subtest": "TKP",
+      "topic": "Jejaring kerja",
+      "difficulty": "sedang",
+      "stem": "Mitra menyediakan penerjemah pada Jumat. Unit Anda memiliki ruang pada Kamis. Peserta memerlukan ruang dan penerjemah bersamaan. Anda boleh menjajaki perubahan, tetapi penetapan memerlukan persetujuan. Apa langkah Anda?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "Tanyakan pilihan hari kepada peserta sebelum mengecek sumber daya.",
+          "reason": "Masukan berguna, tetapi pilihan yang diusulkan bisa tidak layak."
+        },
+        {
+          "id": "o2",
+          "text": "Laporkan benturan jadwal kepada penanggung jawab dan usulkan pemindahan hari yang tampaknya paling mudah dijalankan.",
+          "reason": "Jalur keputusan benar, tetapi ketersediaan dan dampak bagi mitra belum diuji."
+        },
+        {
+          "id": "o1",
+          "text": "Uji kelayakan ruang dan penerjemah dengan mitra, lalu ajukan persetujuan.",
+          "reason": "Kedua kebutuhan diperiksa dan pengumuman menunggu persetujuan."
+        },
+        {
+          "id": "o4",
+          "text": "Pertahankan Kamis dan beri bahan tertulis sebagai pengganti penerjemah.",
+          "reason": "Ruang tersedia, tetapi bantuan bahasa yang diperlukan selama acara belum terpenuhi."
+        },
+        {
+          "id": "o5",
+          "text": "Umumkan Jumat sebelum memastikan ruang.",
+          "reason": "Peserta memperoleh kepastian semu dan berisiko perlu mengubah rencana."
+        }
+      ],
+      "explanation": "Gunakan kedua kebutuhan sebagai syarat bersama. Periksa kelayakan sebelum meminta penetapan.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-13",
+      "subtest": "TKP",
+      "topic": "Jejaring kerja",
+      "difficulty": "sedang",
+      "stem": "Dua daftar menempatkan pendataan yang sama pada unit berbeda. Keduanya sudah mulai bekerja dan Anda menjadi penghubung proyek. Apa langkah Anda?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Sepakati pemilik tugas dan gabungkan hasil sah ke satu daftar revisi.",
+          "reason": "Pembagian baru menghentikan duplikasi dan menyelamatkan pekerjaan yang sudah berguna."
+        },
+        {
+          "id": "o5",
+          "text": "Biarkan dua unit menyelesaikan pekerjaan agar ada dua hasil.",
+          "reason": "Duplikasi berlanjut dan hasil bisa memakai dasar berbeda."
+        },
+        {
+          "id": "o2",
+          "text": "Hubungi kedua unit, tunjukkan sumber tumpang tindih, dan minta mereka menyepakati unit yang melanjutkan pendataan.",
+          "reason": "Kepemilikan mulai dibahas, tetapi pekerjaan awal dan daftar rujukan belum disatukan."
+        },
+        {
+          "id": "o3",
+          "text": "Kirim kembali kedua daftar yang sudah beredar, beri tanda pada nama tugas yang sama, dan ingatkan bahwa pembagian masih dibicarakan.",
+          "reason": "Masalah diketahui, tetapi masih ada dua rujukan yang bertentangan."
+        },
+        {
+          "id": "o4",
+          "text": "Pilih unit yang paling cepat menjawab dan hapus hasil unit lain.",
+          "reason": "Kecepatan jawaban bukan dasar mandat dan hasil sah mungkin hilang."
+        }
+      ],
+      "explanation": "Tetapkan satu pemilik dan satu daftar rujukan. Tinjau hasil yang sudah ada sebelum menghentikan duplikasi.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-14",
+      "subtest": "TKP",
+      "topic": "Jejaring kerja",
+      "difficulty": "sukar",
+      "stem": "Sehari sebelum tenggat proyek, mitra memberi saran lisan yang bertentangan dengan keputusan rapat. Anda tidak berwenang mengubah keputusan. Sebagian pekerjaan dapat berjalan dengan kedua pilihan. Apa tindakan Anda?",
+      "options": [
+        {
+          "id": "o4",
+          "text": "Biarkan setiap unit memilih versi sendiri.",
+          "reason": "Hasil kerja menjadi sulit digabung karena memakai dasar berbeda."
+        },
+        {
+          "id": "o3",
+          "text": "Sampaikan bahwa saran akan dibahas setelah tenggat.",
+          "reason": "Harapan mitra dikelola, tetapi kesempatan mempertimbangkan saran sebelum tenggat hilang."
+        },
+        {
+          "id": "o2",
+          "text": "Ringkas perbedaan saran baru dan keputusan rapat, lalu minta penanggung jawab menetapkan versi sebelum proyek dilanjutkan.",
+          "reason": "Proses sah diikuti, tetapi pekerjaan yang siap ikut tertunda."
+        },
+        {
+          "id": "o1",
+          "text": "Minta keputusan atas perbedaan sambil melanjutkan bagian yang tidak terdampak.",
+          "reason": "Kewenangan terjaga dan waktu digunakan pada pekerjaan yang tetap berguna."
+        },
+        {
+          "id": "o5",
+          "text": "Ubah catatan rapat mengikuti saran lisan.",
+          "reason": "Riwayat dan mandat keputusan berubah tanpa persetujuan."
+        }
+      ],
+      "explanation": "Pisahkan pekerjaan yang bergantung pada keputusan dari pekerjaan yang bisa terus berjalan.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-15",
+      "subtest": "TKP",
+      "topic": "Jejaring kerja",
+      "difficulty": "mudah",
+      "stem": "Penghubung proyek dari dinas mitra cuti mendadak. Ia menyimpan kontak dan status tugas di folder bersama. Tenggat tiga hari lagi. Sebagai anggota tim, apa langkah Anda?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "Bantu menjawab pesan masuk sebatas tugas Anda.",
+          "reason": "Ada bantuan terbatas, tetapi mitra belum tahu siapa penghubung barunya."
+        },
+        {
+          "id": "o1",
+          "text": "Minta pengganti resmi, ringkas status pekerjaan, dan kabari mitra.",
+          "reason": "Pengalihan resmi, pengetahuan pekerjaan, dan jalur komunikasi mitra tetap terjaga."
+        },
+        {
+          "id": "o5",
+          "text": "Umumkan diri sebagai pengambil keputusan proyek.",
+          "reason": "Peran komunikasi sementara tidak memberi mandat mengambil semua keputusan."
+        },
+        {
+          "id": "o2",
+          "text": "Laporkan cuti kepada koordinator dan kirim tautan folder bersama.",
+          "reason": "Penunjukan dapat dimulai, tetapi ringkasan untuk pengganti dan komunikasi dengan mitra belum disiapkan."
+        },
+        {
+          "id": "o4",
+          "text": "Teruskan pesan ke rekan yang sedang cuti.",
+          "reason": "Respons bergantung pada orang yang tidak tersedia."
+        }
+      ],
+      "explanation": "Serah terima membutuhkan penetapan, ringkasan yang bisa dipakai, dan pemberitahuan kepada mitra.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-16",
+      "subtest": "TKP",
+      "topic": "Sosial budaya",
+      "difficulty": "sedang",
+      "stem": "Agenda orientasi relawan memakai contoh yang hanya akrab bagi warga pusat kota. Peserta dari pesisir lebih jarang menjawab, tetapi ikut berdiskusi setelah diminta bercerita tentang tempat tinggalnya. Anda mengelola sesi berikutnya. Apa tindakan Anda?",
+      "options": [
+        {
+          "id": "o4",
+          "text": "Pisahkan peserta pesisir ke sesi khusus tanpa mendiskusikannya.",
+          "reason": "Pemisahan mengurangi kesempatan saling mengenal dan mengabaikan kebutuhan yang sebenarnya."
+        },
+        {
+          "id": "o2",
+          "text": "Siapkan contoh dari kehidupan warga pesisir yang sudah Anda kenal dan masukkan ke materi agar isinya lebih beragam.",
+          "reason": "Materi lebih dekat untuk sebagian peserta, tetapi asumsi Anda belum diuji dan kesempatan bicara belum diperbaiki."
+        },
+        {
+          "id": "o5",
+          "text": "Nilai peserta yang jarang menjawab sebagai kurang berminat.",
+          "reason": "Penilaian memakai dugaan padahal mereka aktif ketika topik terasa relevan."
+        },
+        {
+          "id": "o1",
+          "text": "Pakai contoh dari berbagai peserta dan beri giliran untuk menanggapinya.",
+          "reason": "Pengalaman peserta menjadi bahan belajar sekaligus membuka kesempatan berpartisipasi."
+        },
+        {
+          "id": "o3",
+          "text": "Ulangi contoh pusat kota dengan tempo lebih pelan.",
+          "reason": "Tempo bisa membantu pemahaman, tetapi konteks contoh tetap sempit."
+        }
+      ],
+      "explanation": "Gunakan kontribusi nyata peserta untuk memperkaya latihan bersama dan beri akses setara untuk berbicara.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-17",
+      "subtest": "TKP",
+      "topic": "Sosial budaya",
+      "difficulty": "mudah",
+      "stem": "Dalam rapat daring, seorang rekan sering dipotong karena cara bicaranya pelan. Anda memimpin rapat dan memiliki fitur giliran bicara. Apa respons Anda?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "Lewati pendapatnya untuk menjaga tempo rapat.",
+          "reason": "Kecepatan tercapai dengan mengorbankan partisipasi yang adil."
+        },
+        {
+          "id": "o1",
+          "text": "Pulihkan gilirannya dan terapkan aturan giliran kepada semua.",
+          "reason": "Gagasan yang terputus dapat disampaikan dan pola pemotongan ditangani untuk seluruh peserta."
+        },
+        {
+          "id": "o4",
+          "text": "Ringkas sendiri apa yang Anda kira hendak ia katakan.",
+          "reason": "Ringkasan bisa keliru dan belum memberi ruang kepada pemilik gagasan."
+        },
+        {
+          "id": "o3",
+          "text": "Berikan kesempatan kepada rekan yang terpotong untuk menuliskan usul di dokumen bersama setelah rapat supaya pendapatnya tercatat.",
+          "reason": "Usul masih bisa masuk, tetapi kehilangan kesempatan dibahas saat keputusan disusun."
+        },
+        {
+          "id": "o2",
+          "text": "Minta peserta yang memotong menunggu sesaat agar rekan yang sedang berbicara bisa menyelesaikan pendapatnya.",
+          "reason": "Kesempatan bicara dipulihkan, tetapi kebiasaan memotong belum ditangani untuk sisa rapat."
+        }
+      ],
+      "explanation": "Pulihkan giliran yang hilang dan atur jalannya rapat agar semua dapat menyelesaikan pendapat.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-18",
+      "subtest": "TKP",
+      "topic": "Sosial budaya",
+      "difficulty": "sukar",
+      "stem": "Dua kelompok relawan berbeda pandangan tentang makanan acara. Sebagian punya pantangan dan sebagian lain punya anggaran ketat. Kegiatan memakai konsumsi bersama dan vendor dapat memberi daftar bahan. Anda menyusun pesanan. Apa langkah Anda?",
+      "options": [
+        {
+          "id": "o2",
+          "text": "Minta vendor memilih menu yang biasa memenuhi beberapa pantangan sekaligus dengan harga yang tidak melampaui anggaran.",
+          "reason": "Pilihan bertambah, tetapi kebutuhan nyata belum ditanyakan dan kesesuaian bahan belum dipastikan."
+        },
+        {
+          "id": "o4",
+          "text": "Pesan menu termurah dan minta yang keberatan membawa sendiri.",
+          "reason": "Beban anggaran dialihkan ke kelompok yang punya pantangan."
+        },
+        {
+          "id": "o1",
+          "text": "Konfirmasi kebutuhan secara privat, lalu cocokkan bahan, anggaran, dan pilihan menu.",
+          "reason": "Kebutuhan dan biaya ditangani bersamaan tanpa meminta peserta memaparkan alasan pribadi di forum."
+        },
+        {
+          "id": "o5",
+          "text": "Minta forum menentukan pantangan mana yang pantas dihormati lewat suara mayoritas.",
+          "reason": "Kebutuhan minoritas bergantung pada izin mayoritas dan privasi dapat terganggu."
+        },
+        {
+          "id": "o3",
+          "text": "Bagikan daftar bahan dan minta peserta memilih setelah pesanan tiba.",
+          "reason": "Transparansi membantu, tetapi peserta dapat kehabisan pilihan yang dapat mereka makan."
+        }
+      ],
+      "explanation": "Susun pesanan berdasarkan kebutuhan yang dikonfirmasi. Periksa daftar bahan dan biaya sebelum menetapkan pilihan.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-19",
+      "subtest": "TKP",
+      "topic": "Sosial budaya",
+      "difficulty": "sedang",
+      "stem": "Di ruang bersama, satu kelompok ingin memutar rekaman acara adat saat jam istirahat. Kelompok lain perlu ketenangan untuk pulih dari tugas yang bising. Anda mengelola jadwal ruang dan tempat alternatif terbatas. Apa langkah Anda?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "Minta kelompok pemutar rekaman menggunakan volume lebih rendah selama istirahat tanpa membahas kapan peserta lain membutuhkan ketenangan.",
+          "reason": "Ada pengurangan gangguan, tetapi kebutuhan menikmati rekaman atau waktu tenang belum dipetakan."
+        },
+        {
+          "id": "o2",
+          "text": "Setelah mendengar kebutuhan kedua pihak, bagi waktu penggunaan supaya masing-masing mendapat jatah ruang saat istirahat.",
+          "reason": "Jadwal memberi ruang bagi keduanya, tetapi belum ada kesepakatan tentang peninjauan jika pengaturan gagal."
+        },
+        {
+          "id": "o4",
+          "text": "Hentikan semua pemutaran karena salah satu pihak mengeluh.",
+          "reason": "Satu kebutuhan terlayani, sementara alternatif pemanfaatan ruang bersama tidak diperiksa."
+        },
+        {
+          "id": "o5",
+          "text": "Biarkan kelompok yang datang lebih dahulu menentukan volume sepanjang jam istirahat.",
+          "reason": "Urutan datang menjadi dasar yang tidak menyelesaikan benturan kebutuhan."
+        },
+        {
+          "id": "o1",
+          "text": "Sepakati pengaturan waktu atau volume dan tinjau dampaknya bersama.",
+          "reason": "Kedua kebutuhan dipertimbangkan dan pengaturan dapat disesuaikan dari pengalaman nyata."
+        }
+      ],
+      "explanation": "Kesepakatan perlu memuat pengaturan yang bisa dijalankan dan cara meninjau hasilnya bersama.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-20",
+      "subtest": "TKP",
+      "topic": "Sosial budaya",
+      "difficulty": "sedang",
+      "stem": "Seorang rekan baru meminta namanya diucapkan sesuai caranya memperkenalkan diri. Beberapa anggota memakai sebutan pengganti karena merasa lebih mudah. Anda akan memperkenalkannya kepada tim lintas unit. Apa yang Anda lakukan?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Konfirmasi dan gunakan pengucapannya, lalu koreksi sebutan yang keliru.",
+          "reason": "Preferensi rekan dihormati dan tim menerima contoh pengucapan yang tepat tanpa mempermalukannya."
+        },
+        {
+          "id": "o5",
+          "text": "Jadikan nama rekan bahan permainan tebak pengucapan tanpa persetujuan.",
+          "reason": "Rekan dijadikan bahan perhatian dan berpotensi dipermalukan."
+        },
+        {
+          "id": "o2",
+          "text": "Gunakan pengucapan yang sudah ia minta ketika memperkenalkannya.",
+          "reason": "Rekan dihargai, tetapi sebutan pengganti dapat berlanjut jika kekeliruan berikutnya dibiarkan."
+        },
+        {
+          "id": "o3",
+          "text": "Perkenalkan dengan jabatan saja pada pertemuan pertama.",
+          "reason": "Salah sebut dihindari, tetapi nama yang ingin digunakan rekan tidak dikenalkan."
+        },
+        {
+          "id": "o4",
+          "text": "Minta rekan memilih nama pendek agar semua mudah mengingat.",
+          "reason": "Beban penyesuaian jatuh pada rekan meskipun ia sudah menyatakan preferensi."
+        }
+      ],
+      "explanation": "Konfirmasi preferensi kepada pemilik nama dan bimbing tim dengan koreksi singkat saat diperlukan.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-21",
+      "subtest": "TKP",
+      "topic": "Sosial budaya",
+      "difficulty": "sukar",
+      "stem": "Panitia kelas warga memakai ilustrasi yang menampilkan satu kelompok usia sebagai selalu lemah dalam teknologi. Dua peserta senior menyampaikan keberatan. Materi dapat direvisi sebelum kelas besok. Apa tindakan Anda?",
+      "options": [
+        {
+          "id": "o4",
+          "text": "Lepas ilustrasi dari kelas tertentu saja.",
+          "reason": "Kelas itu terhindar, sementara materi yang sama dapat dipakai di kelas berikutnya."
+        },
+        {
+          "id": "o3",
+          "text": "Berikan penjelasan lisan bahwa ilustrasi hanya gurauan.",
+          "reason": "Maksud dijelaskan, tetapi materi yang menggeneralisasi masih dipakai."
+        },
+        {
+          "id": "o1",
+          "text": "Tanggapi keberatan, revisi ilustrasi, dan cek penerimaan peserta.",
+          "reason": "Stereotip dihilangkan dan pengguna terlibat menilai hasil perbaikan."
+        },
+        {
+          "id": "o2",
+          "text": "Ganti ilustrasi dengan contoh yang menunjukkan bahwa kemampuan memakai teknologi tidak bisa ditebak dari usia seseorang.",
+          "reason": "Isi menjadi inklusif, tetapi keberatan peserta belum direspons dan hasil revisi belum diperiksa dari sudut pandang mereka."
+        },
+        {
+          "id": "o5",
+          "text": "Minta peserta senior membuktikan bahwa kelompoknya dapat memakai teknologi.",
+          "reason": "Tanggung jawab mengoreksi stereotip dialihkan kepada orang yang terdampak."
+        }
+      ],
+      "explanation": "Tanggapi masukan dan revisi contoh agar peserta dinilai menurut kemampuan yang beragam.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-22",
+      "subtest": "TKP",
+      "topic": "Sosial budaya",
+      "difficulty": "mudah",
+      "stem": "Petugas acara mendapati seorang peserta lebih memahami instruksi melalui demonstrasi dibanding penjelasan tertulis. Petugas punya alat peraga dan masih harus melayani kelompok dengan cara belajar berbeda. Apa langkah Anda?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Peragakan langkahnya, pertahankan panduan, dan cek pemahaman lewat praktik.",
+          "reason": "Beberapa cara mengakses informasi tersedia dan pemahaman dapat diperiksa langsung."
+        },
+        {
+          "id": "o3",
+          "text": "Bacakan semua petunjuk tertulis lebih keras.",
+          "reason": "Volume berubah, tetapi peserta yang butuh contoh tindakan belum melihatnya."
+        },
+        {
+          "id": "o5",
+          "text": "Lanjutkan dengan petunjuk tertulis saja agar semua diperlakukan sama.",
+          "reason": "Kesamaan format mengabaikan perbedaan akses pada instruksi."
+        },
+        {
+          "id": "o2",
+          "text": "Peragakan langkah dengan alat yang ada dan berikan panduan tertulis agar peserta dapat mengikuti penjelasan melalui dua cara.",
+          "reason": "Dua cara tersedia, tetapi belum diketahui apakah peserta bisa menjalankan tugas setelah menerima instruksi."
+        },
+        {
+          "id": "o4",
+          "text": "Pisahkan peserta ke ruang lain tanpa bertanya.",
+          "reason": "Peserta kehilangan kesempatan belajar bersama dan kebutuhannya diasumsikan."
+        }
+      ],
+      "explanation": "Gabungkan cara menjelaskan dan gunakan praktik untuk mengetahui apakah instruksi dapat diikuti.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-23",
+      "subtest": "TKP",
+      "topic": "Adaptasi terhadap perkembangan teknologi informasi dan komunikasi",
+      "difficulty": "sedang",
+      "stem": "Portal layanan baru tidak bisa digunakan beberapa warga yang hanya memiliki ponsel lama. Loket memiliki komputer resmi. Prosedur membolehkan pendampingan tanpa menyimpan sandi pengguna. Apa tindakan Anda?",
+      "options": [
+        {
+          "id": "o4",
+          "text": "Minta warga mencoba kembali ketika memiliki ponsel lebih baru.",
+          "reason": "Akses ditunda padahal perangkat resmi masih tersedia."
+        },
+        {
+          "id": "o2",
+          "text": "Arahkan warga ke komputer resmi, dampingi pemakaian, dan pastikan warga memasukkan kata sandinya sendiri.",
+          "reason": "Layanan berjalan dan sandi terjaga, tetapi kendala berulang belum dibawa ke pengelola portal."
+        },
+        {
+          "id": "o5",
+          "text": "Kumpulkan sandi warga untuk mengerjakan pengajuan setelah loket tutup.",
+          "reason": "Pengumpulan sandi menghilangkan kendali warga dan bertentangan dengan prosedur pendampingan."
+        },
+        {
+          "id": "o3",
+          "text": "Siapkan petunjuk umum penggunaan portal dan alamat tempat yang memiliki perangkat lebih baru agar warga dapat memilih sendiri ke mana akan datang.",
+          "reason": "Jalur alternatif diberikan, tetapi pemohon harus menanggung tambahan perjalanan dan belum tentu bisa menyelesaikan tugas."
+        },
+        {
+          "id": "o1",
+          "text": "Dampingi di komputer resmi tanpa memegang sandi, lalu laporkan kendala portal.",
+          "reason": "Akses dipulihkan, kendali akun tetap pada warga, dan penyebab layanan eksklusif dapat ditindaklanjuti."
+        }
+      ],
+      "explanation": "Gunakan perangkat resmi untuk memulihkan akses, dengan sandi tetap dipegang pemilik akun.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-24",
+      "subtest": "TKP",
+      "topic": "Adaptasi terhadap perkembangan teknologi informasi dan komunikasi",
+      "difficulty": "sukar",
+      "stem": "Unit menguji alat pembuat draf otomatis. Aturan uji melarang memasukkan data pribadi dan mewajibkan hasil diperiksa sebelum dipakai. Anda mendapat bahan keluhan berisi nama dan rincian warga. Bagaimana menguji alat?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "Salin keluhan asli ke alat dan hapus nama dari draf keluarannya.",
+          "reason": "Data pribadi sudah masuk ke alat sebelum penghapusan hasil."
+        },
+        {
+          "id": "o1",
+          "text": "Uji contoh sintetis dengan pedoman layanan dan dokumentasikan kesalahan.",
+          "reason": "Uji tetap relevan tanpa data pribadi dan menghasilkan bukti kualitas untuk evaluasi."
+        },
+        {
+          "id": "o4",
+          "text": "Hentikan uji tanpa memberi alasan atau mengusulkan contoh aman.",
+          "reason": "Data terjaga, tetapi mandat mengevaluasi alat tidak berjalan meski tersedia cara yang sah."
+        },
+        {
+          "id": "o3",
+          "text": "Batasi uji pada format surat tanpa menguji isi.",
+          "reason": "Format dapat diperiksa dengan aman, tetapi ketepatan bahasa dan saran alat belum diuji."
+        },
+        {
+          "id": "o2",
+          "text": "Uji dengan skenario sintetis dan baca ulang draf untuk memastikan isinya layak.",
+          "reason": "Data terlindungi dan draf ditinjau, tetapi hasil belum dinilai dengan patokan yang dapat diperiksa ulang oleh tim."
+        }
+      ],
+      "explanation": "Gunakan bahan sintetis yang menguji struktur pekerjaan, lalu nilai keluaran dengan pedoman yang sama seperti draf biasa.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-25",
+      "subtest": "TKP",
+      "topic": "Adaptasi terhadap perkembangan teknologi informasi dan komunikasi",
+      "difficulty": "mudah",
+      "stem": "Unit mengganti aplikasi rapat. Dalam latihan, tombol penting sulit ditemukan oleh rekan yang menavigasi dengan keyboard. Ada cara alternatif resmi dan tim TI menerima laporan. Apa tindakan Anda?",
+      "options": [
+        {
+          "id": "o2",
+          "text": "Kirim langkah alternatif dari panduan resmi, termasuk tombol yang perlu ditekan supaya undangan rapat dapat digunakan lewat keyboard.",
+          "reason": "Akses saat ini membaik, tetapi penyebab pada aplikasi baru belum dilaporkan."
+        },
+        {
+          "id": "o4",
+          "text": "Minta rekan mengikuti hasil rapat lewat catatan saja.",
+          "reason": "Rekan kehilangan kesempatan berpartisipasi saat rapat berlangsung."
+        },
+        {
+          "id": "o5",
+          "text": "Pinjamkan akun Anda agar rekan mencoba tampilan yang sama.",
+          "reason": "Berbagi akun menambah risiko dan tidak memperbaiki cara mencapai tombol."
+        },
+        {
+          "id": "o1",
+          "text": "Uji jalur keyboard bersama rekan dan laporkan tombol yang bermasalah.",
+          "reason": "Pertemuan dapat diikuti sekarang dan hambatan desain dapat diperiksa oleh tim TI."
+        },
+        {
+          "id": "o3",
+          "text": "Bagikan panduan bergambar yang menunjukkan letak tombol dan cara membukanya dengan tetikus agar peserta dapat mengikuti rapat.",
+          "reason": "Panduan bermanfaat untuk tetikus, tetapi kebutuhan keyboard belum terjawab."
+        }
+      ],
+      "explanation": "Tangani akses dalam rapat sekarang dan laporkan langkah yang membuat kontrol sulit dicapai.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-26",
+      "subtest": "TKP",
+      "topic": "Adaptasi terhadap perkembangan teknologi informasi dan komunikasi",
+      "difficulty": "sedang",
+      "stem": "Rekap baru memberi ringkasan otomatis. Setelah migrasi, satu kategori berisi nilai kosong yang oleh sistem dihitung sebagai nol. Anda bertugas mengirim sekitar siang dan dapat menunda ringkasan kategori itu dengan penjelasan. Apa langkah Anda?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "Tunda seluruh rekap meski kategori lain sudah diverifikasi.",
+          "reason": "Risiko angka keliru dihindari, tetapi bagian yang siap ikut tertahan."
+        },
+        {
+          "id": "o1",
+          "text": "Cek catatan asal, tahan kategori keliru, laporkan pemetaan, dan kirim bagian valid.",
+          "reason": "Angka yang layak masih dapat dipakai, keterbatasan terlihat, dan akar masalah ditelusuri."
+        },
+        {
+          "id": "o2",
+          "text": "Pisahkan kategori itu dari rekap utama, jelaskan alasan penundaan, dan kirim hanya bagian yang sudah dinyatakan valid.",
+          "reason": "Pembaca terlindungi, tetapi penyebab salah pemetaan belum diverifikasi untuk perbaikan."
+        },
+        {
+          "id": "o4",
+          "text": "Ganti semua nilai kosong dengan rata-rata kategori untuk mengejar tenggat.",
+          "reason": "Isian baru diperkirakan tanpa dasar dari catatan asal."
+        },
+        {
+          "id": "o5",
+          "text": "Kirim ringkasan otomatis tanpa menyebut kategori bermasalah.",
+          "reason": "Penerima dapat menganggap angka nol sebagai kejadian yang benar-benar diukur."
+        }
+      ],
+      "explanation": "Bedakan nilai nol dan data kosong. Tahan bagian terdampak sambil memeriksa pemetaan yang salah.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-27",
+      "subtest": "TKP",
+      "topic": "Adaptasi terhadap perkembangan teknologi informasi dan komunikasi",
+      "difficulty": "sukar",
+      "stem": "Aplikasi berbagi dokumen baru memakai tautan terbuka secara bawaan. Proyek memuat draf internal dan direktori anggota. Aturan unit membatasi berkas itu kepada tim. Anda mengelola folder proyek. Apa langkah Anda?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "Biarkan tautan terbuka demi memudahkan anggota yang terlambat masuk.",
+          "reason": "Orang di luar tim dapat mengakses dokumen yang dibatasi."
+        },
+        {
+          "id": "o2",
+          "text": "Ganti setelan bawaan agar dokumen hanya terbuka untuk anggota tim, kemudian beri tahu anggota bahwa izin folder telah diperbarui.",
+          "reason": "Pengaturan lebih aman, tetapi belum teruji apakah akses lama masih bisa dipakai."
+        },
+        {
+          "id": "o3",
+          "text": "Hapus tautan dari pesan terakhir saja.",
+          "reason": "Tautan yang telah diterima sebelumnya masih mungkin berlaku."
+        },
+        {
+          "id": "o4",
+          "text": "Tambahkan keterangan internal di nama folder dan pada awal setiap dokumen, sambil mempertahankan pengaturan akses yang dipakai selama ini.",
+          "reason": "Label mengingatkan pembaca namun tidak membatasi akses."
+        },
+        {
+          "id": "o1",
+          "text": "Batasi akses, uji dari luar tim, dan bagikan tautan resmi.",
+          "reason": "Pengaturan diuji dari sisi luar dan tim mendapat jalur kerja yang terkendali."
+        }
+      ],
+      "explanation": "Penggantian platform menuntut pemeriksaan izin nyata. Tes sebagai pengguna tanpa akses membantu mengonfirmasi pembatasan.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-28",
+      "subtest": "TKP",
+      "topic": "Adaptasi terhadap perkembangan teknologi informasi dan komunikasi",
+      "difficulty": "sedang",
+      "stem": "Aplikasi penjadwalan baru tidak mengirim pengingat ke sebagian pengguna. Daftar agenda resmi masih benar. Anda dapat membuat pemberitahuan melalui kanal resmi sementara dan tim TI sedang menyelidiki. Apa langkah Anda?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Kirim pengingat dari agenda resmi, catat kasus gagal, dan akhiri setelah perbaikan teruji.",
+          "reason": "Peserta menerima pengingat yang akurat, tim TI mendapat contoh, dan alur ganda tidak berjalan tanpa batas."
+        },
+        {
+          "id": "o4",
+          "text": "Salin agenda ke kalender pribadi agar mudah mengirim pengingat.",
+          "reason": "Salinan pribadi dapat berbeda dari agenda resmi dan detailnya keluar dari pengelolaan unit."
+        },
+        {
+          "id": "o3",
+          "text": "Minta pengguna memeriksa agenda sendiri tiap hari.",
+          "reason": "Agenda dapat diakses, tetapi risiko lupa tetap tinggi selama gangguan."
+        },
+        {
+          "id": "o2",
+          "text": "Gunakan kanal resmi lain untuk mengirim pengingat berdasarkan agenda yang telah disetujui, disertai pemberitahuan tentang gangguan.",
+          "reason": "Jadwal terbantu dalam jangka pendek, tetapi bahan diagnosis dan syarat mengakhiri alur ganda belum jelas."
+        },
+        {
+          "id": "o5",
+          "text": "Buat janji baru untuk semua agenda dengan waktu yang sama.",
+          "reason": "Duplikasi acara dapat membuat peserta bingung dan tidak menyelesaikan gangguan pengingat."
+        }
+      ],
+      "explanation": "Gunakan agenda resmi sebagai satu sumber dan kelola pengingat sementara sampai kanal baru terbukti pulih.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-29",
+      "subtest": "TKP",
+      "topic": "Adaptasi terhadap perkembangan teknologi informasi dan komunikasi",
+      "difficulty": "mudah",
+      "stem": "Unit pindah ke formulir digital. Seorang rekan akan belajar mengisi kolom berulang, tetapi berkas nyata berisi data pemohon. Sesi latihan tersedia. Apa tindakan Anda?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "Kirim panduan panjang tanpa sesi latihan.",
+          "reason": "Materi tersedia, tetapi kesulitan spesifik belum teridentifikasi."
+        },
+        {
+          "id": "o5",
+          "text": "Pakai berkas pemohon lama untuk latihan bebas.",
+          "reason": "Data nyata dipakai untuk tujuan yang dapat dipenuhi dengan contoh rekaan."
+        },
+        {
+          "id": "o2",
+          "text": "Demonstrasikan cara mengisi dengan contoh rekaan.",
+          "reason": "Data aman dan pertanyaan dapat dijawab, tetapi kemampuan mengulangi langkah sendiri belum diperiksa."
+        },
+        {
+          "id": "o1",
+          "text": "Latih rekan dengan data rekaan dan catat langkah yang menyulitkannya.",
+          "reason": "Ia berlatih tanpa memakai data nyata dan mendapat panduan sesuai kesulitannya."
+        },
+        {
+          "id": "o4",
+          "text": "Isi semua formulir untuk rekan selama sebulan.",
+          "reason": "Pekerjaan berjalan sementara, sedangkan keterampilan yang diperlukan tidak berkembang."
+        }
+      ],
+      "explanation": "Buat ruang latihan yang aman dan beri kesempatan mencoba, kemudian ubah temuan latihan menjadi panduan ringkas.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-30",
+      "subtest": "TKP",
+      "topic": "Adaptasi terhadap perkembangan teknologi informasi dan komunikasi",
+      "difficulty": "sukar",
+      "stem": "Sistem pencarian dokumen baru menampilkan potongan teks tanpa tanggal. Dua hasil memberi instruksi yang berbeda. Anda perlu menjawab petugas sebelum akhir hari dan masih punya akses ke dokumen sumber. Apa tindakan Anda?",
+      "options": [
+        {
+          "id": "o4",
+          "text": "Pilih hasil yang muncul paling atas.",
+          "reason": "Urutan pencarian tidak membuktikan keberlakuan instruksi."
+        },
+        {
+          "id": "o2",
+          "text": "Buka dokumen lengkap, bandingkan versi keduanya, lalu pakai hanya instruksi dari versi yang masih berlaku untuk menjawab petugas.",
+          "reason": "Isi terverifikasi, tetapi petugas belum bisa menelusuri rujukan dan masalah tampilan belum ditangani."
+        },
+        {
+          "id": "o1",
+          "text": "Verifikasi versi, jawab dengan rujukan, dan laporkan tanggal yang hilang.",
+          "reason": "Jawaban dapat diverifikasi dan kondisi yang memicu kebingungan dibawa kembali ke pengelola."
+        },
+        {
+          "id": "o5",
+          "text": "Gabungkan arahan dari kedua potongan menjadi satu prosedur.",
+          "reason": "Campuran aturan bisa menghasilkan langkah yang tidak pernah disahkan."
+        },
+        {
+          "id": "o3",
+          "text": "Kirim kedua potongan hasil pencarian kepada petugas dan jelaskan bahwa keduanya mungkin bisa dipakai bergantung pada jenis permohonan.",
+          "reason": "Ketidakpastian diungkapkan, tetapi akses ke versi yang berlaku belum digunakan."
+        }
+      ],
+      "explanation": "Verifikasi versi pada dokumen sumber. Jejak rujukan membantu pengguna memeriksa jawaban ketika hasil pencarian tidak lengkap.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-31",
+      "subtest": "TKP",
+      "topic": "Profesionalisme",
+      "difficulty": "sedang",
+      "stem": "Anda memeriksa hasil pengukuran alat. Satu dari lima bacaan jauh berbeda dan catatan menunjukkan konektor sempat longgar. Tenggat laporan besok dan pengukuran ulang masih mungkin. Apa tindakan Anda?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "Ganti bacaan berbeda dengan nilai rata-rata sebelum pencatatan.",
+          "reason": "Riwayat pengukuran berubah dan angka hasil rekayasa tampak sebagai pengamatan."
+        },
+        {
+          "id": "o4",
+          "text": "Buang bacaan berbeda karena empat bacaan lain serupa.",
+          "reason": "Kemiripan empat angka tidak cukup untuk menyingkirkan satu hasil tanpa dasar."
+        },
+        {
+          "id": "o3",
+          "text": "Hitung laporan dalam dua versi dengan dan tanpa bacaan yang menyimpang, lalu beri penanda bahwa kedua angka masih merupakan hasil sementara.",
+          "reason": "Pengaruh anomali terlihat, tetapi akar ketidakpastian masih dapat diperiksa lewat pengukuran ulang."
+        },
+        {
+          "id": "o2",
+          "text": "Ulangi pengukuran sesuai prosedur peralatan dan gunakan bacaan terbaru sebagai nilai yang akan disampaikan dalam laporan.",
+          "reason": "Data pembanding dibuat, tetapi pembaca belum bisa menelusuri mengapa bacaan pertama diganti."
+        },
+        {
+          "id": "o1",
+          "text": "Catat anomali, ukur ulang sesuai prosedur, dan jelaskan penggunaan hasil.",
+          "reason": "Bukti awal dipertahankan dan data pembanding memberi dasar untuk keputusan yang transparan."
+        }
+      ],
+      "explanation": "Pertahankan data awal, buat pembanding sesuai prosedur, dan dokumentasikan dasar perlakuan atas anomali.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-32",
+      "subtest": "TKP",
+      "topic": "Profesionalisme",
+      "difficulty": "sukar",
+      "stem": "Anda mengurus dua pekerjaan. Laporan rutin dapat dikirim besok pagi, sedangkan gangguan pelayanan harus ditangani sebelum loket buka. Rekan menawarkan bantuan tetapi belum mengetahui standar penanganan gangguan. Apa keputusan Anda?",
+      "options": [
+        {
+          "id": "o2",
+          "text": "Tangani gangguan sendiri lalu lanjutkan laporan sesuai tenggat.",
+          "reason": "Prioritas tepat, tetapi bantuan yang dapat menghemat waktu dan memberi cadangan tidak digunakan."
+        },
+        {
+          "id": "o4",
+          "text": "Selesaikan laporan lebih dahulu karena hampir selesai.",
+          "reason": "Jarak ke selesai mengalahkan tenggat pelayanan yang lebih mendesak."
+        },
+        {
+          "id": "o1",
+          "text": "Prioritaskan gangguan, bagi tugas dengan pemeriksaan, dan konfirmasi tenggat laporan.",
+          "reason": "Dampak publik diprioritaskan, bantuan dimanfaatkan dengan kendali mutu, dan komitmen laporan tetap jelas."
+        },
+        {
+          "id": "o5",
+          "text": "Serahkan seluruh gangguan kepada rekan dan anggap selesai.",
+          "reason": "Rekan belum tahu standar dan hasil penting tidak diperiksa."
+        },
+        {
+          "id": "o3",
+          "text": "Minta rekan menangani laporan tanpa mengecek data dan lanjutkan gangguan sendiri.",
+          "reason": "Pembagian membantu waktu, tetapi mutu laporan belum dijaga."
+        }
+      ],
+      "explanation": "Prioritas mengikuti dampak dan tenggat. Bantuan perlu lingkup tugas serta pemeriksaan yang sesuai keterampilan.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-33",
+      "subtest": "TKP",
+      "topic": "Profesionalisme",
+      "difficulty": "mudah",
+      "stem": "Anda ditunjuk memandu penggunaan alat yang belum pernah Anda pakai. Ada manual resmi dan operator berpengalaman yang dapat menyaksikan latihan sebelum acara. Apa tindakan Anda?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Pelajari manual, berlatih diawasi, dan sepakati batas peran operator.",
+          "reason": "Pengetahuan diuji melalui praktik dan batas kompetensi jelas sebelum acara."
+        },
+        {
+          "id": "o3",
+          "text": "Minta operator memandu seluruh sesi tanpa membahas peran Anda.",
+          "reason": "Keahlian digunakan, tetapi pembagian tanggung jawab masih kabur."
+        },
+        {
+          "id": "o2",
+          "text": "Pelajari manual untuk mengetahui fungsi alat, lalu ikuti demonstrasi operator tentang langkah penggunaan yang harus disampaikan ke peserta.",
+          "reason": "Persiapan relevan, tetapi kemampuan Anda mengulang langkah belum diuji."
+        },
+        {
+          "id": "o4",
+          "text": "Coba gunakan alat sendiri saat acara berlangsung.",
+          "reason": "Pengguna menjadi bagian dari percobaan dan kesalahan sulit ditangani."
+        },
+        {
+          "id": "o5",
+          "text": "Salin petunjuk alat serupa meski model dan kontrol berbeda.",
+          "reason": "Petunjuk dapat tidak sesuai dengan alat yang benar-benar dipakai."
+        }
+      ],
+      "explanation": "Persiapan mencakup membaca panduan, latihan teramati, dan pengalihan bagian yang memerlukan kompetensi operator.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-34",
+      "subtest": "TKP",
+      "topic": "Profesionalisme",
+      "difficulty": "sedang",
+      "stem": "Saat memeriksa daftar distribusi, Anda menemukan label dua paket tertukar. Pengangkut masih di gedung. Prosedur memungkinkan penghentian sementara dan pencatatan koreksi. Apa tindakan Anda?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "Tutup label salah dengan label baru berdasarkan ingatan.",
+          "reason": "Perkiraan dapat mengulang kesalahan dan tidak mempunyai dasar dari daftar."
+        },
+        {
+          "id": "o2",
+          "text": "Hentikan keberangkatan dua paket, cocokkan isi dan tujuan dengan daftar resmi, lalu ganti label berdasarkan hasil pemeriksaan.",
+          "reason": "Isi pengiriman diperbaiki, tetapi rekam koreksi dan konfirmasi serah terima belum lengkap."
+        },
+        {
+          "id": "o3",
+          "text": "Hubungi pengangkut dan minta ia menunggu di gedung sementara Anda meneruskan temuan label yang tertukar kepada penanggung jawab.",
+          "reason": "Risiko terlambat berangkat berkurang, tetapi koreksi yang boleh Anda lakukan belum dimulai."
+        },
+        {
+          "id": "o1",
+          "text": "Tahan paket, cocokkan daftar, catat koreksi, dan konfirmasi serah terima.",
+          "reason": "Pengiriman keliru dicegah dan jejak perubahan sampai ke pihak yang membawa paket."
+        },
+        {
+          "id": "o4",
+          "text": "Biarkan berangkat sambil menghubungi penerima untuk saling menukar.",
+          "reason": "Beban perbaikan pindah ke penerima padahal paket masih bisa dihentikan."
+        }
+      ],
+      "explanation": "Koreksi sebelum paket keluar, dengan pencocokan terhadap daftar dan pencatatan yang dapat diperiksa.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-35",
+      "subtest": "TKP",
+      "topic": "Profesionalisme",
+      "difficulty": "sukar",
+      "stem": "Anda bertugas memeriksa kelengkapan formulir serah terima. Penanda tangan sedang di lapangan. Ia pernah meminta Anda menandatangani pekerjaan rutin secara lisan, tetapi dokumen ini hanya menerima pejabat yang ditunjuk tertulis. Unit penerima menunggu. Apa tindakan Anda?",
+      "options": [
+        {
+          "id": "o4",
+          "text": "Serahkan formulir belum disahkan dengan keterangan lisan bahwa pengesahan menyusul.",
+          "reason": "Penerima dapat telanjur memproses dokumen yang belum sah dan statusnya tidak tercatat."
+        },
+        {
+          "id": "o1",
+          "text": "Periksa berkas, minta penunjukan tertulis, dan kabari penerima.",
+          "reason": "Pekerjaan tetap bergerak, kewenangan dijaga, dan penerima bisa menyesuaikan rencana."
+        },
+        {
+          "id": "o3",
+          "text": "Tunggu penanda tangan kembali dan beri tahu penerima bahwa pengesahan belum selesai.",
+          "reason": "Status dilaporkan, tetapi jalur pengganti resmi tidak dijajaki."
+        },
+        {
+          "id": "o2",
+          "text": "Tahan pengesahan dan hubungi pejabat berwenang untuk memastikan jalur penunjukan tertulis yang sah.",
+          "reason": "Kewenangan dijaga, tetapi pemeriksaan berkas dan komunikasi dengan penerima belum dilakukan."
+        },
+        {
+          "id": "o5",
+          "text": "Tandatangani atas dasar permintaan lisan untuk pekerjaan rutin.",
+          "reason": "Permintaan lisan tidak memenuhi syarat untuk dokumen ini."
+        }
+      ],
+      "explanation": "Selesaikan pemeriksaan yang menjadi bagian tugas Anda. Pengesahan dokumen mengikuti aturan penunjukan tertulis. Penerima dapat diberi tahu tentang tahap yang sudah pasti.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-36",
+      "subtest": "TKP",
+      "topic": "Profesionalisme",
+      "difficulty": "sedang",
+      "stem": "Setelah layanan selesai, rekan menilai Anda sering menutup tiket sebelum memastikan pemohon memahami langkah berikutnya. Anda diberi akses ke beberapa catatan umpan balik dan boleh menyesuaikan cara menutup tiket. Apa langkah Anda?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "Tanyakan pendapat satu rekan yang sering bekerja bersama Anda.",
+          "reason": "Perspektif tambahan tersedia, tetapi catatan pemohon dan peluang mencoba perbaikan belum dipakai."
+        },
+        {
+          "id": "o5",
+          "text": "Tolak masukan karena jumlah tiket yang Anda tutup tinggi.",
+          "reason": "Kecepatan penutupan tidak menjawab apakah pemohon memahami langkahnya."
+        },
+        {
+          "id": "o2",
+          "text": "Tinjau contoh dan tambahkan ringkasan pada setiap penutupan tiket.",
+          "reason": "Perbaikan langsung dilakukan, tetapi pemahaman pemohon dan hasil perubahan belum diukur."
+        },
+        {
+          "id": "o1",
+          "text": "Uji ringkasan yang dikonfirmasi pemohon dan ukur pertanyaan ulang.",
+          "reason": "Umpan balik diterjemahkan menjadi perilaku terukur dan hasilnya dapat ditelaah."
+        },
+        {
+          "id": "o4",
+          "text": "Tunggu penilaian tahunan sebelum mengubah kebiasaan.",
+          "reason": "Saran yang dapat diuji sekarang dibiarkan tanpa tindak lanjut."
+        }
+      ],
+      "explanation": "Cari pola dalam bukti, coba satu perubahan pada penutupan tiket, dan lihat apakah pemohon lebih jarang bertanya ulang.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-37",
+      "subtest": "TKP",
+      "topic": "Profesionalisme",
+      "difficulty": "mudah",
+      "stem": "Satu alat terjadwal untuk unit lain esok pagi. Anda menemukan catatan pemeriksaan kedaluwarsa. Aturannya mengharuskan pemeriksaan ulang sebelum digunakan. Cadangan tersedia melalui penjadwalan pusat. Apa tindakan Anda?",
+      "options": [
+        {
+          "id": "o4",
+          "text": "Izinkan pemakaian singkat sambil menunggu pemeriksaan.",
+          "reason": "Waktu singkat tetap melanggar syarat pemakaian."
+        },
+        {
+          "id": "o1",
+          "text": "Tahan alat, kabari peminjam, amankan cadangan, dan jadwalkan pemeriksaan.",
+          "reason": "Ketentuan dipatuhi sambil mengurangi dampak keterlambatan terhadap unit lain."
+        },
+        {
+          "id": "o2",
+          "text": "Tunda peminjaman dan beri tahu pihak yang sudah memesan bahwa alat baru dapat digunakan setelah pemeriksaan ulang selesai.",
+          "reason": "Alat yang belum lolos pemeriksaan tidak dipakai dan peminjam mendapat kabar. Cadangan resmi yang tersedia masih bisa diupayakan."
+        },
+        {
+          "id": "o5",
+          "text": "Ganti tanggal pemeriksaan berdasarkan hasil pemeriksaan tahun lalu.",
+          "reason": "Catatan tidak menggambarkan pemeriksaan baru."
+        },
+        {
+          "id": "o3",
+          "text": "Jadwalkan pemeriksaan ulang tanpa mengabari unit peminjam.",
+          "reason": "Pemulihan mulai berjalan, tetapi unit lain dapat datang tanpa persiapan."
+        }
+      ],
+      "explanation": "Tahan alat yang belum memenuhi syarat dan bantu peminjam merencanakan pengganti yang sah.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-38",
+      "subtest": "TKP",
+      "topic": "Profesionalisme",
+      "difficulty": "sedang",
+      "stem": "Anda membuat panduan kerja untuk proses yang baru Anda pelajari. Rekan yang tidak ikut pelatihan harus memakainya pekan depan. Anda mendapat waktu satu kali uji sebelum terbit. Bagaimana menggunakannya?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "Terbitkan tanpa uji karena Anda dapat menjalankan prosedurnya sendiri.",
+          "reason": "Pengetahuan penulis dapat menutupi tahap yang sulit bagi pemula."
+        },
+        {
+          "id": "o4",
+          "text": "Minta rekan menilai tampilan sampul dan panjang dokumen.",
+          "reason": "Aspek visual diperiksa, tetapi kemampuan menyelesaikan pekerjaan belum diuji."
+        },
+        {
+          "id": "o1",
+          "text": "Uji panduan dengan kasus mandiri dan revisi titik buntu.",
+          "reason": "Uji meniru penggunaan nyata dan memperlihatkan langkah yang belum cukup jelas."
+        },
+        {
+          "id": "o3",
+          "text": "Demonstrasikan sendiri kasus dari awal sampai akhir sambil membacakan panduan dan minta rekan menghentikan Anda jika pemeragaan membingungkan.",
+          "reason": "Demonstrasi tampak lancar dengan bantuan penulis, belum membuktikan panduan bisa dipakai mandiri."
+        },
+        {
+          "id": "o2",
+          "text": "Serahkan draf kepada rekan untuk dibaca dari awal, kemudian minta ia menandai kalimat atau instruksi yang dianggap kurang jelas.",
+          "reason": "Masukan bahasa berguna, tetapi langkah yang baru membingungkan saat praktik dapat terlewat."
+        }
+      ],
+      "explanation": "Uji panduan dengan pembaca sasaran dan tugas nyata. Gunakan kendala observasi untuk memperjelas langkah.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-39",
+      "subtest": "TKP",
+      "topic": "Anti radikalisme",
+      "difficulty": "sedang",
+      "stem": "Dalam forum kantor, seorang peserta menyatakan kelompok yang berbeda keyakinan harus dilarang berbicara. Ia meminta moderator mengeluarkan peserta yang dipersoalkan. Anda moderator dan tidak ada ancaman segera. Apa respons Anda?",
+      "options": [
+        {
+          "id": "o2",
+          "text": "Hentikan ucapan yang meminta pengeluaran peserta dan ingatkan seluruh forum bahwa tata tertib mewajibkan sikap saling menghormati.",
+          "reason": "Perilaku dibatasi, tetapi hak bicara peserta yang disasar belum dipulihkan secara jelas."
+        },
+        {
+          "id": "o4",
+          "text": "Pisahkan peserta yang dipersoalkan sampai forum selesai.",
+          "reason": "Orang yang disasar dikenai pembatasan tanpa dasar perilaku."
+        },
+        {
+          "id": "o5",
+          "text": "Setujui pengeluaran peserta supaya rapat berjalan cepat.",
+          "reason": "Kecepatan forum diperoleh dengan mengabulkan pemaksaan berdasarkan identitas."
+        },
+        {
+          "id": "o3",
+          "text": "Alihkan pembahasan ke agenda selanjutnya dan beri jeda singkat jika tensi naik, tanpa kembali membahas giliran berbicara peserta yang disasar.",
+          "reason": "Suasana mungkin tenang, tetapi permintaan pengucilan tidak diberi batas yang jelas."
+        },
+        {
+          "id": "o1",
+          "text": "Tolak pengucilan, pulihkan giliran bicara, dan arahkan debat ke argumen.",
+          "reason": "Pemaksaan dihentikan dan perbedaan pendapat masih bisa dibahas dengan tertib."
+        }
+      ],
+      "explanation": "Pertahankan ruang untuk perbedaan. Aturan forum dapat membatasi pemaksaan tanpa menyingkirkan orang yang disasar.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-40",
+      "subtest": "TKP",
+      "topic": "Anti radikalisme",
+      "difficulty": "sukar",
+      "stem": "Anda mengelola kanal komunitas instansi. Sebuah unggahan mengajak menekan secara fisik orang yang datang ke acara besok. Pedoman kanal memperbolehkan membatasi unggahan berbahaya dan melapor ke penanggung jawab. Apa tindakan Anda?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Batasi unggahan, amankan rujukannya, dan laporkan ancaman.",
+          "reason": "Dampak penyebaran ditekan dan pihak berwenang mendapat bahan untuk menilai risiko."
+        },
+        {
+          "id": "o3",
+          "text": "Balas dengan imbauan untuk tidak melakukan kekerasan tanpa membatasi unggahan.",
+          "reason": "Prinsip ditegaskan, tetapi ajakan masih tersedia dan belum diteruskan untuk penanganan."
+        },
+        {
+          "id": "o2",
+          "text": "Batasi penyebaran dan beritahu penanggung jawab bahwa ada ajakan melukai.",
+          "reason": "Tindakan cepat tepat, tetapi rujukan yang terjaga membantu pihak berwenang menilai unggahan secara tepat."
+        },
+        {
+          "id": "o4",
+          "text": "Tunggu sampai hari acara untuk melihat apakah ajakan serius.",
+          "reason": "Penilaian dan perlindungan tertunda meski waktu ancaman sudah disebut."
+        },
+        {
+          "id": "o5",
+          "text": "Sebar ulang unggahan ke kanal publik agar pengikut ikut menghukum pengirim.",
+          "reason": "Penyebaran memperluas ajakan dan mendorong tindakan main hakim sendiri."
+        }
+      ],
+      "explanation": "Tanggapi isi yang mengajak kekerasan. Gunakan kewenangan moderasi dan jalur resmi penanganan ancaman.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-41",
+      "subtest": "TKP",
+      "topic": "Anti radikalisme",
+      "difficulty": "sedang",
+      "stem": "Seorang peserta pelatihan menolak mengikuti ikrar organisasi yang tidak tercantum dalam agenda. Panitia lain ingin menahan sertifikatnya sebagai tekanan. Sertifikat diterbitkan sesuai kehadiran dan tugas. Anda memeriksa kelayakan. Apa langkah Anda?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "Catat penolakan sebagai ketidakhadiran agar sertifikat tertahan.",
+          "reason": "Catatan dipalsukan untuk memberi sanksi di luar syarat."
+        },
+        {
+          "id": "o2",
+          "text": "Periksa kehadiran dan tugasnya menurut kriteria semula, lalu terbitkan sertifikat peserta melalui prosedur yang biasa dipakai.",
+          "reason": "Peserta mendapat haknya, tetapi penggunaan sertifikat sebagai tekanan belum dibawa ke penyelenggara."
+        },
+        {
+          "id": "o1",
+          "text": "Terbitkan sesuai kriteria dan laporkan pemaksaan kepada penyelenggara.",
+          "reason": "Hak peserta dipulihkan dan perlakuan serupa dapat dicegah."
+        },
+        {
+          "id": "o3",
+          "text": "Minta panitia bermusyawarah tentang pengecualian untuk peserta ini.",
+          "reason": "Dialog dimulai, tetapi tetap menganggap perlu izin khusus meski kriteria sudah terpenuhi."
+        },
+        {
+          "id": "o4",
+          "text": "Minta peserta menunda pengambilan sampai bersedia mengikuti ikrar.",
+          "reason": "Penundaan memakai sertifikat sebagai alat pemaksaan."
+        }
+      ],
+      "explanation": "Pegang kriteria sertifikat yang disepakati dan tangani pemaksaan pada pihak yang melakukannya.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-42",
+      "subtest": "TKP",
+      "topic": "Anti radikalisme",
+      "difficulty": "mudah",
+      "stem": "Rekan menganggap keluhan kritis tentang kebijakan kantor sebagai tanda radikalisme. Keluhan tidak mengandung ancaman ataupun ajakan memaksa, dan ada forum evaluasi. Anda menerima keluhan itu. Apa respons Anda?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Proses substansi keluhan dan jelaskan kepada rekan mengapa kritik perlu dinilai dari isinya.",
+          "reason": "Kritik diproses sesuai perilaku dan isi, tanpa pelabelan yang tidak berdasar."
+        },
+        {
+          "id": "o4",
+          "text": "Tunda undangan rapat untuk pelapor dan pertimbangkan memulihkannya jika yang bersangkutan bersedia menarik keluhan yang memicu ketegangan.",
+          "reason": "Akses rapat dipakai untuk menekan pendapat."
+        },
+        {
+          "id": "o3",
+          "text": "Dengarkan keluhan tetapi simpan agar tim tidak berdebat.",
+          "reason": "Pelapor didengar, tetapi mekanisme evaluasi belum dapat menindaklanjuti."
+        },
+        {
+          "id": "o2",
+          "text": "Teruskan keluhan melalui forum evaluasi menggunakan alur yang sama dengan keluhan lain dan biarkan forum menilai substansinya.",
+          "reason": "Jalur benar, tetapi kebiasaan melabeli kritik belum dikoreksi pada rekan."
+        },
+        {
+          "id": "o5",
+          "text": "Umumkan identitas pengkritik sebagai ancaman agar orang menjauh.",
+          "reason": "Label tanpa dasar merugikan orang dan membatasi perbedaan yang sah."
+        }
+      ],
+      "explanation": "Bedakan kritik kebijakan dari ancaman atau pemaksaan. Forum yang tersedia bisa menilai substansi pengaduan.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-43",
+      "subtest": "TKP",
+      "topic": "Anti radikalisme",
+      "difficulty": "sukar",
+      "stem": "Di organisasi sukarela muncul tuduhan bahwa seorang anggota mendorong intimidasi. Sumbernya satu potongan pesan yang belum lengkap. Pedoman menyediakan pemeriksaan rahasia dan melarang pembalasan. Anda menerima laporan pertama. Apa tindakan Anda?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "Simpan laporan sampai ada saksi kedua yang datang sendiri.",
+          "reason": "Menghindari tuduhan dini masuk akal, tetapi pemeriksaan tersedia untuk menilai bukti sekarang."
+        },
+        {
+          "id": "o5",
+          "text": "Publikasikan potongan pesan dan serahkan penilaian kepada komunitas.",
+          "reason": "Konteks pribadi tersebar dan orang berisiko dihukum tanpa proses yang adil."
+        },
+        {
+          "id": "o2",
+          "text": "Sampaikan potongan pesan dan rincian laporan awal melalui jalur rahasia agar pemeriksa yang berwenang dapat mulai menelaahnya.",
+          "reason": "Privasi dan jalur benar, tetapi konteks bukti serta perlindungan dari pembalasan belum ditegaskan."
+        },
+        {
+          "id": "o4",
+          "text": "Minta anggota lain menjauhi terlapor sampai tuduhan terbukti.",
+          "reason": "Pengucilan dijalankan sebelum dasar tuduhan diperiksa."
+        },
+        {
+          "id": "o1",
+          "text": "Catat batas bukti, teruskan melalui pemeriksaan rahasia, dan tegaskan larangan pembalasan.",
+          "reason": "Dugaan dinilai dengan proses yang adil sambil menekan risiko intimidasi lanjutan."
+        }
+      ],
+      "explanation": "Tanggapi laporan secara proporsional. Catat bukti yang ada dan batasnya, serta gunakan pemeriksaan yang mencegah pembalasan.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-44",
+      "subtest": "TKP",
+      "topic": "Anti radikalisme",
+      "difficulty": "sedang",
+      "stem": "Fasilitator forum lingkungan meminta Anda memilih dua narasumber. Sebagian pengusul ingin semua narasumber menandatangani dukungan pada pandangan politik pengusul. Kriteria yang disetujui adalah keahlian dan kesediaan mematuhi aturan antikekerasan. Apa tindakan Anda?",
+      "options": [
+        {
+          "id": "o4",
+          "text": "Pilih satu narasumber pendukung dan satu penentang dengan mengabaikan keahlian.",
+          "reason": "Komposisi pandangan dijadikan kuota yang menggantikan dasar pemilihan."
+        },
+        {
+          "id": "o1",
+          "text": "Pilih sesuai kriteria, tolak syarat politik, dan catat dasar keputusan.",
+          "reason": "Pemilihan tetap dapat diuji melalui kriteria yang relevan sekaligus menolak pemaksaan pandangan."
+        },
+        {
+          "id": "o2",
+          "text": "Pilih berdasarkan keahlian dan aturan antikekerasan.",
+          "reason": "Pemilihan tepat, tetapi peserta belum mendapat penjelasan mengapa syarat tambahan tidak berlaku."
+        },
+        {
+          "id": "o5",
+          "text": "Wajibkan tanda tangan agar acara mendapat dukungan pengusul.",
+          "reason": "Akses forum dibuat bergantung pada dukungan politik tertentu."
+        },
+        {
+          "id": "o3",
+          "text": "Minta semua pihak menunda keputusan sampai usulan dukungan politik ditarik.",
+          "reason": "Tekanan ditolak, tetapi panel yang dapat dipilih dengan kriteria sah ikut tertunda."
+        }
+      ],
+      "explanation": "Kriteria perilaku dan keahlian menjaga forum tanpa memaksa penyamaan pandangan politik.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    },
+    {
+      "id": "p01-tkp-45",
+      "subtest": "TKP",
+      "topic": "Anti radikalisme",
+      "difficulty": "sedang",
+      "stem": "Setelah muncul ancaman terhadap acara warga yang damai, beberapa anggota tim mengusulkan melarang seluruh orang dari komunitas yang kebetulan sama dengan pengirim ancaman. Penanggung jawab keamanan sudah menerima laporan. Anda bertugas menyusun pesan bagi peserta. Apa yang Anda tulis?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "Ajak warga mencari dan menghadapi pengirim ancaman sendiri.",
+          "reason": "Tindakan balasan meningkatkan risiko dan melampaui jalur keamanan."
+        },
+        {
+          "id": "o4",
+          "text": "Sarankan peserta menghindari semua orang dari komunitas pengirim.",
+          "reason": "Identitas dijadikan pengganti bukti perilaku dan orang yang tidak terlibat ikut dikucilkan."
+        },
+        {
+          "id": "o3",
+          "text": "Sampaikan imbauan agar warga tetap tenang dan berfokus pada agenda acara tanpa merinci langkah ketika seseorang menerima ancaman baru.",
+          "reason": "Nada membantu, tetapi peserta belum tahu apa yang harus dilakukan jika melihat ancaman."
+        },
+        {
+          "id": "o1",
+          "text": "Sampaikan prosedur keamanan dan minta laporan perilaku konkret tanpa menyasar identitas.",
+          "reason": "Peserta mendapat panduan yang dapat dilakukan dan penanganan berfokus pada risiko nyata."
+        },
+        {
+          "id": "o2",
+          "text": "Umumkan langkah keamanan yang sudah disetujui penanggung jawab beserta nomor kontak yang dapat dipakai peserta untuk melaporkan kejadian.",
+          "reason": "Peserta punya jalur bantuan, tetapi usulan pengucilan kolektif belum dikoreksi secara jelas."
+        }
+      ],
+      "explanation": "Pesan publik dapat menjaga keselamatan dan mencegah stigma dengan berfokus pada tindakan yang disetujui serta saluran pelaporan.",
+      "weights": {
+        "o1": 5,
+        "o2": 4,
+        "o3": 3,
+        "o4": 2,
+        "o5": 1
+      }
+    }
+  ]
+}
