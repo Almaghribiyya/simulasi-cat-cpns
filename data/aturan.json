@@ -6,6 +6,7 @@
       "effective": "2026-11-19",
       "checked": "2026-12-11",
       "status": "JDIH PANRB mencatat dokumen ini berstatus berlaku. Penelusuran kanal resmi tidak menemukan perubahan atas ketentuan SKD yang digunakan di simulasi ini.",
+      "dateNote": "Metadata JDIH mencatat penetapan 19 November 2026. Halaman 4 salinan resmi mencantumkan penetapan 20 November 2026, dan diktum KEEMPAT menyatakan keputusan berlaku sejak tanggal ditetapkan.",
       "durationMinutes": 100,
       "questionCount": 110,
       "maxScore": 550,
@@ -65,6 +66,10 @@
         {
           "label": "Status di JDIH PANRB",
           "url": "https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-674-tahun-2026-tentang-2140"
+        },
+        {
+          "label": "Diktum berlaku dan tanggal penetapan · halaman 4",
+          "url": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=4"
         },
         {
           "label": "Ketentuan SKD · Lampiran I F",

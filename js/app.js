@@ -93,6 +93,7 @@ function home() {
         h("h3", {}, rule.title),
         h("p", { class: "muted" }, "Diperiksa ", new Intl.DateTimeFormat("id-ID", { dateStyle: "long", timeZone: "UTC" }).format(new Date(rule.checked)),
           ". ", rule.status),
+        rule.dateNote && h("p", { class: "muted" }, rule.dateNote),
         sourceLinks(rule.sources)))));
   if (location.hash === "#katalog") document.querySelector("#katalog").scrollIntoView();
 }
