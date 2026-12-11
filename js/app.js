@@ -1,5 +1,5 @@
 import { setup, loadPackage } from "./config.js";
-import { pointsFor } from "./score.js";
+import { matchesReview, reviewData } from "./score.js";
 import { remaining, savedRecords, sessionStore, storagePrefix, verifySession } from "./session.js";
 import { h, button, link, assetImage, heading, formatClock, formatDate, letter, sourceLinks } from "./view.js";
 
@@ -372,77 +372,156 @@ function tick() {
   if (!time && !exam.saving) sync();
 }
 
+function durationLabel(record) {
+  const seconds = Math.floor((record.finishedAt - record.startedAt) / 1000);
+  return `${Math.floor(seconds / 60)} menit ${seconds % 60} detik`;
+}
+
+function signed(points) {
+  return points > 0 ? `+${points}` : String(points);
+}
+
+function previousResult(record, records) {
+  const attempts = records.filter(candidate =>
+    candidate.status === "finished" && candidate.packageId === record.packageId &&
+    candidate.packageVersion === record.packageVersion && candidate.ruleVersion === record.ruleVersion)
+    .sort((a, b) => a.finishedAt - b.finishedAt || a.startedAt - b.startedAt || a.id.localeCompare(b.id));
+  const position = attempts.findIndex(candidate => candidate.id === record.id);
+  return position > 0 ? attempts[position - 1] : undefined;
+}
+
+function describeSubtest(summary) {
+  if (summary.weighted) {
+    return `Kosong ${summary.blank} · ` +
+      summary.weights.map((count, index) => `Bobot ${index + 1}: ${count}`).join(" · ");
+  }
+  return `Benar ${summary.correct} · Salah ${summary.incorrect} · Kosong ${summary.blank}`;
+}
+
 function resultPage(pack, record) {
   const result = record.result;
   const status = result.met
     ? "Memenuhi ambang batas simulasi kebutuhan umum"
     : "Belum memenuhi ambang batas simulasi kebutuhan umum";
-  const duration = Math.floor((record.finishedAt - record.startedAt) / 1000);
-  const timeText = `${Math.floor(duration / 60)} menit ${duration % 60} detik`;
-  const scoreTable = h("table", { class: "score-table" },
-    h("caption", { class: "sr-only" }, "Skor dan ambang batas per subtes"),
-    h("thead", {}, h("tr", {}, ["Subtes", "Skor", "Ambang", "Selisih", "Status"].map((name) => h("th", { scope: "col" }, name)))),
-    h("tbody", {}, Object.entries(result.subtests).map(([id, values]) =>
-      h("tr", {}, h("th", { scope: "row" }, id), h("td", {}, `${values.points}/${values.max}`),
-        h("td", {}, values.threshold), h("td", {}, values.margin > 0 ? `+${values.margin}` : values.margin),
-        h("td", { class: values.met ? "pass" : "fail" }, values.met ? "Memenuhi" : "Belum memenuhi")))));
+  const { rows, subtests } = reviewData(pack.questions, record.answers, record.marked, pack.rule);
+  const earlier = previousResult(record, savedRecords().records);
   const list = h("div", { class: "review-list", id: "review-list" });
   const count = h("p", { class: "muted", role: "status", id: "review-count" });
   const subtestFilter = h("select", { id: "filter-subtest" }, h("option", { value: "" }, "Semua subtes"),
     Object.keys(pack.rule.subtests).map((id) => h("option", { value: id }, id)));
+  const topicFilter = h("select", { id: "filter-topic" });
   const answerFilter = h("select", { id: "filter-answer" },
-    [["", "Semua jawaban"], ["blank", "Kosong"], ["incorrect", "Salah TWK/TIU"], ["weighted", "TKP di bawah 5"]]
+    [["", "Semua jawaban"], ["blank", "Kosong"], ["incorrect", "Salah TWK/TIU"], ["weighted", "TKP terjawab berbobot 1–4"]]
       .map(([value, label]) => h("option", { value }, label)));
-  const update = () => {
-    const matches = pack.questions.flatMap((question, index) => {
-      if (subtestFilter.value && subtestFilter.value !== question.subtest) return [];
-      const answer = record.answers[question.id];
-      const points = pointsFor(question, answer, pack.rule);
-      const weighted = pack.rule.subtests[question.subtest].scoring === "weighted";
-      const filter = answerFilter.value;
-      if ((filter === "blank" && answer) ||
-          (filter === "incorrect" && (weighted || !answer || points === pack.rule.correctPoints)) ||
-          (filter === "weighted" && (!weighted || points >= pack.rule.correctPoints))) return [];
-      return [reviewQuestion(question, index, answer, points, weighted, record.marked[question.id])];
-    });
-    count.textContent = `${matches.length} soal ditampilkan.`;
-    list.replaceChildren(...(matches.length ? matches : [h("p", {}, "Tidak ada soal yang cocok dengan filter.")]));
-  };
-  subtestFilter.addEventListener("change", update);
-  answerFilter.addEventListener("change", update);
+  const markedFilter = h("input", { id: "filter-marked", type: "checkbox" });
+  const reviewTitle = h("h2", { id: "review-title", tabindex: "-1" }, "Pembahasan");
+
+  function update() {
+    const matches = rows.filter(row => matchesReview(row, {
+      subtest: subtestFilter.value, topic: topicFilter.value, answer: answerFilter.value, marked: markedFilter.checked,
+    }));
+    const open = index => {
+      const item = list.children[index];
+      item.open = true;
+      item.querySelector("summary").focus();
+    };
+    count.textContent = `${matches.length} dari ${rows.length} soal ditampilkan.`;
+    list.replaceChildren(...(matches.length ? matches.map((row, index) => reviewQuestion(row, [
+      index > 0 && button(`← Soal ${matches[index - 1].number} sebelumnya dalam filter`,
+        () => open(index - 1), "button small"),
+      index + 1 < matches.length && button(`Soal ${matches[index + 1].number} berikutnya dalam filter →`,
+        () => open(index + 1), "button small"),
+    ])) : [h("p", {}, "Tidak ada soal yang cocok dengan filter.")]));
+  }
+  function updateTopics(selected = "") {
+    const topics = subtestFilter.value
+      ? [...subtests[subtestFilter.value].topics.keys()]
+      : [...new Set(rows.map(row => row.question.topic))];
+    topicFilter.replaceChildren(h("option", { value: "" }, "Semua submateri"),
+      ...topics.map(topic => h("option", { value: topic }, topic)));
+    topicFilter.value = topics.includes(selected) ? selected : "";
+  }
+  function showReview(id, topic = "") {
+    subtestFilter.value = id;
+    updateTopics(topic);
+    answerFilter.value = "";
+    markedFilter.checked = false;
+    update();
+    focusSection("#review-title");
+  }
+
+  subtestFilter.addEventListener("change", () => { updateTopics(topicFilter.value); update(); });
+  for (const filter of [topicFilter, answerFilter, markedFilter]) filter.addEventListener("change", update);
+  updateTopics();
+
+  const scoreTable = h("table", { class: "score-table" },
+    h("caption", { class: "sr-only" }, "Skor dan ambang batas per subtes"),
+    h("thead", {}, h("tr", {}, ["Subtes", "Skor", "Ambang", "Selisih", "Status"].map((name) => h("th", { scope: "col" }, name)))),
+    h("tbody", {}, Object.entries(result.subtests).map(([id, values]) =>
+      h("tr", {}, h("th", { scope: "row" }, id),
+        h("td", {}, `${values.points}/${values.max}`),
+        h("td", {}, values.threshold), h("td", {}, signed(values.margin)),
+        h("td", { class: values.met ? "pass" : "fail" }, values.met ? "Memenuhi" : "Belum memenuhi")))));
   setContent(h("div", { class: "narrow result" },
-    heading(`Hasil ${pack.entry.title}`, `${formatDate(record.finishedAt)} · ${timeText} · ${record.finishReason === "expired" ? "Waktu habis" : "Diselesaikan peserta"}`),
+    heading(`Hasil ${pack.entry.title}`, `Versi ${pack.version} · ${formatDate(record.finishedAt)} · ${durationLabel(record)} · ${record.finishReason === "expired" ? "Waktu habis" : "Diselesaikan peserta"}`),
     h("section", { class: "panel" },
       h("p", { class: "total" }, result.total, h("small", {}, ` / ${result.max}`)),
       h("p", { class: result.met ? "pass decision" : "fail decision" }, status),
       scoreTable,
+      earlier && h("p", { class: "notice result-comparison" },
+        `Perubahan dari percobaan selesai ${formatDate(earlier.finishedAt)} · Total ${signed(result.total - earlier.result.total)} poin`,
+        Object.entries(result.subtests).map(([id, values]) =>
+          earlier.result.subtests[id] && ` · ${id} ${signed(values.points - earlier.result.subtests[id].points)}`)),
       h("div", { class: "actions" },
         link("Ulangi paket", `#paket/${pack.entry.id}`, "button primary"),
         link("Buka riwayat", "#riwayat", "button"))),
+    h("section", { class: "panel", "aria-labelledby": "topics-title" },
+      h("h2", { id: "topics-title" }, "Ringkasan per submateri"),
+      h("p", { class: "muted" }, "Pilih submateri untuk membuka soal terkait. Perhatikan jumlah soal saat menafsirkan hasil latihan."),
+      Object.entries(subtests).map(([id, summary]) => h("details", { class: "topic-group" },
+        h("summary", {}, h("strong", {}, id), h("span", {}, describeSubtest(summary))),
+        h("div", { class: "topic-body" },
+          button(`Buka pembahasan ${id}`, () => showReview(id), "button small"),
+          h("ul", { class: "topic-list" }, [...summary.topics].map(([topic, aggregate]) =>
+            h("li", {},
+              button(topic, () => showReview(id, topic), "button quiet small"),
+              h("span", {}, `${aggregate.answered}/${aggregate.count} dikerjakan · ${aggregate.points}/${aggregate.max} poin`))))))),
+      h("div", { class: "actions all-subtests" }, Object.keys(subtests).map(id =>
+        button(`Ulas ${id}`, () => showReview(id), "button small")))),
     h("section", { class: "panel", "aria-labelledby": "review-title" },
-      h("h2", { id: "review-title" }, "Pembahasan"),
+      reviewTitle,
       h("p", { class: "muted" }, "Buka nomor untuk melihat pilihan, poin, dan alasannya. Bobot TKP disusun untuk latihan."),
       h("div", { class: "filters" },
         h("label", {}, "Subtes", subtestFilter),
-        h("label", {}, "Status jawaban", answerFilter)),
+        h("label", {}, "Submateri", topicFilter),
+        h("label", {}, "Status jawaban", answerFilter),
+        h("label", { class: "checkbox-filter" }, markedFilter, "Ditandai")),
       count, list)));
   update();
 }
 
-function reviewQuestion(question, index, answer, points, weighted, marked) {
+function reviewQuestion({ question, number, answer, points, weighted, marked }, navigation) {
   const picked = question.options.findIndex((option) => option.id === answer);
   const key = question.options.findIndex((option) => option.id === question.correctId);
   const response = picked < 0 ? "Kosong" : `Pilihan ${letter(picked)}`;
-  const details = h("details", { class: "review-item" },
-    h("summary", {}, h("strong", {}, `${index + 1}. ${question.subtest}`),
+  const details = h("details", { class: "review-item", "data-number": number },
+    h("summary", {}, h("strong", {}, `${number}. ${question.subtest}`),
       h("span", {}, question.topic), h("span", { class: "review-points" }, `${points} poin`)));
   details.addEventListener("toggle", () => {
     if (!details.open || details.childElementCount > 1) return;
+    const comparison = weighted && h("div", { class: "review-comparison" },
+      h("h3", {}, "Bandingkan tindakan berbobot 5 dan 4"),
+      [5, 4].map(weight => {
+        const i = question.options.findIndex(option => question.weights[option.id] === weight);
+        const option = question.options[i];
+        return h("div", {}, h("strong", {}, `${letter(i)} · Bobot ${weight} · ${option.text}`), h("p", {}, option.reason));
+      }));
     details.append(h("div", { class: "review-body" },
       h("p", { class: "stem" }, question.stem),
       question.asset && figure(question.asset, question.topic === "Penalaran matriks" ? "matrix" : "strip"),
-      h("p", { class: "notice" }, `Jawaban Anda · ${response}${weighted ? "" : ` · Kunci ${letter(key)}`}${marked ? " · Ditandai" : ""}`),
+      h("p", { class: "notice" }, `Jawaban Anda · ${response}${weighted ? "" : ` · Kunci ${letter(key)}`} · ${points} poin${marked ? " · Ditandai" : ""}`),
       h("h3", {}, "Cara menalar"), h("p", {}, question.explanation),
+      comparison,
       h("ol", { class: "review-options", type: "A" }, question.options.map((option, position) =>
         h("li", {},
           h("strong", {}, `${letter(position)}. ${option.text}`),
@@ -450,7 +529,8 @@ function reviewQuestion(question, index, answer, points, weighted, marked) {
           option.asset && h("p", {}, button(assetImage(option.asset, "option-image"), () => zoom(option.asset),
             "button", { "aria-label": `Perbesar pilihan ${letter(position)}. ${option.asset.alt}` })),
           h("p", {}, option.reason)))),
-      question.sources?.length && h("div", {}, h("h3", {}, "Rujukan"), sourceLinks(question.sources))));
+      question.sources?.length && h("div", {}, h("h3", {}, "Rujukan"), sourceLinks(question.sources)),
+      h("div", { class: "actions" }, navigation)));
   });
   return details;
 }
