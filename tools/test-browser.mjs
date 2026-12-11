@@ -482,6 +482,51 @@ try {
   await tab.until(() => !document.querySelector(".recovery"), "pemulihan satu catatan rusak");
   assert.equal((await tab.run(records)).length, 2);
 
+  if (args.fixture) {
+    const oldVersion = oldEntry.current;
+    const oldRule = oldEntry.versions[oldVersion].ruleVersion;
+    const oldFile = await readJSON(oldEntry.versions[oldVersion].files[0]);
+    const firstOld = oldFile.questions[0];
+    const openOld = async () => {
+      await goHome(tab);
+      await tab.click(`.catalog a[href="#paket/${oldEntry.id}"]`);
+      await tab.clickText("Mulai simulasi");
+      await tab.heading(questionHeading(1));
+      await tab.click(radio(firstOld.correctId));
+      await tab.until(id => document.querySelector(".selected input")?.value === id, "jawaban versi lama", firstOld.correctId);
+      await tab.clickText("◇ Tandai ragu-ragu");
+      await tab.until(() => document.querySelector("[data-focus=mark]")?.getAttribute("aria-pressed") === "true", "penanda versi lama");
+      await jump(tab, 2);
+      return tab.run(session);
+    };
+    await openOld();
+    await tab.clickText("Selesaikan ujian");
+    await tab.clickText("Ya, selesaikan", "#modal");
+    await tab.heading(`Hasil ${oldEntry.title}`);
+    const oldResult = await tab.run(session);
+    assert.equal(oldResult.result.total, 5);
+    const oldActive = await openOld();
+    assert.equal(oldActive.packageVersion, oldVersion);
+    assert.equal(oldActive.ruleVersion, oldRule);
+    const newVersion = "2.0.0";
+    oldEntry.versions[newVersion] = await fixtureRelease(oldEntry, newVersion);
+    oldEntry.current = newVersion;
+    await writeFile(overlay, JSON.stringify(overrides));
+    await tab.send("Page.reload");
+    await tab.heading(questionHeading(2));
+    assert.deepEqual(await tab.run(session), oldActive);
+    await tab.send("Page.navigate", { url: base + "/#percobaan/" + oldResult.id });
+    await tab.heading(`Hasil ${oldEntry.title}`);
+    assert.deepEqual(await tab.run(session), oldResult);
+    await tab.click(".review-item summary");
+    await tab.until(stem => document.querySelector(".review-body .stem")?.textContent === stem,
+      "pembahasan versi lama", firstOld.stem);
+    await tab.clickText("Buka riwayat");
+    await tab.heading("Riwayat latihan");
+    assert.equal(await tab.run(() => document.querySelectorAll(".history-list li").length), 4);
+    console.log(`Draf ${args.paket} dan pemulihan Paket 01 versi ${oldVersion} setelah simulasi rilis ${newVersion} lulus.`);
+  }
+
   if (imageDir) {
     await goHome(tab);
     await tab.run(async (rows) => {
