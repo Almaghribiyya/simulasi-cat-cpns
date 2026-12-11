@@ -567,8 +567,10 @@ function historyPage() {
         const key = storagePrefix + record.id;
         const raw = localStorage.getItem(key);
         return h("li", {},
-          h("div", {}, h("strong", {}, title), h("p", { class: "muted" }, formatDate(record.startedAt), " · ",
-            finished ? `${record.result.total}/${record.result.max}` : remaining(record) ? "Sesi berjalan" : "Waktu habis · buka untuk menyelesaikan")),
+          h("div", {}, h("strong", {}, title), h("p", { class: "muted" }, `Versi ${record.packageVersion} · `, formatDate(record.startedAt), " · ",
+            finished ? `${durationLabel(record)} · ${record.result.total}/${record.result.max}` : remaining(record) ? "Sesi berjalan" : "Waktu habis · buka untuk menyelesaikan"),
+            finished && h("p", { class: "muted" }, Object.entries(record.result.subtests)
+              .map(([subtest, values]) => `${subtest} ${values.points}/${values.max}`).join(" · "))),
           h("div", { class: "actions" },
             link(finished ? "Buka hasil" : remaining(record) ? "Lanjutkan" : "Buka sesi", `#percobaan/${record.id}`, "button"),
             button("Opsi catatan", () => restore(key, raw, record.id), "button quiet small",
