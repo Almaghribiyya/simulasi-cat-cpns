@@ -7,6 +7,13 @@ function isMap(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
+function isResult(value) {
+  return isMap(value) && Number.isSafeInteger(value.total) && Number.isSafeInteger(value.max) &&
+    isMap(value.subtests) && Object.keys(value.subtests).length > 0 &&
+    Object.values(value.subtests).every(result =>
+      isMap(result) && Number.isSafeInteger(result.points) && Number.isSafeInteger(result.max));
+}
+
 function parseRecord(raw, id) {
   const record = JSON.parse(raw);
   if (!isMap(record) || record.id !== id || !uuid.test(id) ||
@@ -19,7 +26,7 @@ function parseRecord(raw, id) {
       (record.status !== "active" && !(
         record.status === "finished" && Number.isSafeInteger(record.finishedAt) &&
         record.finishedAt >= record.startedAt && record.finishedAt <= record.deadline &&
-        ["manual", "expired"].includes(record.finishReason) && isMap(record.result)
+        ["manual", "expired"].includes(record.finishReason) && isResult(record.result)
       ))) {
     throw new Error("Format catatan tidak valid.");
   }
