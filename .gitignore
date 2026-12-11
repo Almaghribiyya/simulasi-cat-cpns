@@ -1,0 +1,17 @@
+# File otomatis dari Windows dan macOS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Cache Python dari alat validasi
+__pycache__/
+*.py[cod]
+
+# Lingkungan virtual Python jika kelak digunakan
+.venv/
+
+# Log lokal
+*.log
+
+# Dokumen Markdown lokal
+*.[mM][dD]
