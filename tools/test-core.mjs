@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { loadPackage, setup } from "../js/config.js";
-import { pointsFor, score } from "../js/score.js";
+import { matchesReview, pointsFor, reviewData, score } from "../js/score.js";
 import { remaining, savedRecords, sessionStore, storagePrefix, verifySession } from "../js/session.js";
 
 globalThis.fetch = async (path) => new Response(await readFile(new URL(`../${path}`, import.meta.url)));
@@ -27,6 +27,20 @@ function answersFor(twk, tiu, tkp) {
 }
 
 const fives = Array(45).fill(5);
+test("ringkasan, filter, dan bobot menghitung jawaban kosong secara terpisah", () => {
+  const answers = answersFor(0, 0, [4, 5]);
+  const weighted = questions.filter(question => question.subtest === "TKP");
+  const { rows, subtests } = reviewData(questions, answers, { [weighted[0].id]: true }, rule);
+  const filter = criterion => rows.filter(row => matchesReview(row, { subtest: "TKP", ...criterion }));
+  assert.deepEqual(filter({ answer: "weighted" }).map(row => row.question.id), [weighted[0].id]);
+  assert.equal(filter({ answer: "blank" }).length, 43);
+  assert.equal(filter({ marked: true }).length, 1);
+  assert.equal(filter({ answer: "blank", marked: true }).length, 0);
+  assert.equal(subtests.TKP.blank, 43);
+  assert.deepEqual(subtests.TKP.weights, [0, 0, 0, 1, 1]);
+  assert.deepEqual(subtests.TKP.topics.get(weighted[0].topic), { answered: 2, count: 8, points: 9, max: 40 });
+  assert.equal(score(questions, answers, rule).subtests.TKP.points, 9);
+});
 test("skor kosong, ekstrem, dan opsi salah", () => {
   assert.deepEqual(score(questions, {}, rule), {
     subtests: {
