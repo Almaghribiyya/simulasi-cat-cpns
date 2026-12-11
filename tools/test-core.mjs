@@ -144,6 +144,37 @@ test("kedaluwarsa bersamaan dan jawaban terlambat menghasilkan tepat satu catata
   assert.deepEqual(b.read(record.id), first);
 });
 
+test("jawaban satu milidetik sebelum tenggat diterima dan tepat pada tenggat ditolak", async () => {
+  const { open, advance } = fixture();
+  const store = open();
+  const record = await store.start(pack);
+  const answer = questions[0].correctId;
+  advance(record.deadline - record.startedAt - 1);
+  const saved = await store.update(record.id, pack, { type: "answer", value: answer }, 0);
+  assert.equal(saved.record.status, "active");
+  assert.equal(saved.record.answers[questions[0].id], answer);
+  advance(1);
+  const expired = await store.update(record.id, pack, { type: "answer", value: null }, 1);
+  assert.equal(expired.record.finishReason, "expired");
+  assert.equal(expired.record.answers[questions[0].id], answer);
+  assert.equal(expired.record.result.total, 5);
+});
+
+test("dua tab menyelesaikan sesi aktif tanpa menulis hasil ganda", async () => {
+  const { open, storage } = fixture();
+  const first = open();
+  const record = await first.start(pack);
+  const second = open();
+  const [a, b] = await Promise.all([
+    first.update(record.id, pack, { type: "finish" }, 0),
+    second.update(record.id, pack, { type: "finish" }, 0),
+  ]);
+  assert.deepEqual(a.record, b.record);
+  assert.equal(a.record.revision, 1);
+  assert.equal(a.record.finishReason, "manual");
+  assert.deepEqual(savedRecords(storage).records, [a.record]);
+});
+
 test("catatan rusak dapat dikeluarkan tanpa menyentuh hasil sah", async () => {
   const { open, storage } = fixture();
   const store = open();
