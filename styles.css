@@ -175,6 +175,19 @@ hr { border: 0; border-top: 1px solid var(--line); margin-block: 1.3rem; }
 .filters { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: .8rem; }
 .filters label { display: grid; gap: .2rem; font-weight: 650; font-size: .89rem; }
 .filters select { background: var(--surface); color: var(--ink); border: 1px solid #a9b9b1; border-radius: 7px; padding: .42rem; }
+.filters .checkbox-filter { display: flex; align-items: center; gap: .35rem; align-self: end; min-height: 36px; }
+.topic-group { border-bottom: 1px solid var(--line); }
+.topic-group summary { cursor: pointer; padding: .55rem 0; }
+.topic-group summary span { display: inline-block; color: var(--muted); margin-left: .55rem; }
+.topic-body { padding: 0 0 .5rem .65rem; }
+.topic-list { list-style: none; margin: .4rem 0 0; padding: 0; }
+.topic-list li { display: flex; align-items: center; flex-wrap: wrap; gap: .2rem .5rem; padding: .13rem 0; }
+.topic-list button { text-align: start; justify-content: start; text-decoration: underline; text-underline-offset: 2px; }
+.topic-list span { color: var(--muted); font-size: .88rem; }
+.all-subtests { margin-top: .85rem; }
+.review-comparison { border-left: 3px solid var(--green); background: var(--soft); padding: .75rem 1rem; margin-bottom: .8rem; }
+.review-comparison > div + div { margin-top: .6rem; }
+.review-comparison p { margin: .2rem 0 0; }
 .review-item { border-bottom: 1px solid var(--line); }
 .review-item summary { cursor: pointer; padding: .75rem .4rem; }
 .review-item summary span { margin-left: .55rem; color: var(--muted); }
