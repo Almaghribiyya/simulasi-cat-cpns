@@ -1,0 +1,100 @@
+"""Exercise validator diagnostics without editing any live package."""
+from contextlib import redirect_stdout
+from copy import deepcopy
+from io import StringIO
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+import validate
+
+
+class ValidatorTest(unittest.TestCase):
+    def setUp(self):
+        temporary = TemporaryDirectory(prefix="cat-skd-validator-")
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name).resolve()
+        (self.root / "data").mkdir()
+        data = (validate.ROOT / "data" / "paket-01-tiu.json").read_text(encoding="utf-8")
+        self.figural = next(question for question in json.loads(data)["questions"] if question.get("asset"))
+        self.figural["topic"] = "Serial"
+        rule = {"questionCount": 2, "maxScore": 10,
+                "subtests": {"TIU": {"count": 2, "max": 10, "scoring": "keyed",
+                                     "topics": {"Berhitung": 1, "Serial": 1}}}}
+        self.write("data/aturan.json", {"current": "v1", "versions": {"v1": rule}})
+        packages = [{"id": f"paket-{number:02d}", "title": f"Paket {number:02d}", "status": "unavailable"}
+                    for number in range(1, 11)]
+        self.banks = {}
+        for index, status in enumerate(("active", "draft")):
+            entry = packages[index]
+            key = entry["id"]
+            path = f"data/{key}.json"
+            entry.update(status=status, current="v1", versions={"v1": {"ruleVersion": "v1", "files": [path]}})
+            figure = deepcopy(self.figural)
+            figure.update(id=f"{key}-figural", stem=f" stimulus figural pada paket ke {index + 1} ")
+            for item in (figure, *figure["options"]):
+                source = validate.ROOT / item["asset"]["src"]
+                asset_path = f"assets/figural/{key}/{source.name}"
+                destination = self.root / asset_path
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                destination.write_bytes(source.read_bytes())
+                item["asset"]["src"] = asset_path
+            plain = {"id": f"{key}-hitung", "subtest": "TIU", "topic": "Berhitung",
+                     "difficulty": "mudah", "stem": f"Hitung jumlah dari {3 + index} buku dan {5 + index} lembar arsip.",
+                     "explanation": "Tambahkan kedua kuantitas untuk mendapatkan jumlah.",
+                     "options": [{"id": str(n), "text": str(n), "reason": f"Alasan opsi {n}"}
+                                 for n in range(1, 6)], "correctId": "3"}
+            self.banks[key] = {"packageId": key, "version": "v1", "questions": [plain, figure]}
+            self.write(path, self.banks[key])
+        self.write("data/paket.json", {"packages": packages})
+
+    def write(self, path, value):
+        (self.root / path).write_text(json.dumps(value), encoding="utf-8")
+
+    def run_validator(self, args, expect_error=False):
+        output = StringIO()
+        with patch.object(validate, "ROOT", self.root), patch("sys.argv", ["validate.py", *args]), redirect_stdout(output):
+            if expect_error:
+                with self.assertRaises(ValueError) as failure:
+                    validate.main()
+                return output.getvalue() + str(failure.exception)
+            validate.main()
+        return output.getvalue()
+
+    def test_progress_and_strict_quota(self):
+        bank = self.banks["paket-02"]
+        bank["questions"].pop()
+        self.write("data/paket-02.json", bank)
+        self.assertIn("Serial 0/1, kurang 1", self.run_validator(["--progress", "paket-02"]))
+        self.assertIn("Kuota TIU / Serial: 0/1", self.run_validator(["--draft", "paket-02"], expect_error=True))
+
+    def test_missing_asset_reports_question_and_path(self):
+        path = self.banks["paket-02"]["questions"][1]["asset"]["src"]
+        (self.root / path).unlink()
+        self.assertIn("Katalog valid", self.run_validator([]))
+        evidence = self.run_validator(["--draft", "paket-02"], expect_error=True)
+        self.assertIn(f"paket-02-figural: Berkas tidak ditemukan: {path}", evidence)
+
+    def test_candidate_pairs_and_unrelated_items(self):
+        bank = self.banks["paket-02"]
+        plain = bank["questions"][0]
+        plain["stem"] = "Hitung jumlah dari 4 buku baru dan 6 lembar arsip."
+        neighbor = deepcopy(plain)
+        neighbor.update(id="paket-02-metode", stem="Pilih buku dan lembar arsip dengan satuan massa, lalu tulis alasan.")
+        bank["questions"].append(neighbor)
+        self.write("data/paket-02.json", bank)
+        evidence = self.run_validator(["--progress", "paket-02"])
+        self.assertIn("Berhitung 2/1, lebih 1", evidence)
+        self.assertIn("Telaah stimulus mirip: paket-01/paket-01-hitung dan paket-02/paket-02-hitung", evidence)
+        self.assertIn("Telaah stimulus SVG identik: paket-01/paket-01-figural dan paket-02/paket-02-figural", evidence)
+        self.assertIn("Telaah set opsi SVG identik: paket-01/paket-01-figural dan paket-02/paket-02-figural", evidence)
+        self.assertNotIn("Telaah stimulus mirip: paket-02/paket-02-hitung dan paket-02/paket-02-metode", evidence)
+
+    def test_period_with_partial_repeat(self):
+        self.assertEqual(validate.repeated_period(list("ABCDE" * 2 + "ABC")), 5)
+
+
+if __name__ == "__main__":
+    unittest.main()
