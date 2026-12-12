@@ -92,6 +92,18 @@ class ValidatorTest(unittest.TestCase):
         self.assertIn("Telaah set opsi SVG identik: paket-01/paket-01-figural dan paket-02/paket-02-figural", evidence)
         self.assertNotIn("Telaah stimulus mirip: paket-02/paket-02-hitung dan paket-02/paket-02-metode", evidence)
 
+    def test_equivalent_quantities_and_punctuation(self):
+        bank = self.banks["paket-02"]
+        options = bank["questions"][0]["options"]
+        for left, right in (("1,5 kg", "1.500 g"), ("1/2", "50%")):
+            options[0]["text"], options[1]["text"] = left, right
+            self.write("data/paket-02.json", bank)
+            self.assertIn("paket-02-hitung: Nilai opsi ekuivalen: 1 dan 2",
+                          self.run_validator(["--draft", "paket-02"], expect_error=True))
+        options[0]["text"], options[1]["text"], options[2]["text"] = "Kota, desa.", "Kota desa.", "kota desa."
+        self.write("data/paket-02.json", bank)
+        self.assertIn("Katalog valid", self.run_validator(["--draft", "paket-02"]))
+
     def test_period_with_partial_repeat(self):
         self.assertEqual(validate.repeated_period(list("ABCDE" * 2 + "ABC")), 5)
 

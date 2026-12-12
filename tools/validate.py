@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 from difflib import SequenceMatcher
+from fractions import Fraction
 from hashlib import sha256
 from itertools import combinations
 import json
@@ -14,7 +15,17 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 FIGURAL = {"Serial", "Analogi gambar", "Penalaran matriks"}
+NUMERICAL = {"Berhitung", "Deret angka", "Perbandingan kuantitatif", "Soal cerita"}
 SVG = "{http://www.w3.org/2000/svg}svg"
+UNIT_SCALE = {
+    "": ("skalar", 1), "%": ("skalar", Fraction(1, 100)),
+    "mm": ("panjang", Fraction(1, 1000)), "cm": ("panjang", Fraction(1, 100)),
+    "m": ("panjang", 1), "km": ("panjang", 1000),
+    "mg": ("massa", Fraction(1, 1000)), "g": ("massa", 1), "kg": ("massa", 1000),
+    "ml": ("volume", Fraction(1, 1000)), "l": ("volume", 1),
+    "detik": ("waktu", 1), "menit": ("waktu", 60), "jam": ("waktu", 3600),
+    "m/s": ("laju", 1), "km/jam": ("laju", Fraction(5, 18)),
+}
 
 
 def read_json(path):
@@ -77,6 +88,25 @@ def asset(value, seen_assets):
     return value
 
 
+def numeric_value(text):
+    # Parse complete quantities using Indonesian decimal and thousands separators.
+    text = text.strip().casefold().replace("−", "-")
+    match = re.fullmatch(
+        r"([+-]?(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d+|\s*[/⁄]\s*\d+)?)(?:\s*(%|[a-z/]+))?", text)
+    if not match:
+        return None
+    number, unit = match.groups()
+    unit = unit or ""
+    if unit not in UNIT_SCALE:
+        return None
+    dimension, scale = UNIT_SCALE[unit]
+    value = re.sub(r"\s+", "", number).replace(".", "").replace(",", ".").replace("⁄", "/")
+    try:
+        return dimension, Fraction(value) * scale
+    except ZeroDivisionError:
+        return None
+
+
 def check_question(question, rule, seen_ids, seen_text, seen_assets):
     qid = question["id"]
     require(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)+", qid) and qid not in seen_ids, "ID soal ganda atau tidak valid")
@@ -97,6 +127,13 @@ def check_question(question, rule, seen_ids, seen_text, seen_assets):
         pair = f"{a['id']} dan {b['id']}"
         require(option_text(a["text"]) != option_text(b["text"]), f"Teks opsi ganda: {pair}")
         require(normalize(a["reason"]) != normalize(b["reason"]), f"Alasan opsi ganda: {pair}")
+    if question["subtest"] == "TIU" and question["topic"] in NUMERICAL:
+        values = {}
+        for option in options:
+            value = numeric_value(option["text"])
+            if value is not None:
+                require(value not in values, f"Nilai opsi ekuivalen: {values.get(value)} dan {option['id']}")
+                values[value] = option["id"]
     fingerprint = normalize(question["stem"])
     require(fingerprint not in seen_text, "Stimulus identik")
     seen_text.add(fingerprint)
