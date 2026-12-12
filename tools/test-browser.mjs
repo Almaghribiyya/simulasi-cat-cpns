@@ -414,7 +414,10 @@ try {
   assert.equal(final.result.total, 14);
   assert.equal(final.result.subtests.TKP.points, 9);
   await tab.click(".review-item summary");
-  await tab.until(() => document.querySelector(".review-item details, .review-item .review-body")?.textContent.includes("Kunci"), "ulasan dan kunci");
+  await tab.until((letter) => document.querySelector(".review-body .notice")?.textContent.includes(`Kunci ${letter}`),
+    "huruf kunci sesuai urutan bank", "ABCDE"[keyed.options.findIndex(option => option.id === picked)]);
+  assert.deepEqual(await tab.run(() => [...document.querySelectorAll(".review-options li > p:last-child")]
+    .map(node => node.textContent)), keyed.options.map(option => option.reason));
   const filter = (id, value) => tab.run((selector, next) => {
     const field = document.querySelector(selector);
     field.value = next;
@@ -426,6 +429,8 @@ try {
   await tab.click(".review-item summary");
   await tab.until(() => document.querySelectorAll(".weight").length === 5, "seluruh bobot TKP");
   await tab.until(() => document.querySelectorAll(".review-comparison > div").length === 2, "bandingkan bobot 5 dan 4");
+  assert.deepEqual(await tab.run(() => [...document.querySelectorAll(".weight")].map(node => node.textContent)),
+    weighted[0].question.options.map(option => `Bobot ${weighted[0].question.weights[option.id]}`));
   await tab.click("#filter-marked");
   assert.deepEqual(await filter("#filter-answer", "weighted"), [weighted[0].number]);
   await tab.click("#filter-marked");
