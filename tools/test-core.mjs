@@ -1,15 +1,22 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
+import { parseArgs } from "node:util";
 import { loadPackage, setup } from "../js/config.js";
 import { matchesReview, pointsFor, reviewData, score } from "../js/score.js";
 import { remaining, savedRecords, sessionStore, storagePrefix, verifySession } from "../js/session.js";
 
 globalThis.fetch = async (path) => new Response(await readFile(new URL(`../${path}`, import.meta.url)));
 const config = await setup();
-const entry = config.catalog.packages.find(({ id }) => id === "paket-01");
-const pack = await loadPackage(config, entry.id, entry.current);
+const { values: args } = parseArgs({ options: {
+  paket: { type: "string", default: "paket-01" },
+  version: { type: "string" },
+} });
+const entry = config.catalog.packages.find(({ id }) => id === args.paket);
+assert.ok(entry?.versions, `Bank tidak tersedia: ${args.paket}`);
+const pack = await loadPackage(config, entry.id, args.version ?? entry.current);
 const { questions, rule } = pack;
+console.log(`Uji inti ${entry.id}@${pack.version} · ${pack.ruleVersion}`);
 
 function answersFor(twk, tiu, tkp) {
   const answers = {};
