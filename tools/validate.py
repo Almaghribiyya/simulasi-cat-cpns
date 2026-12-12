@@ -165,7 +165,7 @@ def repeated_period(positions):
                  if positions[size:] == positions[:-size]), None)
 
 
-def validate_release(entry, version, release, rulebook, progress=False):
+def validate_release(entry, version, release, rulebook, progress=False, strict_positions=False):
     rule = rulebook["versions"][release["ruleVersion"]]
     require(sum(spec["count"] for spec in rule["subtests"].values()) == rule["questionCount"], "Total aturan tidak konsisten")
     require(sum(spec["max"] for spec in rule["subtests"].values()) == rule["maxScore"], "Skor maksimum tidak konsisten")
@@ -197,7 +197,10 @@ def validate_release(entry, version, release, rulebook, progress=False):
         except (ValueError, TypeError, KeyError, ET.ParseError, OSError) as error:
             ident = question.get("id", "?") if isinstance(question, dict) else "?"
             errors.append(f"{ident}: {error}")
-    print(f"{entry['title']} {version} [{entry['status']}]: {len(questions)} soal, {len(assets)} SVG unik")
+    status = entry["status"]
+    if entry["current"] != version:
+        status = "kandidat" if strict_positions else "arsip"
+    print(f"{entry['title']} {version} [{status}]: {len(questions)} soal, {len(assets)} SVG unik")
     for test, spec in rule["subtests"].items():
         print(f"  {test} {sum(actual[test].values())}/{spec['count']}")
         for topic, target in spec["topics"].items():
@@ -210,7 +213,10 @@ def validate_release(entry, version, release, rulebook, progress=False):
         print(f"    Posisi kunci/bobot 5: " + " ".join(f"{letter}={distribution[letter]}" for letter in "ABCDE"))
         period = repeated_period(positions[test])
         if period:
-            print(f"    Telaah posisi {test}: urutan berulang setiap {period} butir.")
+            message = f"Telaah posisi {test}: urutan berulang setiap {period} butir."
+            print(f"    {message}")
+            if strict_positions and len(positions[test]) == spec["count"]:
+                errors.append(message)
     if len(questions) != rule["questionCount"] and not progress:
         errors.append(f"Total butir: {len(questions)}/{rule['questionCount']}")
     return reviewed, errors
@@ -251,15 +257,20 @@ def main():
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--draft", help="Validasi rilis lengkap untuk satu paket draf.")
     modes.add_argument("--progress", help="Laporkan kemajuan satu paket draf dan butir yang perlu diperbaiki.")
+    modes.add_argument("--paket", help="Periksa paket aktif atau kandidat revisinya secara ketat.")
+    parser.add_argument("--version", help="Versi yang diuji dengan --paket.")
     args = parser.parse_args()
+    if args.version and not args.paket:
+        parser.error("--version memerlukan --paket")
     rulebook = read_json("data/aturan.json")
     require(rulebook["current"] in rulebook["versions"], "Versi aturan aktif tidak ditemukan")
     packages = read_json("data/paket.json")["packages"]
     require([entry["id"] for entry in packages] == [f"paket-{n:02d}" for n in range(1, 11)], "Katalog harus berisi slot berurutan 01–10")
-    target = args.draft or args.progress
+    target = args.draft or args.progress or args.paket
     if target:
-        require(any(entry["id"] == target and entry["status"] == "draft" for entry in packages),
-                f"Draf tidak ditemukan: {target}")
+        status = "active" if args.paket else "draft"
+        require(any(entry["id"] == target and entry["status"] == status for entry in packages),
+                f"Paket berstatus {status} tidak ditemukan: {target}")
     releases = []
     errors = []
     active = 0
@@ -273,11 +284,18 @@ def main():
             continue
         active += status == "active"
         require(entry["current"] in entry["versions"], "Versi aktif paket tidak ditemukan")
+        selected_version = args.version if entry["id"] == args.paket and args.version else entry["current"]
+        require(selected_version in entry["versions"], f"Versi tidak ditemukan: {entry['id']}@{selected_version}")
         for version, release in entry["versions"].items():
-            questions, issues = validate_release(entry, version, release, rulebook, progress=entry["id"] == args.progress)
-            errors.extend(f"{entry['id']}@{version} · {issue}" for issue in issues)
-            if version == entry["current"]:
-                releases.append((entry["id"], questions))
+            ident = f"{entry['id']}@{version}"
+            is_selected = version == selected_version
+            progress = is_selected and entry["id"] == args.progress
+            # The published 1.0.0 has a documented cycle. An explicit release check still rejects it.
+            strict = is_selected and not progress and (ident != "paket-01@1.0.0" or entry["id"] == args.paket)
+            questions, issues = validate_release(entry, version, release, rulebook, progress, strict)
+            errors.extend(f"{ident} · {issue}" for issue in issues)
+            if is_selected:
+                releases.append((ident, questions))
     require(active or target, "Tidak ada paket yang diperiksa")
     errors.extend(compare_questions(releases))
     require(not errors, "\n" + "\n".join(errors))

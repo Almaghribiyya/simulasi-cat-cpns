@@ -87,10 +87,10 @@ class ValidatorTest(unittest.TestCase):
         self.write("data/paket-02.json", bank)
         evidence = self.run_validator(["--progress", "paket-02"])
         self.assertIn("Berhitung 2/1, lebih 1", evidence)
-        self.assertIn("Telaah stimulus mirip: paket-01/paket-01-hitung dan paket-02/paket-02-hitung", evidence)
-        self.assertIn("Telaah stimulus SVG identik: paket-01/paket-01-figural dan paket-02/paket-02-figural", evidence)
-        self.assertIn("Telaah set opsi SVG identik: paket-01/paket-01-figural dan paket-02/paket-02-figural", evidence)
-        self.assertNotIn("Telaah stimulus mirip: paket-02/paket-02-hitung dan paket-02/paket-02-metode", evidence)
+        self.assertIn("Telaah stimulus mirip: paket-01@v1/paket-01-hitung dan paket-02@v1/paket-02-hitung", evidence)
+        self.assertIn("Telaah stimulus SVG identik: paket-01@v1/paket-01-figural dan paket-02@v1/paket-02-figural", evidence)
+        self.assertIn("Telaah set opsi SVG identik: paket-01@v1/paket-01-figural dan paket-02@v1/paket-02-figural", evidence)
+        self.assertNotIn("Telaah stimulus mirip: paket-02@v1/paket-02-hitung dan paket-02@v1/paket-02-metode", evidence)
 
     def test_cross_package_stimulus_and_reordered_options(self):
         bank = self.banks["paket-02"]
@@ -98,7 +98,7 @@ class ValidatorTest(unittest.TestCase):
         bank["questions"][0]["options"].reverse()
         self.write("data/paket-02.json", bank)
         evidence = self.run_validator(["--draft", "paket-02"], expect_error=True)
-        pair = "paket-01/paket-01-hitung dan paket-02/paket-02-hitung"
+        pair = "paket-01@v1/paket-01-hitung dan paket-02@v1/paket-02-hitung"
         self.assertIn(f"Stimulus identik: {pair}", evidence)
         self.assertIn(f"Telaah set opsi teks identik: {pair}", evidence)
 
@@ -116,6 +116,38 @@ class ValidatorTest(unittest.TestCase):
 
     def test_period_with_partial_repeat(self):
         self.assertEqual(validate.repeated_period(list("ABCDE" * 2 + "ABC")), 5)
+
+    def test_period_blocks_release_but_progress_reports_it(self):
+        bank = self.banks["paket-02"]
+        item = bank["questions"][0]
+        pattern = "ABCECDDAECCEABABDEBD"
+        sequence = pattern + pattern[:10]
+        questions = []
+        for n, letter in enumerate(sequence):
+            question = deepcopy(item)
+            question.update(id=f"paket-02-uji-{n}", stem=f"Soal siklus nomor {n}",
+                            correctId=str("ABCDE".index(letter) + 1))
+            for option in question["options"]:
+                option["text"] += f" untuk butir {n}"
+            questions.append(question)
+        bank["questions"] = questions
+        self.write("data/paket-02.json", bank)
+        rules_path = self.root / "data/aturan.json"
+        rulebook = json.loads(rules_path.read_text(encoding="utf-8"))
+        rulebook["versions"]["v2"] = {
+            "questionCount": 30, "maxScore": 150,
+            "subtests": {"TIU": {"count": 30, "max": 150, "scoring": "keyed", "topics": {"Berhitung": 30}}},
+        }
+        self.write("data/aturan.json", rulebook)
+        catalog = json.loads((self.root / "data/paket.json").read_text(encoding="utf-8"))
+        catalog["packages"][1]["versions"]["v1"]["ruleVersion"] = "v2"
+        self.write("data/paket.json", catalog)
+        message = "Telaah posisi TIU: urutan berulang setiap 20 butir."
+        self.assertIn(message, self.run_validator(["--progress", "paket-02"]))
+        self.assertIn(f"paket-02@v1 · {message}", self.run_validator(["--draft", "paket-02"], expect_error=True))
+        questions[-1]["correctId"] = "1"
+        self.write("data/paket-02.json", bank)
+        self.assertNotIn(message, self.run_validator(["--draft", "paket-02"]))
 
 
 if __name__ == "__main__":
