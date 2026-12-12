@@ -117,11 +117,57 @@ function analyze(data, pack, digest) {
   return { ...common, comparison, decision };
 }
 
-const [input] = process.argv.slice(2);
-assert.ok(input && process.argv.length === 3, "Pakai node tools/studi-kesulitan.mjs FILE.json.");
-globalThis.fetch = async path => new Response(await readFile(new URL(path, project)));
-const config = await setup();
-const data = await readJSON(input);
-const pack = await loadPackage(config, packageId, data.version);
-const { digest } = await readReleaseDigest(pack);
-console.log(JSON.stringify(analyze(data, pack, digest), null, 2));
+async function main() {
+  const [input] = process.argv.slice(2);
+  assert.ok(input && process.argv.length === 3, "Pakai node tools/studi-kesulitan.mjs FILE.json atau --self-test.");
+  globalThis.fetch = async path => new Response(await readFile(new URL(path, project)));
+  const config = await setup();
+  const entry = config.catalog.packages.find(item => item.id === packageId);
+  const selfTest = input === "--self-test";
+  const data = selfTest ? { packageId, version: entry.current, synthetic: true } : await readJSON(input);
+  const pack = await loadPackage(config, packageId, data.version);
+  const { digest } = await readReleaseDigest(pack);
+  if (!selfTest) {
+    console.log(JSON.stringify(analyze(data, pack, digest), null, 2));
+    return;
+  }
+
+  const answers = Object.fromEntries(pack.questions.map(q => [
+    q.id, q.options.find(option => pointsFor(q, option.id, pack.rule) === pack.rule.correctPoints).id,
+  ]));
+  Object.assign(data, {
+    digest,
+    ruleVersion: pack.ruleVersion,
+    plan: { referenceQualified: true, reference: "Sintetis", protocol: "Uji cabang keputusan",
+      minimumPerOrder: 4, marginPoints: { TWK: 5, TIU: 5, TKP: 5 } },
+    participants: Array.from({ length: 8 }, (_, i) => ({
+      code: "P" + String(i).padStart(4, "0"),
+      order: orders[i % 2], durationSeconds: 3500, finishReason: "manual", answers,
+      scores: mapSubtests(id => pack.rule.subtests[id].max),
+      referenceScores: mapSubtests(id => pack.rule.subtests[id].max),
+    })),
+  });
+  // Exercise JSON import semantics as well as scoring, sample gates and intervals.
+  const run = () => analyze(JSON.parse(JSON.stringify(data)), pack, digest);
+  assert.equal(run().decision, "sebanding");
+  data.participants[0].referenceScores.TWK -= 40;
+  assert.equal(run().decision, "belum-dapat-ditentukan");
+  for (const row of data.participants) row.referenceScores.TWK -= 20;
+  assert.equal(run().decision, "berbeda");
+  data.participants.pop();
+  assert.equal(run().decision, "belum-dapat-ditentukan");
+  data.plan = null;
+  data.participants[0].referenceScores = null;
+  data.participants[0].answers = {};
+  data.participants[0].scores = mapSubtests(() => 0);
+  const pilot = run();
+  assert.equal(pilot.summary.total[0], 0);
+  assert.equal(pilot.items[0].blank, 1);
+  assert.equal(pilot.items[0].pointCounts[0], 1);
+  assert.equal(pilot.decision, "belum-dapat-ditentukan");
+  data.participants[0].answers = { bogus: "o1" };
+  assert.throws(run, /Soal atau opsi/u);
+  console.log("Uji sintetis lulus. Cakupan mencakup skor, jawaban kosong, opsi keliru, ukuran sampel dan tiga putusan.");
+}
+
+await main();
