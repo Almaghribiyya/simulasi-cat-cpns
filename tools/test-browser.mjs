@@ -395,8 +395,21 @@ try {
       await tab.until(() => document.querySelector("[data-focus=mark]")?.getAttribute("aria-pressed") === "true", "TKP terjawab ditandai");
     }
   }
+  const hypothesisIndex = questions.findIndex(question => question.id === "p01-tiu-07");
+  const hypothesis = questions[hypothesisIndex];
+  const answeredCount = hypothesis ? 4 : 3;
+  const expectedTotal = hypothesis ? 19 : 14;
+  if (hypothesis) {
+    await jump(tab, hypothesisIndex + 1);
+    assert.equal(await tab.run(() => document.querySelector("#question-stem").textContent), hypothesis.stem);
+    await tab.click(radio(hypothesis.correctId));
+    await tab.until(id => document.querySelector(".selected input")?.value === id,
+      "jawaban TIU-07 tersimpan", hypothesis.correctId);
+    await jump(tab, weighted[1].number);
+  }
   await tab.clickText("Selesaikan ujian");
-  await tab.until(total => document.querySelector("#modal[open] p")?.textContent.includes(`${total - 3} soal kosong dan 2 soal ditandai`), "konfirmasi data sesi", count);
+  await tab.until(blank => document.querySelector("#modal[open] p")?.textContent.includes(`${blank} soal kosong dan 2 soal ditandai`),
+    "konfirmasi data sesi", count - answeredCount);
   await tab.clickText("Ke soal ditandai berikutnya", "#modal");
   await tab.heading(questionHeading(2));
   await tab.clickText("Ke soal ditandai berikutnya");
@@ -415,13 +428,22 @@ try {
   assert.equal(final.finishReason, "manual");
   assert.equal(final.packageId, args.paket);
   assert.equal(final.packageVersion, selectedEntry.current);
-  assert.equal(final.result.total, 14);
+  assert.equal(final.result.total, expectedTotal);
   assert.equal(final.result.subtests.TKP.points, 9);
   await tab.click(".review-item summary");
   await tab.until((letter) => document.querySelector(".review-body .notice")?.textContent.includes(`Kunci ${letter}`),
     "huruf kunci sesuai urutan bank", "ABCDE"[keyed.options.findIndex(option => option.id === picked)]);
   assert.deepEqual(await tab.run(() => [...document.querySelectorAll(".review-options li > p:last-child")]
     .map(node => node.textContent)), keyed.options.map(option => option.reason));
+  if (hypothesis) {
+    const item = `.review-item[data-number="${hypothesisIndex + 1}"]`;
+    const bestLetter = "ABCDE"[hypothesis.options.findIndex(option => option.id === hypothesis.correctId)];
+    await tab.click(`${item} summary`);
+    await tab.until((selector, letter) => document.querySelector(`${selector} .notice`)?.textContent.includes(`Kunci ${letter}`),
+      "huruf kunci TIU-07 di ulasan", item, bestLetter);
+    assert.deepEqual(await tab.run(selector => [...document.querySelectorAll(`${selector} .review-options li > p:last-child`)]
+      .map(node => node.textContent), item), hypothesis.options.map(option => option.reason));
+  }
   const filter = (id, value) => tab.run((selector, next) => {
     const field = document.querySelector(selector);
     field.value = next;
@@ -479,8 +501,8 @@ try {
   assert.equal(expired.revision, 1);
   assert.equal(expired.result.total, 0);
   await tab.until(() => !document.querySelector("#modal").open, "dialog ditutup saat waktu habis");
-  await tab.until(() => document.querySelector(".result-comparison")?.textContent.includes("Total -14 poin"),
-    "bandingkan dengan percobaan selesai sebelumnya");
+  await tab.until(total => document.querySelector(".result-comparison")?.textContent.includes(`Total -${total} poin`),
+    "bandingkan dengan percobaan selesai sebelumnya", expectedTotal);
   await tab.send("Page.reload");
   await tab.heading(`Hasil ${title}`);
   assert.deepEqual(await tab.run(session), expired);
