@@ -107,7 +107,7 @@ def numeric_value(text):
         return None
 
 
-def check_question(question, rule, seen_ids, seen_text, seen_assets):
+def check_question(question, rule, seen_ids, seen_assets):
     qid = question["id"]
     require(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)+", qid) and qid not in seen_ids, "ID soal ganda atau tidak valid")
     seen_ids.add(qid)
@@ -134,9 +134,6 @@ def check_question(question, rule, seen_ids, seen_text, seen_assets):
             if value is not None:
                 require(value not in values, f"Nilai opsi ekuivalen: {values.get(value)} dan {option['id']}")
                 values[value] = option["id"]
-    fingerprint = normalize(question["stem"])
-    require(fingerprint not in seen_text, "Stimulus identik")
-    seen_text.add(fingerprint)
     if spec["scoring"] == "weighted":
         weights = question.get("weights")
         require(isinstance(weights, dict) and set(weights) == ids and "correctId" not in question and
@@ -156,7 +153,7 @@ def check_question(question, rule, seen_ids, seen_text, seen_assets):
         require(url.scheme == "https" and url.netloc and nonempty(source.get("label")), "Rujukan tidak valid")
     preferred = max(weights, key=weights.get) if spec["scoring"] == "weighted" else question["correctId"]
     position = next(index for index, option in enumerate(options) if option["id"] == preferred)
-    return fingerprint, "ABCDE"[position], image
+    return normalize(question["stem"]), "ABCDE"[position], image
 
 
 def repeated_period(positions):
@@ -182,7 +179,8 @@ def validate_release(entry, version, release, rulebook, progress=False):
             questions.extend(file["questions"])
         except (ValueError, TypeError, KeyError, OSError) as error:
             errors.append(f"{path}: {error}")
-    ids, stems, assets = set(), set(), set()
+    ids, assets = set(), set()
+    stems = {}
     actual = {test: Counter() for test in rule["subtests"]}
     positions = {test: [] for test in rule["subtests"]}
     reviewed = []
@@ -190,7 +188,9 @@ def validate_release(entry, version, release, rulebook, progress=False):
         try:
             require(isinstance(question, dict), "Format butir bukan objek")
             actual[question["subtest"]][question["topic"]] += 1
-            stem, position, image = check_question(question, rule, ids, stems, assets)
+            stem, position, image = check_question(question, rule, ids, assets)
+            require(stem not in stems, f"Stimulus identik dengan {stems.get(stem)}")
+            stems[stem] = question["id"]
             positions[question["subtest"]].append(position)
             reviewed.append((question["id"], stem, image))
         except (ValueError, TypeError, KeyError, ET.ParseError, OSError) as error:
