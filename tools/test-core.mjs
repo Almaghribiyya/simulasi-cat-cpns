@@ -16,6 +16,10 @@ const entry = config.catalog.packages.find(({ id }) => id === args.paket);
 assert.ok(entry?.versions, `Bank tidak tersedia: ${args.paket}`);
 const pack = await loadPackage(config, entry.id, args.version ?? entry.current);
 const { questions, rule } = pack;
+const firstKeyed = questions.find(question => question.correctId);
+assert.ok(firstKeyed, "Paket SKD harus memiliki soal TWK/TIU");
+const firstQuestion = questions[0];
+const firstAnswer = firstQuestion.correctId ?? firstQuestion.options.find(option => firstQuestion.weights[option.id] === 5).id;
 console.log(`Uji inti ${entry.id}@${pack.version} · ${pack.ruleVersion}`);
 
 function answersFor(twk, tiu, tkp) {
@@ -45,7 +49,12 @@ test("ringkasan, filter, dan bobot menghitung jawaban kosong secara terpisah", (
   assert.equal(filter({ answer: "blank", marked: true }).length, 0);
   assert.equal(subtests.TKP.blank, 43);
   assert.deepEqual(subtests.TKP.weights, [0, 0, 0, 1, 1]);
-  assert.deepEqual(subtests.TKP.topics.get(weighted[0].topic), { answered: 2, count: 8, points: 9, max: 40 });
+  const topic = weighted[0].topic;
+  const count = rule.subtests.TKP.topics[topic];
+  const sameTopic = weighted[1].topic === topic;
+  assert.deepEqual(subtests.TKP.topics.get(topic), {
+    answered: sameTopic ? 2 : 1, count, points: sameTopic ? 9 : 4, max: count * 5,
+  });
   assert.equal(score(questions, answers, rule).subtests.TKP.points, 9);
 });
 test("skor kosong, ekstrem, dan opsi salah", () => {
@@ -58,8 +67,8 @@ test("skor kosong, ekstrem, dan opsi salah", () => {
   });
   assert.equal(score(questions, answersFor(30, 35, fives), rule).total, 550);
   assert.equal(score(questions, answersFor(0, 0, Array(45).fill(1)), rule).subtests.TKP.points, 45);
-  const first = questions[0];
-  assert.equal(pointsFor(first, first.options.find(({ id }) => id !== first.correctId).id, rule), 0);
+  const wrong = firstKeyed.options.find(({ id }) => id !== firstKeyed.correctId).id;
+  assert.equal(pointsFor(firstKeyed, wrong, rule), 0);
 });
 
 test("ambang tepat dan setiap subtes satu tingkat di bawah ambang", () => {
@@ -72,7 +81,7 @@ test("ambang tepat dan setiap subtes satu tingkat di bawah ambang", () => {
   ];
   for (const [twk, tiu, tkp, expected, passes] of cases) {
     const result = score(questions, answersFor(twk, tiu, tkp), rule);
-    assert.deepEqual(Object.values(result.subtests).map((subtest) => subtest.points), expected);
+    assert.deepEqual(["TWK", "TIU", "TKP"].map(test => result.subtests[test].points), expected);
     assert.equal(result.met, passes);
   }
 });
@@ -103,15 +112,15 @@ test("pemulihan sesi, edit dan hapus pilihan, perubahan tab lama ditolak", async
   const first = open();
   const record = await first.start(pack);
   const q = questions[0];
-  const selected = await first.update(record.id, pack, { type: "answer", value: q.correctId }, 0);
+  const selected = await first.update(record.id, pack, { type: "answer", value: firstAnswer }, 0);
   assert.equal(selected.record.revision, 1);
   const second = open();
   await second.update(record.id, pack, { type: "mark" }, 1);
   const stale = await first.update(record.id, pack, { type: "answer", value: null }, 1);
   assert.equal(stale.stale, true);
-  assert.deepEqual(stale.record.answers, { [q.id]: q.correctId });
+  assert.deepEqual(stale.record.answers, { [q.id]: firstAnswer });
   assert.deepEqual(stale.record.marked, { [q.id]: true });
-  const other = q.options.find(({ id }) => id !== q.correctId).id;
+  const other = q.options.find(({ id }) => id !== firstAnswer).id;
   const changed = await second.update(record.id, pack, { type: "answer", value: other }, 2);
   assert.equal(changed.record.answers[q.id], other);
   await second.update(record.id, pack, { type: "answer", value: null }, 3);
@@ -130,7 +139,7 @@ test("kedaluwarsa bersamaan dan jawaban terlambat menghasilkan tepat satu catata
   const { open, storage, advance } = fixture();
   const a = open();
   const record = await a.start(pack);
-  await a.update(record.id, pack, { type: "answer", value: questions[0].correctId }, 0);
+  await a.update(record.id, pack, { type: "answer", value: firstAnswer }, 0);
   advance(6_000_123);
   const b = open();
   const transitions = await Promise.all([
@@ -155,7 +164,7 @@ test("jawaban satu milidetik sebelum tenggat diterima dan tepat pada tenggat dit
   const { open, advance } = fixture();
   const store = open();
   const record = await store.start(pack);
-  const answer = questions[0].correctId;
+  const answer = firstAnswer;
   advance(record.deadline - record.startedAt - 1);
   const saved = await store.update(record.id, pack, { type: "answer", value: answer }, 0);
   assert.equal(saved.record.status, "active");
