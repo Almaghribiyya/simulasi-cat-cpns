@@ -76,6 +76,21 @@ ${sections}
 </html>\n`;
 }
 
+export async function readReleaseDigest(pack) {
+  const assets = new Map();
+  for (const { asset, options } of pack.questions) {
+    for (const visual of [asset, ...options.map(option => option.asset)].filter(Boolean)) {
+      if (!assets.has(visual.src)) {
+        assets.set(visual.src, (await readFile(new URL(visual.src, project))).toString("base64"));
+      }
+    }
+  }
+  const digest = createHash("sha256").update(JSON.stringify([
+    pack.entry.id, pack.version, pack.ruleVersion, pack.rule, pack.questions, [...assets],
+  ])).digest("hex");
+  return { assets, digest };
+}
+
 async function main() {
   const { values: args } = parseArgs({ options: {
     paket: { type: "string" },
@@ -91,17 +106,7 @@ async function main() {
   const entry = config.catalog.packages.find(item => item.id === args.paket);
   if (!entry?.versions) throw new Error(`Bank tidak tersedia: ${args.paket}`);
   const pack = await loadPackage(config, entry.id, args.version ?? entry.current);
-  const assets = new Map();
-  for (const { asset, options } of pack.questions) {
-    for (const visual of [asset, ...options.map(option => option.asset)].filter(Boolean)) {
-      if (!assets.has(visual.src)) {
-        assets.set(visual.src, (await readFile(new URL(visual.src, project))).toString("base64"));
-      }
-    }
-  }
-  const digest = createHash("sha256").update(JSON.stringify([
-    pack.entry.id, pack.version, pack.ruleVersion, pack.rule, pack.questions, [...assets],
-  ])).digest("hex");
+  const { assets, digest } = await readReleaseDigest(pack);
   const label = `${entry.id}@${pack.version} · ${pack.ruleVersion}`;
   if (args.lembar) {
     await writeFile(args.lembar, reviewSheet(pack, assets, digest), { encoding: "utf8", flag: "wx" });
