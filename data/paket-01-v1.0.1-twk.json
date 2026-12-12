@@ -1,0 +1,1140 @@
+{
+  "packageId": "paket-01",
+  "version": "1.0.1",
+  "questions": [
+    {
+      "id": "p01-twk-01",
+      "subtest": "TWK",
+      "topic": "Nasionalisme",
+      "difficulty": "sedang",
+      "stem": "Pameran pelajar menampilkan sejarah sebuah pelabuhan. Sebagian warga ingin menghapus cerita pekerja pendatang agar pameran terasa lebih mencerminkan daerah. Keputusan kuratorial mana yang paling mencerminkan nasionalisme?",
+      "options": [
+        {
+          "id": "o2",
+          "text": "Susun kisah dari keluarga yang telah tinggal di pelabuhan sekurangnya tiga generasi untuk mempertahankan ciri daerah.",
+          "reason": "Lama tinggal dijadikan ukuran keanggotaan sehingga kontribusi pekerja pendatang hilang."
+        },
+        {
+          "id": "o5",
+          "text": "Memisahkan kisah kedua kelompok ke acara yang dihadiri kelompok masing-masing.",
+          "reason": "Pemisahan audiens mengurangi kesempatan memahami hubungan antarkelompok."
+        },
+        {
+          "id": "o3",
+          "text": "Memamerkan kisah pendatang tanpa menyebut asal atau pengalaman mereka.",
+          "reason": "Menghapus konteks identitas justru mengaburkan alasan pengalaman mereka berbeda."
+        },
+        {
+          "id": "o4",
+          "text": "Mengganti sejarah pelabuhan dengan daftar tokoh nasional yang sudah dikenal.",
+          "reason": "Daftar tokoh tidak menerangkan bagaimana masyarakat pelabuhan membangun tempat itu bersama."
+        },
+        {
+          "id": "o1",
+          "text": "Tampilkan kontribusi warga setempat dan pendatang dalam sejarah pelabuhan.",
+          "reason": "Kontribusi berbagai kelompok menjelaskan sejarah bersama dengan tetap memberi tempat pada identitas lokal."
+        }
+      ],
+      "explanation": "Rasa memiliki terhadap bangsa dapat tumbuh dari pengakuan bahwa warga dengan latar berbeda ikut membentuk sejarah daerah.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-twk-02",
+      "subtest": "TWK",
+      "topic": "Nasionalisme",
+      "difficulty": "mudah",
+      "stem": "Dua sekolah dari pulau berbeda membuat proyek tentang pangan. Tim pertama menganggap pangan di sekolahnya layak dijadikan ukuran kemajuan semua daerah. Prinsip apa yang sebaiknya dipakai untuk menilai hasil proyek?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Nilai praktik pangan sesuai kondisi tiap daerah.",
+          "reason": "Kesiapan belajar bersama menghormati sumbangan daerah dan menghindari ukuran tunggal."
+        },
+        {
+          "id": "o5",
+          "text": "Menghindari pembahasan perbedaan pangan supaya tidak terjadi perdebatan.",
+          "reason": "Perbedaan justru memberi bahan untuk memahami kondisi dan praktik daerah lain."
+        },
+        {
+          "id": "o2",
+          "text": "Memakai jumlah bahan pangan yang dijual di pusat perbelanjaan sebagai tolok ukur umum.",
+          "reason": "Ketersediaan di pusat belanja tidak menggambarkan pilihan pangan di semua daerah."
+        },
+        {
+          "id": "o3",
+          "text": "Menyamakan bahan yang dipakai kedua sekolah agar hasilnya mudah dibandingkan.",
+          "reason": "Penyamaan bahan menghilangkan konteks lokal yang menjadi isi proyek."
+        },
+        {
+          "id": "o4",
+          "text": "Membagi presentasi menurut besar kecilnya jumlah siswa di tiap sekolah.",
+          "reason": "Besar sekolah tidak menentukan nilai pengetahuan masyarakatnya."
+        }
+      ],
+      "explanation": "Kedua sekolah dapat merumuskan tujuan bersama melalui cara yang sesuai dengan kondisi masing-masing.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-twk-03",
+      "subtest": "TWK",
+      "topic": "Nasionalisme",
+      "difficulty": "sukar",
+      "stem": "Sebuah tim membuat arsip digital sejarah kampung. Catatan resmi desa dan kesaksian dua keluarga berbeda tentang alasan pemindahan kampung. Pilihan penyuntingan mana yang menunjukkan tanggung jawab terhadap ingatan bersama?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "Satukan semua versi menjadi satu narasi tanpa menyebut sumbernya.",
+          "reason": "Pembaca kehilangan cara membedakan temuan, ingatan, dan dugaan."
+        },
+        {
+          "id": "o2",
+          "text": "Gunakan catatan yang paling sering dirujuk di luar kampung sebagai versi resmi agar arsip dapat dipakai sekolah lain.",
+          "reason": "Frekuensi kutipan tidak menyelesaikan pertentangan bukti."
+        },
+        {
+          "id": "o5",
+          "text": "Simpan versi yang berbeda secara tertutup agar pengunjung tidak bingung.",
+          "reason": "Praktik ini membatasi akses pada bahan yang penting untuk memahami sejarah bersama."
+        },
+        {
+          "id": "o4",
+          "text": "Ambil versi keluarga yang menyerahkan arsip paling banyak.",
+          "reason": "Jumlah dokumen dari satu keluarga tidak menentukan ketepatan satu klaim tertentu."
+        },
+        {
+          "id": "o1",
+          "text": "Sajikan tiap versi, sumbernya, dan bagian yang masih diperdebatkan.",
+          "reason": "Pembaca dapat menilai kekuatan bukti dan mengetahui pengalaman yang beragam."
+        }
+      ],
+      "explanation": "Arsip yang bertanggung jawab menjaga jejak bukti dan memberi ruang bagi ingatan warga yang dapat diuji.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-twk-04",
+      "subtest": "TWK",
+      "topic": "Nasionalisme",
+      "difficulty": "sedang",
+      "stem": "Dalam rapat kerja sama antarkota, perwakilan kota besar mengusulkan seluruh dana program bersama dipakai di kota mereka karena jumlah pesertanya paling banyak. Dasar keputusan mana yang menjaga kepentingan bersama?",
+      "options": [
+        {
+          "id": "o2",
+          "text": "Bagikan anggaran yang sama kepada semua kota agar setiap pemerintah mendapat bagian yang mudah dibandingkan.",
+          "reason": "Jumlah yang sama belum tentu mengatasi hambatan akses atau kebutuhan yang berbeda."
+        },
+        {
+          "id": "o3",
+          "text": "Pilih kota yang sanggup memberi publisitas terbesar bagi program.",
+          "reason": "Publisitas menggeser sasaran dari kebutuhan penerima ke visibilitas program."
+        },
+        {
+          "id": "o1",
+          "text": "Jamin akses minimum setiap kota, lalu sesuaikan dengan kebutuhan.",
+          "reason": "Jaminan akses dan penilaian kebutuhan memperhitungkan dampak bagi seluruh mitra."
+        },
+        {
+          "id": "o4",
+          "text": "Alokasikan dana menurut jumlah penduduk kota penyusun usulan saja.",
+          "reason": "Dasar tersebut mengabaikan penduduk kota mitra yang juga menjadi sasaran."
+        },
+        {
+          "id": "o5",
+          "text": "Beri seluruh anggaran kepada kota yang bersedia melapor paling cepat.",
+          "reason": "Kecepatan laporan tidak mewakili kebutuhan layanan."
+        }
+      ],
+      "explanation": "Kepentingan bersama membutuhkan akses dasar yang dapat dinikmati warga berbagai daerah dan pembagian yang bisa dipertanggungjawabkan.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-twk-05",
+      "subtest": "TWK",
+      "topic": "Nasionalisme",
+      "difficulty": "mudah",
+      "stem": "Video lomba antardaerah menjadikan logat peserta sebagai bahan ejekan. Panitia ingin mengumumkan hasil sambil menunjukkan penghargaan terhadap keberagaman. Tindakan mana yang selaras dengan tujuan itu?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "Ganti suara semua peserta dengan suara pembawa acara.",
+          "reason": "Penggantian total menghapus bagian identitas yang sebenarnya dapat ditampilkan dengan hormat."
+        },
+        {
+          "id": "o2",
+          "text": "Putar tayangan apa adanya agar panitia terlihat netral.",
+          "reason": "Penyebaran ulang ikut memperpanjang ejekan."
+        },
+        {
+          "id": "o5",
+          "text": "Tambahkan pelafalan baku sebagai komponen nilai setelah lomba.",
+          "reason": "Kriteria baru merugikan peserta dan tidak menyelesaikan ejekan."
+        },
+        {
+          "id": "o1",
+          "text": "Buang ejekannya, pertahankan logat peserta, dan umumkan prestasi menurut kriteria lomba.",
+          "reason": "Langkah ini menghormati cara bicara peserta dan menilai hasil atas dasar yang relevan."
+        },
+        {
+          "id": "o4",
+          "text": "Batalkan pengumuman semua peserta yang muncul di video.",
+          "reason": "Peserta kehilangan pengakuan atas prestasi akibat tindakan pembuat tayangan."
+        }
+      ],
+      "explanation": "Logat dapat hadir dalam ruang bersama. Kriteria lomba memberi dasar yang adil untuk mengumumkan prestasi.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-twk-06",
+      "subtest": "TWK",
+      "topic": "Nasionalisme",
+      "difficulty": "sedang",
+      "stem": "Saat pameran teknologi sekolah, kelompok siswa menerima komponen impor dan akan menerapkan temuannya untuk pengering hasil panen setempat. Sikap mana yang paling mencerminkan kecintaan pada tanah air dalam kasus ini?",
+      "options": [
+        {
+          "id": "o2",
+          "text": "Buat seluruh bagian dari komponen setempat dan gunakan rancangan itu agar petani mudah memperoleh pengganti.",
+          "reason": "Asal komponen tidak menggantikan pengujian manfaat dan keselamatan alat."
+        },
+        {
+          "id": "o4",
+          "text": "Salin rancangan pemasok dan pertahankan seluruh pengaturannya.",
+          "reason": "Rancangan asli bisa memakai kondisi pengeringan yang berbeda."
+        },
+        {
+          "id": "o1",
+          "text": "Uji rancangan untuk petani dan bagikan cara merawatnya.",
+          "reason": "Adaptasi dan berbagi keterampilan membuat pengetahuan bermanfaat bagi masyarakat."
+        },
+        {
+          "id": "o5",
+          "text": "Batasi panduan kepada kelompok pembuat agar ciri karya tetap terjaga.",
+          "reason": "Akses yang sempit mengurangi kemampuan warga memelihara hasilnya."
+        },
+        {
+          "id": "o3",
+          "text": "Ajukan alat ke lomba internasional sebelum mengetahui kebutuhan petani.",
+          "reason": "Pengakuan lomba tidak membuktikan kesesuaian dengan kebutuhan petani."
+        }
+      ],
+      "explanation": "Temuan luar dapat dipelajari dan disesuaikan. Manfaat bagi pengguna setempat terlihat dari hasil uji dan kemampuan mereka merawat alat.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-twk-07",
+      "subtest": "TWK",
+      "topic": "Integritas",
+      "difficulty": "mudah",
+      "stem": "Anda baru menyadari satu pengeluaran dicatat dua kali dalam rekap yang sudah dikirim. Rekap masih dapat dikoreksi melalui riwayat perubahan. Apa tindakan yang menunjukkan integritas?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Laporkan temuan dan kirim rekap yang dikoreksi dengan jejak perubahan.",
+          "reason": "Penerima memperoleh informasi benar dan jejak koreksi tetap tersedia."
+        },
+        {
+          "id": "o3",
+          "text": "Tunda koreksi hingga pengiriman rekap periode berikutnya.",
+          "reason": "Keputusan pada periode ini masih dapat dipengaruhi angka ganda."
+        },
+        {
+          "id": "o4",
+          "text": "Catat selisih sebagai pengeluaran baru agar angka akhir seimbang.",
+          "reason": "Catatan baru memberi gambaran palsu tentang jenis transaksi."
+        },
+        {
+          "id": "o5",
+          "text": "Hapus kedua entri sampai bukti pembayaran ditanyakan.",
+          "reason": "Menghapus keduanya menghilangkan transaksi asli yang sah."
+        },
+        {
+          "id": "o2",
+          "text": "Koreksi berkas kerja pada salinan sendiri karena penerima sudah mempunyai rekap lama untuk arsip mereka.",
+          "reason": "Penerima bisa tetap memakai total yang salah."
+        }
+      ],
+      "explanation": "Koreksi yang bertanggung jawab memulihkan angka sekaligus memberi tahu orang yang mengandalkan rekap itu.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-twk-08",
+      "subtest": "TWK",
+      "topic": "Integritas",
+      "difficulty": "sedang",
+      "stem": "Panitia penilaian proposal mengizinkan anggota yang berkepentingan melapor dan diganti untuk satu proposal. Anda mengetahui proposal yang akan Anda nilai disusun oleh mitra usaha keluarga. Apa keputusan yang sesuai dengan aturan itu?",
+      "options": [
+        {
+          "id": "o2",
+          "text": "Isi formulir nilai seperti biasa lalu beri tahu ketua sesudah rekap.",
+          "reason": "Ketua kehilangan kesempatan mengganti penilai sebelum keputusan dibuat."
+        },
+        {
+          "id": "o1",
+          "text": "Ungkap hubungan dan minta pengganti sebelum menilai.",
+          "reason": "Pengungkapan dini memungkinkan penanganan yang disepakati sebelum nilai diberikan."
+        },
+        {
+          "id": "o3",
+          "text": "Kurangi skor proposal sebagai imbal balik atas kemungkinan Anda menilai mitra keluarga terlalu positif.",
+          "reason": "Pengurangan sengaja juga mendistorsi keadilan penilaian."
+        },
+        {
+          "id": "o5",
+          "text": "Beri tahu mitra keluarga tentang skor awal agar ia tidak meminta perlakuan khusus.",
+          "reason": "Mitra memperoleh akses skor yang belum tersedia bagi peserta lain."
+        },
+        {
+          "id": "o4",
+          "text": "Minta bantuan rekan menyusun nilai, kemudian kirim atas nama sendiri.",
+          "reason": "Tanggung jawab dan hubungan kepentingan tetap tersembunyi."
+        }
+      ],
+      "explanation": "Ketidakberpihakan dijaga melalui pengungkapan dan penggantian sesuai mekanisme yang sudah diketahui.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-twk-09",
+      "subtest": "TWK",
+      "topic": "Integritas",
+      "difficulty": "sukar",
+      "stem": "Dalam laporan survei, 18 dari 90 warga yang dihubungi menjawab. Kepala tim ingin menulis bahwa 80% warga puas karena 14 responden memilih puas. Kalimat laporan mana yang menjaga integritas?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "Sebanyak 14 warga puas dan 76 warga tidak puas.",
+          "reason": "Tidak menjawab dan tidak puas adalah kategori berbeda."
+        },
+        {
+          "id": "o4",
+          "text": "Hampir semua responden puas sehingga survei mewakili kelompok sasaran.",
+          "reason": "Proporsi puas tidak menunjukkan keterwakilan responden."
+        },
+        {
+          "id": "o1",
+          "text": "Dari 90 warga yang dihubungi, 18 menjawab. Dari 18 responden itu, 14 menyatakan puas.",
+          "reason": "Kalimat menyebut pembilang, penyebut, dan keterbatasan partisipasi."
+        },
+        {
+          "id": "o5",
+          "text": "Warga yang tidak menjawab dikeluarkan juga dari jumlah yang dihubungi.",
+          "reason": "Cara ini menyembunyikan tingkat tanggapan yang penting untuk membaca hasil."
+        },
+        {
+          "id": "o2",
+          "text": "Tulis bahwa kira-kira 80% dari 90 warga merasa puas karena angka tersebut diperoleh dari jawaban yang masuk.",
+          "reason": "Penyebut 90 tidak cocok karena 72 warga tidak menjawab."
+        }
+      ],
+      "explanation": "Laporan membedakan penilaian responden dan keadaan seluruh warga yang dihubungi. Keduanya penting untuk menafsirkan hasil.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-twk-10",
+      "subtest": "TWK",
+      "topic": "Integritas",
+      "difficulty": "sedang",
+      "stem": "Seorang pemasok menawarkan penggunaan ruang rapat gratis bagi kelompok hobi Anda. Pada saat yang sama Anda memeriksa apakah pekerjaannya memenuhi spesifikasi. Prosedur internal mewajibkan penolakan dan pencatatan tawaran semacam ini. Tindakan mana yang konsisten dengan prosedur?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Tolak dan catat tawaran. Periksa pekerjaan sesuai spesifikasi.",
+          "reason": "Ketiga langkah menjaga keputusan dan memberi jejak atas tawaran tersebut."
+        },
+        {
+          "id": "o2",
+          "text": "Terima fasilitas bila pemakaiannya juga terbuka bagi anggota unit lain yang tidak menilai pekerjaan pemasok.",
+          "reason": "Bertambahnya pengguna tidak menghilangkan hubungan dengan tugas pemeriksaan."
+        },
+        {
+          "id": "o5",
+          "text": "Tolak lisan dan masukkan biaya ruang sebagai penyesuaian penilaian kinerja.",
+          "reason": "Nilai pemeriksaan hanya dapat didasarkan pada spesifikasi yang ditetapkan."
+        },
+        {
+          "id": "o4",
+          "text": "Ganti fasilitas gratis dengan diskon khusus tanpa membuat catatan.",
+          "reason": "Diskon tetap merupakan keuntungan khusus yang berasal dari pemasok."
+        },
+        {
+          "id": "o3",
+          "text": "Tunda pemakaian ruang hingga pemeriksaan selesai tanpa mencatat tawaran.",
+          "reason": "Tawaran sudah terjadi ketika pemeriksaan sedang berjalan."
+        }
+      ],
+      "explanation": "Mencatat tawaran melindungi keterlacakan keputusan. Penilaian sendiri tetap memakai spesifikasi pekerjaan.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-twk-11",
+      "subtest": "TWK",
+      "topic": "Integritas",
+      "difficulty": "mudah",
+      "stem": "Petugas inventaris menemukan satu perangkat tidak ada di rak. Seorang rekan meminta kolom pemeriksaan diisi lengkap karena perangkat mungkin masih dipinjam. Entri mana yang sesuai dengan keadaan?",
+      "options": [
+        {
+          "id": "o4",
+          "text": "Keluarkan perangkat itu dari daftar periksa dan tunggu sampai status inventaris diperbarui oleh penanggung jawab.",
+          "reason": "Barang masih tercatat sebagai inventaris. Yang belum diketahui adalah lokasinya, sehingga status pemeriksaan perlu dicatat."
+        },
+        {
+          "id": "o3",
+          "text": "Tulis hilang permanen agar penggantian dapat dianggarkan.",
+          "reason": "Belum ada bukti bahwa perangkat hilang permanen."
+        },
+        {
+          "id": "o5",
+          "text": "Salin tanda tangan peminjam terdahulu agar posisi barang jelas.",
+          "reason": "Tanda tangan lama tidak dapat dipakai sebagai bukti peminjaman sekarang."
+        },
+        {
+          "id": "o1",
+          "text": "Catat status belum ditemukan, lalu cek bukti peminjaman.",
+          "reason": "Catatan mencerminkan hasil pemeriksaan dan menetapkan dasar untuk memperbaruinya."
+        },
+        {
+          "id": "o2",
+          "text": "Tulis lengkap karena perangkat pernah terdaftar di rak itu.",
+          "reason": "Daftar lama tidak membuktikan keberadaan saat pemeriksaan."
+        }
+      ],
+      "explanation": "Gunakan status sementara yang jujur dan ubah hanya jika bukti penelusuran mendukungnya.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-twk-12",
+      "subtest": "TWK",
+      "topic": "Integritas",
+      "difficulty": "sedang",
+      "stem": "Anggota tim ingin memasukkan kontribusi dua relawan ke laporan. Peran satu relawan tercatat, tetapi peran relawan lain masih diperdebatkan. Pilihan pencatatan mana yang menjaga ketepatan?",
+      "options": [
+        {
+          "id": "o2",
+          "text": "Bagikan pengakuan sama rata kepada kedua relawan agar sengketa rincian pekerjaan tidak menghambat penerbitan laporan.",
+          "reason": "Pembagian rata bisa mencantumkan pekerjaan yang tidak dilakukan seseorang."
+        },
+        {
+          "id": "o1",
+          "text": "Akui kontribusi yang terbukti dan konfirmasi yang masih diperdebatkan.",
+          "reason": "Pengakuan tetap diberikan atas bukti yang tersedia dan klaim lain ditelusuri."
+        },
+        {
+          "id": "o3",
+          "text": "Sebut hanya nama koordinator karena tanggung jawab keseluruhan ada padanya.",
+          "reason": "Tanggung jawab koordinator tidak menggantikan kontribusi relawan."
+        },
+        {
+          "id": "o4",
+          "text": "Masukkan kontribusi yang diklaim oleh pihak yang lebih senior.",
+          "reason": "Senioritas tidak dapat menggantikan bukti."
+        },
+        {
+          "id": "o5",
+          "text": "Hapus bagian kontribusi seluruh tim agar draf segera terbit.",
+          "reason": "Pekerjaan yang sudah terkonfirmasi kehilangan pengakuan."
+        }
+      ],
+      "explanation": "Integritas juga berlaku saat membagi penghargaan. Catatan pekerjaan dapat dipakai untuk menelusuri klaim.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-twk-13",
+      "subtest": "TWK",
+      "topic": "Bela negara",
+      "difficulty": "mudah",
+      "stem": "Dalam diskusi sekolah, ada pendapat bahwa keikutsertaan warga dalam pembelaan negara hanya mungkin melalui profesi militer. Tanggapan mana yang sesuai dengan UUD NRI Tahun 1945?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Bela negara adalah hak dan kewajiban setiap warga, dengan peran yang dapat berbeda.",
+          "reason": "Hak dan kewajiban berlaku bagi warga negara. Pasal 30 juga membedakan peran kekuatan utama dan pendukung."
+        },
+        {
+          "id": "o2",
+          "text": "Hak tersebut hanya dimiliki warga yang diangkat menjadi anggota TNI.",
+          "reason": "Ketentuan tentang hak dan kewajiban menyebut warga negara secara umum."
+        },
+        {
+          "id": "o4",
+          "text": "Kewajiban bela negara membuat setiap warga mempunyai kewenangan operasional yang sama dengan TNI dan Polri saat diperlukan.",
+          "reason": "Keikutsertaan umum tidak memberikan kewenangan profesi yang sama."
+        },
+        {
+          "id": "o5",
+          "text": "Hak tersebut berakhir ketika warga bekerja di luar instansi pemerintah.",
+          "reason": "Jenis pemberi kerja tidak menjadi pembatas dalam pasal tersebut."
+        },
+        {
+          "id": "o3",
+          "text": "Warga sipil dapat ikut hanya atas dasar pilihan tanpa tanggung jawab apa pun.",
+          "reason": "Konstitusi memasangkan hak dengan kewajiban."
+        }
+      ],
+      "explanation": "Pasal 27 ayat (3) mengatur keikutsertaan warga. Pasal 30 ayat (2) membantu membedakan ragam peran dalam pertahanan dan keamanan.",
+      "correctId": "o1",
+      "sources": [
+        {
+          "label": "UUD NRI Tahun 1945 · Pasal 27 ayat (3) dan Pasal 30 ayat (2)",
+          "url": "https://peraturan.bpk.go.id/Download/92288/UUD45_SatuNaskah.pdf"
+        }
+      ]
+    },
+    {
+      "id": "p01-twk-14",
+      "subtest": "TWK",
+      "topic": "Bela negara",
+      "difficulty": "sedang",
+      "stem": "Pada latihan kesiapsiagaan banjir kampung, koordinator meminta Anda menyiapkan warga di satu gang sempit. Pilihan mana yang paling menunjukkan kemampuan awal bela negara dalam peran warga?",
+      "options": [
+        {
+          "id": "o4",
+          "text": "Hadir saat pembukaan lalu sisakan pelaksanaan bagi petugas.",
+          "reason": "Warga kehilangan kesempatan melatih tugas yang akan dihadapinya."
+        },
+        {
+          "id": "o5",
+          "text": "Fokus mendata kepemilikan kendaraan tanpa melatih alur pemberitahuan.",
+          "reason": "Daftar kendaraan saja tidak menjawab kebutuhan warga untuk mengetahui kapan dan ke mana bergerak."
+        },
+        {
+          "id": "o2",
+          "text": "Tetapkan jalur keluar yang dianggap terpendek oleh penghuni gang dan jadikan itu patokan tanpa menunggu konfirmasi koordinator.",
+          "reason": "Jalur berbeda yang tidak diketahui koordinator dapat menghambat pencarian dan bantuan."
+        },
+        {
+          "id": "o1",
+          "text": "Petakan jalur dan kebutuhan bantuan, lalu berlatih bersama koordinator.",
+          "reason": "Persiapan ini membangun keterampilan yang melindungi warga dengan pembagian peran yang jelas."
+        },
+        {
+          "id": "o3",
+          "text": "Kumpulkan semua warga di rumah yang letaknya paling rendah.",
+          "reason": "Kemudahan berkumpul tidak meniadakan risiko tempat itu terdampak lebih dahulu."
+        }
+      ],
+      "explanation": "Kesiapsiagaan warga memadukan pengetahuan lingkungan, pemenuhan kebutuhan bantuan, dan latihan bersama.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-twk-15",
+      "subtest": "TWK",
+      "topic": "Bela negara",
+      "difficulty": "sedang",
+      "stem": "Viral pesan suara yang mengklaim persediaan air di pulau Anda akan langsung habis dan meminta warga mengambil sebanyak-banyaknya. Anda membantu kanal informasi kampung. Apa langkah yang mendukung ketahanan masyarakat?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Verifikasi ke pengelola pasokan dan sampaikan petunjuk pembagian resmi.",
+          "reason": "Warga mendapat dasar untuk bertindak dan mengurangi risiko kelangkaan akibat penimbunan."
+        },
+        {
+          "id": "o5",
+          "text": "Umumkan persediaan aman hanya berdasarkan keadaan di rumah Anda.",
+          "reason": "Pengamatan satu rumah tidak mewakili kondisi jaringan pasokan."
+        },
+        {
+          "id": "o4",
+          "text": "Sampaikan bahwa pengirim pasti berniat merugikan kampung.",
+          "reason": "Niat pengirim belum diketahui dan pernyataan itu tidak memeriksa keadaan pasokan."
+        },
+        {
+          "id": "o3",
+          "text": "Hapus pertanyaan warga tanpa memberi rujukan lain.",
+          "reason": "Kekosongan informasi memberi ruang lebih besar bagi pesan yang belum teruji."
+        },
+        {
+          "id": "o2",
+          "text": "Sarankan warga segera mengisi persediaan rumah agar kebutuhan masing-masing terjaga sambil menunggu klarifikasi pengelola.",
+          "reason": "Saran itu dapat memicu perebutan sebelum kebutuhan sebenarnya diketahui."
+        }
+      ],
+      "explanation": "Menjaga ketahanan bersama mencakup pemeriksaan kabar, pemakaian sumber berwenang, dan penyampaian informasi yang dapat dipakai warga.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-twk-16",
+      "subtest": "TWK",
+      "topic": "Bela negara",
+      "difficulty": "sukar",
+      "stem": "Relawan sebuah perpustakaan pulau diminta membantu menjaga layanan ketika kiriman tertunda. Empat rak buku perlu diselamatkan dari ruang lembap, sementara kapal hanya dapat mengangkut dua rak. Kriteria mana yang menunjukkan pengorbanan berlandaskan tanggung jawab publik?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "Simpan jatah rak sampai kelompok yang Anda kenal datang memilih.",
+          "reason": "Penundaan dan perlakuan istimewa mengurangi kesempatan menyelamatkan koleksi."
+        },
+        {
+          "id": "o1",
+          "text": "Dahulukan koleksi paling rentan dan sulit diganti menurut penilaian bersama.",
+          "reason": "Kriteria ini memakai risiko dan nilai bagi layanan, sambil menghormati pembagian tanggung jawab."
+        },
+        {
+          "id": "o4",
+          "text": "Usahakan memuat empat rak walaupun melebihi kapasitas yang ditetapkan.",
+          "reason": "Mengabaikan kapasitas menimbulkan risiko bagi awak dan barang."
+        },
+        {
+          "id": "o2",
+          "text": "Dahulukan rak milik relawan yang sudah bekerja paling lama.",
+          "reason": "Lama bekerja tidak menunjukkan risiko kerusakan atau nilai bahan bagi pembaca."
+        },
+        {
+          "id": "o3",
+          "text": "Dahulukan buku yang paling mudah dijual untuk mengganti ongkos.",
+          "reason": "Harga jual bukan tujuan penyelamatan koleksi."
+        }
+      ],
+      "explanation": "Pengorbanan untuk kepentingan bersama berjalan dengan batas keselamatan dan dasar prioritas yang dapat dijelaskan.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-twk-17",
+      "subtest": "TWK",
+      "topic": "Bela negara",
+      "difficulty": "mudah",
+      "stem": "Kapal mingguan membawa suku cadang pemancar informasi warga di sebuah pulau. Saat gelombang tinggi, gangguan kecil bisa memutus layanan berhari-hari. Warga hanya diizinkan merawat bagian luar pemancar. Usulan mana yang memperkuat kemampuan bela negara sesuai peran warga?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "Alihkan dana perawatan untuk mendokumentasikan kegiatan peresmian pemancar.",
+          "reason": "Dokumentasi kegiatan tidak mengurangi lamanya gangguan."
+        },
+        {
+          "id": "o5",
+          "text": "Batasi siaran bagi warga terdekat untuk mengurangi penggunaan pemancar.",
+          "reason": "Pembatasan tidak mengatasi gangguan dan merugikan warga yang bergantung pada siaran."
+        },
+        {
+          "id": "o4",
+          "text": "Ambil komponen dari perangkat lain tanpa mengonfirmasi kesesuaiannya.",
+          "reason": "Ketersediaan komponen belum membuktikan kecocokannya dengan alat."
+        },
+        {
+          "id": "o2",
+          "text": "Simpan cadangan komponen selengkap mungkin lalu tugaskan relawan mengganti semua bagian yang mereka duga bermasalah.",
+          "reason": "Persediaan berguna, tetapi penggantian bagian teknis melampaui izin perawatan warga."
+        },
+        {
+          "id": "o1",
+          "text": "Siapkan suku cadang, pemeriksaan luar, dan alur laporan bersama pengelola.",
+          "reason": "Persiapan persediaan dan keterampilan dibangun sesuai batas kewenangan warga."
+        }
+      ],
+      "explanation": "Ketahanan layanan bertumpu pada persediaan yang dipersiapkan bersama pengelola, kemampuan memeriksa gangguan sesuai peran, dan jalur laporan untuk gangguan teknis.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-twk-18",
+      "subtest": "TWK",
+      "topic": "Bela negara",
+      "difficulty": "sedang",
+      "stem": "Di wilayah perbatasan, perahu warga sering tiba menjelang malam. Pengelola dermaga meminta bantuan sukarela sesuai aturan setempat untuk menjaga layanan tetap berjalan. Bentuk dukungan mana yang tepat?",
+      "options": [
+        {
+          "id": "o4",
+          "text": "Ubah isyarat dermaga tanpa persetujuan pengelola.",
+          "reason": "Isyarat yang berubah tanpa koordinasi dapat membingungkan pengguna."
+        },
+        {
+          "id": "o5",
+          "text": "Pindahkan fasilitas penanda ke sisi dermaga yang paling dekat rumah Anda.",
+          "reason": "Kemudahan pribadi tidak menggantikan kebutuhan pengguna dan rancangan pengelola."
+        },
+        {
+          "id": "o1",
+          "text": "Bantu merawat penanda arah dan laporkan lampu rusak kepada pengelola.",
+          "reason": "Dukungan sesuai kapasitas warga dan membantu menjaga akses yang aman."
+        },
+        {
+          "id": "o3",
+          "text": "Larangi kapal dari wilayah lain berlabuh pada malam hari.",
+          "reason": "Larangan sepihak melampaui peran sukarela dan mengganggu konektivitas."
+        },
+        {
+          "id": "o2",
+          "text": "Periksa identitas penumpang sebelum mereka meninggalkan dermaga agar kedatangan kapal malam dapat tercatat.",
+          "reason": "Warga tidak diberi mandat pemeriksaan identitas."
+        }
+      ],
+      "explanation": "Partisipasi sesuai kewenangan dapat menjaga pelayanan dan keselamatan tanpa mengambil alih fungsi petugas.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-twk-19",
+      "subtest": "TWK",
+      "topic": "Empat konsensus kebangsaan",
+      "difficulty": "mudah",
+      "stem": "Pemandu pameran akan menulis satu keterangan tentang Bhinneka Tunggal Ika. Keterangan mana yang sesuai kedudukannya dan menerapkan maknanya?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "Bhinneka Tunggal Ika adalah bentuk negara sehingga semua karya daerah perlu dipisahkan.",
+          "reason": "Bentuk negara diatur pada Pasal 1 ayat (1). Pemisahan juga tidak mewujudkan tema bersama."
+        },
+        {
+          "id": "o1",
+          "text": "Semboyan pada lambang negara. Pameran menyatukan karya berbagai kelompok dalam satu tema.",
+          "reason": "Pasal 36A menempatkan semboyan pada Garuda Pancasila. Program pameran menghidupkan persatuan dalam keragaman."
+        },
+        {
+          "id": "o2",
+          "text": "Sebutan bahasa negara. Pameran sebaiknya memakai keterangan satu bahasa agar semua stan mengikuti standar yang sama.",
+          "reason": "Pasal 36 mengatur bahasa negara, sedangkan Pasal 36A mengatur semboyan pada lambang."
+        },
+        {
+          "id": "o5",
+          "text": "Bhinneka Tunggal Ika adalah nama salah satu sila sehingga stan hanya boleh menampilkan satu tradisi.",
+          "reason": "Semboyan mempunyai kedudukan tersendiri dan keberagaman merupakan bagian maknanya."
+        },
+        {
+          "id": "o4",
+          "text": "Bhinneka Tunggal Ika adalah judul naskah hukum dasar sehingga semua stan harus berisi teks pasal.",
+          "reason": "Hukum dasar tertulis adalah UUD NRI Tahun 1945."
+        }
+      ],
+      "explanation": "Cocokkan kedudukan semboyan dengan pasal tentang lambang negara, lalu nilai bagaimana pameran mewujudkan persatuan.",
+      "correctId": "o1",
+      "sources": [
+        {
+          "label": "UUD NRI Tahun 1945 · Pasal 36A",
+          "url": "https://peraturan.bpk.go.id/Download/92288/UUD45_SatuNaskah.pdf"
+        }
+      ]
+    },
+    {
+      "id": "p01-twk-20",
+      "subtest": "TWK",
+      "topic": "Empat konsensus kebangsaan",
+      "difficulty": "sedang",
+      "stem": "Dalam forum warga, dua usulan penataan pasar hampir sama kuat. Fasilitator ingin menerapkan sila keempat. Cara kerja mana yang paling tepat?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "Batalkan pembahasan karena kedua usulan tidak bisa dipilih sekaligus.",
+          "reason": "Perbedaan usulan justru menjadi bahan musyawarah."
+        },
+        {
+          "id": "o4",
+          "text": "Tetapkan usulan tercepat berdasarkan perkiraan kontraktor sebelum membahas dampaknya bagi pelanggan dan pedagang kecil.",
+          "reason": "Kecepatan dapat menjadi pertimbangan, tetapi belum cukup untuk menggantikan pembahasan dampak bersama kelompok yang mengalaminya."
+        },
+        {
+          "id": "o2",
+          "text": "Mintalah pemilik kios terbesar memilih karena sumbangan sewanya paling tinggi.",
+          "reason": "Besar sumbangan menggeser peran kelompok terdampak yang lain."
+        },
+        {
+          "id": "o1",
+          "text": "Bahas alasan dan dampak kedua usulan bersama wakil kelompok terdampak.",
+          "reason": "Musyawarah memberi tempat pada pertimbangan bersama dan perwakilan yang bermakna."
+        },
+        {
+          "id": "o3",
+          "text": "Anggap diam saat rapat sebagai persetujuan walaupun beberapa kelompok belum diundang.",
+          "reason": "Kelompok yang absen tidak pernah mendapat ruang untuk menyampaikan alasan."
+        }
+      ],
+      "explanation": "Sila keempat dalam Pembukaan menempatkan kebijaksanaan dan permusyawaratan sebagai pertimbangan dalam pengambilan keputusan bersama.",
+      "correctId": "o1",
+      "sources": [
+        {
+          "label": "UUD NRI Tahun 1945 · Pembukaan alinea keempat",
+          "url": "https://peraturan.bpk.go.id/Download/92288/UUD45_SatuNaskah.pdf"
+        }
+      ]
+    },
+    {
+      "id": "p01-twk-21",
+      "subtest": "TWK",
+      "topic": "Empat konsensus kebangsaan",
+      "difficulty": "sedang",
+      "stem": "Dua pemda mengelola layanan angkutan dengan jadwal yang berbeda sesuai kondisi masing-masing. Anggota forum menganggap perbedaan jadwal dengan sendirinya bertentangan dengan NKRI. Penjelasan mana yang paling tepat?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "Otonomi berarti setiap daerah berkedudukan sebagai negara berdaulat.",
+          "reason": "Otonomi berjalan di dalam NKRI."
+        },
+        {
+          "id": "o5",
+          "text": "Perbedaan jadwal sah hanya jika dua daerah memakai nama layanan yang sama.",
+          "reason": "Kesamaan nama tidak menjadi ukuran konstitusional pemberlakuan otonomi."
+        },
+        {
+          "id": "o4",
+          "text": "Jadwal layanan yang berbeda menghapus kewenangan pemerintah pusat.",
+          "reason": "Perbedaan jadwal tidak menentukan pembagian kewenangan secara konstitusional."
+        },
+        {
+          "id": "o1",
+          "text": "NKRI memberi ruang bagi otonomi daerah dalam pembagian kewenangan nasional.",
+          "reason": "Pasal 1 menetapkan bentuk negara dan Pasal 18 mengatur otonomi serta batas kewenangan."
+        },
+        {
+          "id": "o2",
+          "text": "Jadwal seluruh daerah wajib seragam karena dalam negara kesatuan layanan publik harus mengikuti waktu operasional yang sama.",
+          "reason": "Bentuk negara tidak mengharuskan keseragaman operasional layanan."
+        }
+      ],
+      "explanation": "Baca ketentuan negara kesatuan bersama ketentuan otonomi. Keduanya menjelaskan ruang penyesuaian layanan daerah.",
+      "correctId": "o1",
+      "sources": [
+        {
+          "label": "UUD NRI Tahun 1945 · Pasal 1 ayat (1) dan Pasal 18 ayat (2) serta ayat (5)",
+          "url": "https://peraturan.bpk.go.id/Download/92288/UUD45_SatuNaskah.pdf"
+        }
+      ]
+    },
+    {
+      "id": "p01-twk-22",
+      "subtest": "TWK",
+      "topic": "Empat konsensus kebangsaan",
+      "difficulty": "sukar",
+      "stem": "Suatu daerah memberlakukan syarat tambahan yang tidak tercantum dalam ketentuan layanan bagi warga yang namanya sulit dieja petugas. Manakah keberatan konstitusional yang paling langsung?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "Pengguna layanan hanya dapat keberatan jika petugas memakai bahasa yang tidak baku.",
+          "reason": "Persoalannya adalah syarat yang dikenakan secara berbeda."
+        },
+        {
+          "id": "o4",
+          "text": "Hak membentuk keluarga mensyaratkan penyamaan ejaan nama.",
+          "reason": "Ketentuan itu tidak berkaitan dengan pembeda syarat layanan dalam kasus ini."
+        },
+        {
+          "id": "o3",
+          "text": "Pemerintah daerah selalu berwenang membuat syarat untuk setiap orang yang dilayani.",
+          "reason": "Kewenangan pelayanan harus tunduk pada aturan yang berlaku dan persamaan kedudukan."
+        },
+        {
+          "id": "o1",
+          "text": "Syarat menurut nama merugikan persamaan kedudukan warga di hadapan pemerintahan.",
+          "reason": "Nama sulit dieja tidak berkaitan dengan syarat layanan. Pasal 27 ayat (1) menjadi dasar keberatan."
+        },
+        {
+          "id": "o2",
+          "text": "Bahasa negara harus digunakan dalam pelayanan, sehingga nama yang bersumber dari bahasa lain boleh diberi syarat tambahan.",
+          "reason": "Ketentuan bahasa negara tidak memuat larangan tersebut."
+        }
+      ],
+      "explanation": "Kasus menyangkut prinsip persamaan kedudukan di hadapan hukum dan pemerintahan. Membantu pencatatan ejaan dapat dilakukan tanpa menambah syarat.",
+      "correctId": "o1",
+      "sources": [
+        {
+          "label": "UUD NRI Tahun 1945 · Pasal 27 ayat (1)",
+          "url": "https://peraturan.bpk.go.id/Download/92288/UUD45_SatuNaskah.pdf"
+        }
+      ]
+    },
+    {
+      "id": "p01-twk-23",
+      "subtest": "TWK",
+      "topic": "Empat konsensus kebangsaan",
+      "difficulty": "sedang",
+      "stem": "Panitia balai warga menyusun jadwal kegiatan agar ruang balai yang digunakan untuk pertemuan umum tidak menutup akses warga menuju tempat ibadah di sebelahnya. Ketentuan konstitusional mana yang paling mendukung tujuan ini?",
+      "options": [
+        {
+          "id": "o2",
+          "text": "Kewajiban negara memprioritaskan anggaran pendidikan sebagai dasar menyediakan berbagai fasilitas umum.",
+          "reason": "Ketentuan anggaran tidak menjawab persoalan akses beribadat."
+        },
+        {
+          "id": "o4",
+          "text": "Aturan tentang pengangkatan duta.",
+          "reason": "Hubungan diplomatik tidak mengatur kebutuhan akses dalam kasus ini."
+        },
+        {
+          "id": "o1",
+          "text": "Jaminan kemerdekaan penduduk untuk memeluk agama dan menjalankan ibadah.",
+          "reason": "Mengelola akses agar tetap terbuka sejalan dengan jaminan beribadat dalam Pasal 29 ayat (2)."
+        },
+        {
+          "id": "o5",
+          "text": "Pengaturan tentang lambang negara.",
+          "reason": "Identitas lambang negara berbeda pokok dari jaminan kebebasan beribadat."
+        },
+        {
+          "id": "o3",
+          "text": "Ketentuan tentang bahasa negara.",
+          "reason": "Bahasa pengumuman tidak menjadi pokok persoalan akses tersebut."
+        }
+      ],
+      "explanation": "Akses fisik dapat menjadi perwujudan praktis penghormatan terhadap jaminan konstitusional tersebut.",
+      "correctId": "o1",
+      "sources": [
+        {
+          "label": "UUD NRI Tahun 1945 · Pasal 29 ayat (2)",
+          "url": "https://peraturan.bpk.go.id/Download/92288/UUD45_SatuNaskah.pdf"
+        }
+      ]
+    },
+    {
+      "id": "p01-twk-24",
+      "subtest": "TWK",
+      "topic": "Empat konsensus kebangsaan",
+      "difficulty": "mudah",
+      "stem": "Perpustakaan keliling akan memuat ringkasan koleksi dalam bahasa Indonesia dan rekaman cerita dalam bahasa daerah. Penjelasan mana yang sesuai dengan UUD NRI Tahun 1945?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "Rekaman bahasa daerah harus menggantikan semua ringkasan dalam bahasa Indonesia.",
+          "reason": "Kedudukan keduanya memungkinkan program menyediakan bentuk informasi yang saling melengkapi."
+        },
+        {
+          "id": "o4",
+          "text": "Pemeliharaan bahasa daerah dilarang jika ringkasan sudah tersedia dalam bahasa Indonesia.",
+          "reason": "Konstitusi justru menghormati dan memelihara bahasa daerah."
+        },
+        {
+          "id": "o2",
+          "text": "Bahasa daerah menjadi bahasa negara selama dipakai sebagai pengantar suatu kegiatan.",
+          "reason": "Penggunaan setempat tidak mengubah kedudukan yang ditetapkan Pasal 36."
+        },
+        {
+          "id": "o3",
+          "text": "Bahasa Indonesia berkedudukan sebagai bahasa negara hanya ketika dipakai dalam dokumen yang berisi penetapan hukum.",
+          "reason": "Pasal 36 tidak membatasi pemakaian pada dokumen hukum."
+        },
+        {
+          "id": "o1",
+          "text": "Bahasa Indonesia adalah bahasa negara. Bahasa daerah dihormati sebagai kekayaan budaya nasional.",
+          "reason": "Pasal 36 dan Pasal 32 ayat (2) mendukung peran keduanya dalam konteks yang berbeda."
+        }
+      ],
+      "explanation": "Rancangan perpustakaan memperluas akses lewat bahasa negara sekaligus memelihara warisan bahasa daerah.",
+      "correctId": "o1",
+      "sources": [
+        {
+          "label": "UUD NRI Tahun 1945 · Pasal 32 ayat (2) dan Pasal 36",
+          "url": "https://peraturan.bpk.go.id/Download/92288/UUD45_SatuNaskah.pdf"
+        }
+      ]
+    },
+    {
+      "id": "p01-twk-25",
+      "subtest": "TWK",
+      "topic": "Bahasa Indonesia",
+      "difficulty": "mudah",
+      "stem": "Pengumuman berbunyi, “Loket tutup pada hari Rabu untuk pemeliharaan. Pengambilan berkas yang terjadwal hari Rabu dapat dilakukan mulai Kamis dengan nomor antrean semula.” Apa yang dinyatakan secara eksplisit?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Pemegang nomor Rabu dapat mengambil mulai Kamis dengan nomor semula.",
+          "reason": "Kalimat kedua menyebut awal waktu pengambilan dan nomor yang dipakai."
+        },
+        {
+          "id": "o5",
+          "text": "Pengambilan berkas harus didahului permohonan nomor pengganti.",
+          "reason": "Pengumuman mempertahankan nomor antrean semula."
+        },
+        {
+          "id": "o2",
+          "text": "Pemegang nomor Rabu wajib hadir kembali tepat pada hari Kamis untuk menggunakan nomor yang sudah dimiliki.",
+          "reason": "Kata “mulai” menetapkan awal waktu dan membuka kemungkinan hari setelahnya."
+        },
+        {
+          "id": "o3",
+          "text": "Loket tutup sampai akhir pekan.",
+          "reason": "Pengumuman menyebut hari Rabu sebagai hari penutupan."
+        },
+        {
+          "id": "o4",
+          "text": "Pemegang nomor baru boleh mengambil berkas pada Rabu.",
+          "reason": "Pengumuman menyatakan loket tutup hari itu."
+        }
+      ],
+      "explanation": "Baca penanda waktu dan frasa tentang nomor antrean secara terpisah agar keduanya tidak tertukar.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-twk-26",
+      "subtest": "TWK",
+      "topic": "Bahasa Indonesia",
+      "difficulty": "sedang",
+      "stem": "Manakah kalimat yang tepat penulisannya untuk instruksi pengembalian alat?",
+      "options": [
+        {
+          "id": "o4",
+          "text": "Alat dikembalikan ke rak diruang persiapan.",
+          "reason": "Di yang menunjukkan lokasi perlu dipisah dari ruang."
+        },
+        {
+          "id": "o2",
+          "text": "Alat di kembalikan ke rak di ruang persiapan.",
+          "reason": "Awalan di- pada verba pasif perlu dirangkai dengan kata dasar."
+        },
+        {
+          "id": "o5",
+          "text": "Alat di kembalikan kerak di ruang persiapan.",
+          "reason": "Bentuk ini memisahkan awalan verba dan merangkaikan kata depan."
+        },
+        {
+          "id": "o3",
+          "text": "Alat dikembalikan kerak di ruang persiapan.",
+          "reason": "Ke sebagai penanda arah perlu dipisah dari rak."
+        },
+        {
+          "id": "o1",
+          "text": "Alat dikembalikan ke rak di ruang persiapan.",
+          "reason": "Ke dan di menandai tempat, sedangkan di- pada dikembalikan membentuk verba pasif."
+        }
+      ],
+      "explanation": "Tentukan fungsi setiap unsur. Pada verba pasif, di- melekat pada kata kerja. Pada keterangan arah atau tempat, ke dan di ditulis terpisah.",
+      "correctId": "o1",
+      "sources": [
+        {
+          "label": "EYD V · Penulisan Kata, D. Kata Depan",
+          "url": "https://ejaan.kemendikdasmen.go.id/eyd/penulisan-kata/kata-depan/"
+        }
+      ]
+    },
+    {
+      "id": "p01-twk-27",
+      "subtest": "TWK",
+      "topic": "Bahasa Indonesia",
+      "difficulty": "sedang",
+      "stem": "Teks laporan berbunyi, “Program uji coba menambah jam buka baca pada Selasa dan Kamis. Kunjungan sore meningkat pada kedua hari itu, sedangkan kunjungan pagi tidak berubah. Tim belum mengukur biaya tambahan.” Judul mana yang paling setia pada isi?",
+      "options": [
+        {
+          "id": "o4",
+          "text": "Program berhasil menjangkau semua warga yang bekerja",
+          "reason": "Status pekerjaan dan cakupan warga tidak dilaporkan."
+        },
+        {
+          "id": "o1",
+          "text": "Jam baca tambahan diikuti kenaikan kunjungan sore pada hari uji coba",
+          "reason": "Judul mempertahankan jenis kunjungan dan ruang lingkup temuan."
+        },
+        {
+          "id": "o3",
+          "text": "Perpustakaan mencatat kenaikan pengunjung pada seluruh jam buka",
+          "reason": "Kunjungan pagi tidak berubah."
+        },
+        {
+          "id": "o5",
+          "text": "Kunjungan sore meningkat sepanjang pekan setelah jam buka bertambah",
+          "reason": "Teks menyatakan kenaikan pada Selasa dan Kamis."
+        },
+        {
+          "id": "o2",
+          "text": "Perpanjangan jam baca pada Selasa dan Kamis terbukti menekan biaya operasional perpustakaan",
+          "reason": "Biaya tambahan belum diukur."
+        }
+      ],
+      "explanation": "Judul yang tepat sebanding dengan bukti. Kata “diikuti” memakai urutan peristiwa yang dilaporkan tanpa memastikan sebab tunggal.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-twk-28",
+      "subtest": "TWK",
+      "topic": "Bahasa Indonesia",
+      "difficulty": "sukar",
+      "stem": "Memo memuat kalimat, “Petugas menghubungi pemasok setelah koordinator memeriksa contoh barang. Ia kemudian meminta pengiriman pengganti.” Penulis ingin menyatakan bahwa petugaslah yang meminta pengiriman pengganti. Revisi mana yang mempertahankan pelaku dan urutan?",
+      "options": [
+        {
+          "id": "o4",
+          "text": "Pengiriman pengganti diminta sesudah pemeriksaan oleh pihak yang menghubungi.",
+          "reason": "Pelaku tetap hanya disebut secara tidak langsung dan pemasok sebagai pihak yang dihubungi hilang."
+        },
+        {
+          "id": "o1",
+          "text": "Usai pemeriksaan koordinator, petugas menghubungi pemasok dan meminta pengiriman pengganti.",
+          "reason": "Nama pelaku tindakan kedua menjadi jelas dan pemeriksaan tetap terjadi lebih dahulu."
+        },
+        {
+          "id": "o5",
+          "text": "Koordinator memeriksa barang yang telah diminta petugas sebagai pengganti.",
+          "reason": "Contoh dalam memo diubah menjadi barang pengganti dan urutan tindakan bergeser."
+        },
+        {
+          "id": "o2",
+          "text": "Petugas menghubungi pemasok, lalu koordinator memeriksa contoh dan meminta penggantian.",
+          "reason": "Penghubungan mendahului pemeriksaan dan permintaan dilakukan koordinator."
+        },
+        {
+          "id": "o3",
+          "text": "Pemasok diminta memeriksa contoh sebelum petugas menghubungi koordinator.",
+          "reason": "Revisi mengubah pelaku pemeriksaan dan pihak yang dihubungi."
+        }
+      ],
+      "explanation": "Satu frasa pembuka menjaga urutan. Subjek “petugas” kemudian mengendalikan dua tindakan yang dihubungkan oleh “dan”.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-twk-29",
+      "subtest": "TWK",
+      "topic": "Bahasa Indonesia",
+      "difficulty": "mudah",
+      "stem": "Manakah kalimat yang memakai koma dengan tepat?",
+      "options": [
+        {
+          "id": "o2",
+          "text": "Jika hujan, belum reda rapat dipindahkan ke aula.",
+          "reason": "Koma memisahkan bagian di dalam anak kalimat."
+        },
+        {
+          "id": "o3",
+          "text": "Jika hujan belum reda rapat, dipindahkan ke aula.",
+          "reason": "Koma memisahkan subjek induk kalimat dari predikatnya."
+        },
+        {
+          "id": "o1",
+          "text": "Jika hujan belum reda, rapat dipindahkan ke aula.",
+          "reason": "Anak kalimat syarat mendahului induk kalimat sehingga dipisahkan dengan koma."
+        },
+        {
+          "id": "o4",
+          "text": "Rapat dipindahkan, ke aula jika hujan belum reda.",
+          "reason": "Kata setelah koma masih melengkapi keterangan tempat."
+        },
+        {
+          "id": "o5",
+          "text": "Rapat dipindahkan ke aula, jika hujan belum reda.",
+          "reason": "Dalam struktur ini induk kalimat mendahului anak kalimat syarat tanpa koma."
+        }
+      ],
+      "explanation": "Kenali bagian yang diawali “jika”. Letaknya sebelum atau sesudah induk kalimat menentukan pemakaian koma.",
+      "correctId": "o1",
+      "sources": [
+        {
+          "label": "EYD V · Penggunaan Tanda Baca, B. Tanda Koma butir 3–4",
+          "url": "https://ejaan.kemendikdasmen.go.id/eyd/penggunaan-tanda-baca/tanda-koma/"
+        }
+      ]
+    },
+    {
+      "id": "p01-twk-30",
+      "subtest": "TWK",
+      "topic": "Bahasa Indonesia",
+      "difficulty": "sukar",
+      "stem": "Siaran internal berbunyi, “Berkas boleh dipindai sendiri. Petugas membantu pemohon yang membutuhkan bantuan. Pemohon yang telah membawa hasil pindai langsung menuju loket unggah.” Kalimat ringkas mana yang mempertahankan pilihan layanan?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "Bantuan petugas diberikan setelah pemohon menyerahkan hasil pindai di loket unggah.",
+          "reason": "Teks tidak menetapkan bantuan setelah unggahan."
+        },
+        {
+          "id": "o5",
+          "text": "Semua pemohon harus menuju petugas pemindaian meski hasil pindai sudah tersedia.",
+          "reason": "Teks mengarahkan pemohon yang membawa hasil pindai langsung ke loket unggah."
+        },
+        {
+          "id": "o4",
+          "text": "Pemohon yang membutuhkan bantuan boleh melewati proses unggah.",
+          "reason": "Teks membedakan bantuan pemindaian dan tujuan loket, tanpa pengecualian unggah."
+        },
+        {
+          "id": "o2",
+          "text": "Semua pemohon perlu memindai berkas sendiri sebelum menuju loket unggah, sekalipun belum pernah memakai alat pemindai.",
+          "reason": "Rangkuman mengubah pilihan mandiri menjadi kewajiban dan menghilangkan bantuan."
+        },
+        {
+          "id": "o1",
+          "text": "Pemohon boleh memindai sendiri atau dibantu petugas. Jika hasil pindai sudah siap, langsung ke loket unggah.",
+          "reason": "Kedua pilihan pemindaian dan arahan bagi pemohon yang sudah siap tetap terwakili."
+        }
+      ],
+      "explanation": "Rangkuman yang baik menjaga pilihan, syarat, dan alur tindakan yang disebutkan pengumuman.",
+      "correctId": "o1"
+    }
+  ]
+}
