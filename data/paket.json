@@ -4,7 +4,7 @@
       "id": "paket-01",
       "title": "Paket 01",
       "status": "active",
-      "current": "1.0.0",
+      "current": "1.0.1",
       "versions": {
         "1.0.0": {
           "ruleVersion": "panrb-674-2026-v1",
