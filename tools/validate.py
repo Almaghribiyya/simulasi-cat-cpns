@@ -44,6 +44,11 @@ def normalize(value):
     return " ".join(unicodedata.normalize("NFKC", value).casefold().split())
 
 
+def option_text(value):
+    # Capitalization and punctuation can be the subject of an Indonesian-language question.
+    return " ".join(unicodedata.normalize("NFC", value).split())
+
+
 def nonempty(value):
     return isinstance(value, str) and bool(value.strip())
 
@@ -82,13 +87,16 @@ def check_question(question, rule, seen_ids, seen_text, seen_assets):
     require(question.get("topic") in spec["topics"], "Submateri tidak sesuai")
     options = question["options"]
     require(isinstance(options, list) and len(options) == 5, "Soal harus memiliki lima opsi")
+    require(all(isinstance(option, dict) for option in options), "Format opsi bukan objek")
     ids = {option.get("id") for option in options}
     require(len(ids) == 5 and all(isinstance(key, str) and re.fullmatch(r"[a-z0-9-]+", key) for key in ids),
             "ID opsi ganda atau tidak valid")
     require(all(nonempty(option.get("text")) and nonempty(option.get("reason")) for option in options),
             "Teks opsi atau alasan kosong")
-    require(len({normalize(option["text"]) for option in options}) == 5, "Teks opsi ganda")
-    require(len({normalize(option["reason"]) for option in options}) == 5, "Alasan opsi ganda")
+    for a, b in combinations(options, 2):
+        pair = f"{a['id']} dan {b['id']}"
+        require(option_text(a["text"]) != option_text(b["text"]), f"Teks opsi ganda: {pair}")
+        require(normalize(a["reason"]) != normalize(b["reason"]), f"Alasan opsi ganda: {pair}")
     fingerprint = normalize(question["stem"])
     require(fingerprint not in seen_text, "Stimulus identik")
     seen_text.add(fingerprint)
@@ -148,7 +156,7 @@ def validate_release(entry, version, release, rulebook, progress=False):
             stem, position, image = check_question(question, rule, ids, stems, assets)
             positions[question["subtest"]].append(position)
             reviewed.append((question["id"], stem, image))
-        except (ValueError, TypeError, KeyError, ET.ParseError) as error:
+        except (ValueError, TypeError, KeyError, ET.ParseError, OSError) as error:
             ident = question.get("id", "?") if isinstance(question, dict) else "?"
             errors.append(f"{ident}: {error}")
     print(f"{entry['title']} {version} [{entry['status']}]: {len(questions)} soal, {len(assets)} SVG unik")
