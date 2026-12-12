@@ -11,6 +11,7 @@ const [browser, ...flags] = process.argv.slice(2);
 if (!browser) throw new Error("Jalankan dengan path Chrome atau Chromium sebagai argumen pertama.");
 const { values: args } = parseArgs({ args: flags, options: {
   paket: { type: "string", default: "paket-01" },
+  version: { type: "string" },
   draft: { type: "boolean" },
   fixture: { type: "boolean" },
   images: { type: "string" },
@@ -42,7 +43,7 @@ async function fixtureRelease(entry, version) {
 }
 
 if (args.fixture) {
-  assert.ok(args.draft && selectedEntry?.status === "unavailable",
+  assert.ok(args.draft && !args.version && selectedEntry?.status === "unavailable",
     `Data uji memerlukan --draft dan slot kosong: ${args.paket}`);
   const version = "0.1.0";
   selectedEntry.title = `Draf uji ${args.paket}`;
@@ -50,9 +51,12 @@ if (args.fixture) {
   selectedEntry.current = version;
   selectedEntry.versions = { [version]: await fixtureRelease(selectedEntry, version) };
 }
-assert.equal(selectedEntry?.status, args.draft ? "draft" : "active",
+const revisionPreview = args.draft && args.version && selectedEntry?.status === "active";
+assert.ok(!args.version || args.draft, "--version memerlukan --draft untuk pratinjau.");
+assert.equal(selectedEntry?.status, args.draft && !revisionPreview ? "draft" : "active",
   `Paket target harus ${args.draft ? "berstatus draf" : "aktif"}: ${args.paket}`);
 if (args.draft) {
+  selectedEntry.current = args.version ?? selectedEntry.current;
   selectedEntry.status = "active";
   overrides["/data/paket.json"] = catalog;
 }
