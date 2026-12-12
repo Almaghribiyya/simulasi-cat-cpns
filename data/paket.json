@@ -13,6 +13,14 @@
             "data/paket-01-tiu.json",
             "data/paket-01-tkp.json"
           ]
+        },
+        "1.0.1": {
+          "ruleVersion": "panrb-674-2026-v1",
+          "files": [
+            "data/paket-01-v1.0.1-twk.json",
+            "data/paket-01-v1.0.1-tiu.json",
+            "data/paket-01-v1.0.1-tkp.json"
+          ]
         }
       }
     },
