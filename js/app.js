@@ -126,7 +126,8 @@ function instructions(pack) {
     h("section", { class: "panel" },
       durationRow(pack.rule),
       h("dl", { class: "thresholds" }, Object.entries(pack.rule.subtests).map(([id, spec]) =>
-        h("div", {}, h("dt", {}, `${id} · ${spec.count} soal`), h("dd", {}, `Ambang ${spec.threshold}`)))),
+        h("div", {}, h("dt", {}, `${id} · ${spec.count} soal`),
+          h("dd", { class: "threshold-with-label" }, h("span", {}, "Ambang "), h("span", {}, spec.threshold))))),
       h("ul", { class: "instructions" },
         h("li", {}, "Waktu berjalan untuk seluruh soal dan dimulai saat Anda memilih Mulai simulasi."),
         h("li", {}, `TWK dan TIU memberi ${pack.rule.correctPoints} poin untuk jawaban benar. TKP memakai bobot latihan 1–5. Jawaban salah TWK/TIU dan jawaban kosong bernilai ${pack.rule.blankPoints}.`),
@@ -236,7 +237,7 @@ async function confirmFinish() {
   if (exam !== live || live.saving || live.record.status !== "active") return;
   const { blank, marked } = summaryCounts(live.record, live.pack);
   const revision = live.record.revision;
-  dialog("Selesaikan ujian?", h("div", {},
+  dialog("Selesaikan ujian?", h("div", { class: "finish-dialog-content" },
     h("p", {}, `${blank} soal kosong dan ${marked} soal ditandai. Jawaban akan dikunci dan pembahasan dibuka.`),
     h("div", { class: "attention-actions" }, attentionButtons()),
     h("p", { class: "attention-status", role: "status" })), [

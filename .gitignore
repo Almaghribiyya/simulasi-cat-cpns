@@ -13,5 +13,9 @@ __pycache__/
 # Log lokal
 *.log
 
+# Hasil persiapan deploy dan cache Cloudflare
+/dist/
+/.wrangler/
+
 # Dokumen Markdown lokal
 *.[mM][dD]

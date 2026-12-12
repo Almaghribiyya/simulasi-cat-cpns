@@ -101,6 +101,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin-block: 1.3rem; }
 .thresholds div { display: flex; justify-content: space-between; gap: 15px; border-bottom: 1px solid var(--line); padding-block: .65rem; }
 .thresholds small { display: block; color: var(--muted); }
 .thresholds dd { margin: 0; font-size: 1.25rem; font-weight: 750; }
+.thresholds .threshold-with-label { display: grid; grid-template-columns: auto 3ch; gap: .4rem; font-variant-numeric: tabular-nums; }
+.threshold-with-label span:last-child { text-align: end; }
 .sources { padding-left: 1.2rem; margin-bottom: 0; font-size: .91rem; }
 .sources li + li { margin-top: .23rem; }
 .instructions { padding-left: 1.35rem; margin-block: 1.35rem; }
@@ -203,6 +205,9 @@ hr { border: 0; border-top: 1px solid var(--line); margin-block: 1.3rem; }
 .recovery { background: #fff0ec; border-radius: 10px; padding: 12px; margin-bottom: 1rem; }
 dialog { color: var(--ink); border: 1px solid var(--line); border-radius: 14px; background: var(--surface); width: min(600px, calc(100% - 28px)); max-height: 90vh; padding: clamp(17px, 3vw, 28px); }
 dialog::backdrop { background: #102a25a0; }
+.finish-dialog-content { margin-bottom: 1rem; }
+.finish-dialog-content > p:first-child { margin-bottom: .85rem; }
+.finish-dialog-content .attention-actions { gap: .65rem; }
 .zoom-figure { margin: 0 0 1rem; background: #f2f7f4; }
 .zoom-figure img { width: 100%; max-height: 62vh; object-fit: contain; display: block; }
 
