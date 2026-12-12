@@ -1,17 +1,33 @@
 """Compute Paket 01 numerical keys and enumerate its analytical constraints."""
+import argparse
 from fractions import Fraction as F
 from itertools import combinations, permutations
-import json
-from pathlib import Path
 
-data = Path(__file__).resolve().parents[1] / "data/paket-01-tiu.json"
-questions = json.loads(data.read_text(encoding="utf-8"))["questions"]
+from validate import NUMERICAL, read_json, require
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--version", help="Versi Paket 01 yang diuji. Gunakan versi aktif jika kosong.")
+args = parser.parse_args()
+entry = next(item for item in read_json("data/paket.json")["packages"] if item["id"] == "paket-01")
+version = args.version or entry["current"]
+require(version in entry["versions"], f"Versi tidak ditemukan: paket-01@{version}")
+questions = {}
+for path in entry["versions"][version]["files"]:
+    bank = read_json(path)
+    require(bank["packageId"] == entry["id"] and bank["version"] == version, f"Identitas bank keliru: {path}")
+    for question in bank["questions"]:
+        if question["subtest"] == "TIU":
+            require(question["id"] not in questions, f"ID ganda: {question['id']}")
+            questions[question["id"]] = question
+covered = set()
 
 
 def check(number, expected):
-    question = questions[number - 1]
+    ident = f"p01-tiu-{number:02d}"
+    question = questions[ident]
     matches = [option["id"] for option in question["options"] if option["text"] == expected]
-    assert matches == [question["correctId"]], (number, expected, matches)
+    assert matches == [question["correctId"]], (ident, expected, matches)
+    covered.add(ident)
 
 
 orders = [p for p in permutations("ABCDE")
@@ -37,7 +53,7 @@ valid_sets = [set(group) for group in combinations("KLMNP", 3)
               and ("P" not in group or "N" in group)]
 assert valid_sets == [set("KLM"), set("KLN"), set("LNP")]
 listed = {frozenset(option["text"].replace("dan", "").replace(",", "").replace(".", "").split()): option["text"]
-          for option in questions[10]["options"]}
+          for option in questions["p01-tiu-11"]["options"]}
 listed_valid = [listed[frozenset(group)] for group in valid_sets if frozenset(group) in listed]
 assert len(listed_valid) == 1
 check(11, listed_valid[0])
@@ -81,4 +97,6 @@ check(24, f"{float(percentage):g}".replace(".", ",") + "%")
 count = [n for n in range(23) if n * 12_000 + (22 - n) * 8000 == 208_000]
 assert len(count) == 1
 check(25, f"{count[0]} kupon")
-print("TIU Paket 01: 14 kunci numerik dihitung ulang, 3 soal analitis diuji dengan enumerasi.")
+require(covered == {q["id"] for q in questions.values() if q["topic"] in NUMERICAL | {"Analitis"}},
+        "Sesuaikan perhitungan uji dengan butir analitis dan numerik pada rilis ini.")
+print(f"TIU paket-01@{version}: 14 kunci numerik dihitung ulang, 3 soal analitis diuji dengan enumerasi.")
