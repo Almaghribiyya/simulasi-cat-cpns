@@ -154,7 +154,7 @@ def check_question(question, rule, seen_ids, seen_assets):
     preferred = max(weights, key=weights.get) if spec["scoring"] == "weighted" else question["correctId"]
     position = next(index for index, option in enumerate(options) if option["id"] == preferred)
     options_signature = frozenset(normalize(option["text"]) for option in options)
-    return normalize(question["stem"]), "ABCDE"[position], image, options_signature
+    return normalize(question["stem"]), "ABCDE"[position], preferred, image, options_signature
 
 
 def repeated_period(positions):
@@ -184,15 +184,17 @@ def validate_release(entry, version, release, rulebook, progress=False, strict_p
     stems = {}
     actual = {test: Counter() for test in rule["subtests"]}
     positions = {test: [] for test in rule["subtests"]}
+    preferred_ids = {test: set() for test in rule["subtests"]}
     reviewed = []
     for question in questions:
         try:
             require(isinstance(question, dict), "Format butir bukan objek")
             actual[question["subtest"]][question["topic"]] += 1
-            stem, position, image, options = check_question(question, rule, ids, assets)
+            stem, position, preferred, image, options = check_question(question, rule, ids, assets)
             require(stem not in stems, f"Stimulus identik dengan {stems.get(stem)}")
             stems[stem] = question["id"]
             positions[question["subtest"]].append(position)
+            preferred_ids[question["subtest"]].add(preferred)
             reviewed.append((question["id"], stem, image, options))
         except (ValueError, TypeError, KeyError, ET.ParseError, OSError) as error:
             ident = question.get("id", "?") if isinstance(question, dict) else "?"
@@ -217,9 +219,11 @@ def validate_release(entry, version, release, rulebook, progress=False, strict_p
             print(f"    {message}")
             if strict_positions and len(positions[test]) == spec["count"]:
                 errors.append(message)
+        if len(positions[test]) >= 10 and len(preferred_ids[test]) == 1:
+            print(f"    Telaah ID opsi {test}: semua opsi terbaik memakai ID yang sama.")
     if len(questions) != rule["questionCount"] and not progress:
         errors.append(f"Total butir: {len(questions)}/{rule['questionCount']}")
-    return reviewed, errors
+    return reviewed, errors, positions
 
 
 def stem_signature(stem):
@@ -272,6 +276,7 @@ def main():
         require(any(entry["id"] == target and entry["status"] == status for entry in packages),
                 f"Paket berstatus {status} tidak ditemukan: {target}")
     releases = []
+    orders = []
     errors = []
     active = 0
     for entry in packages:
@@ -292,12 +297,20 @@ def main():
             progress = is_selected and entry["id"] == args.progress
             # The published 1.0.0 has a documented cycle. An explicit release check still rejects it.
             strict = is_selected and not progress and (ident != "paket-01@1.0.0" or entry["id"] == args.paket)
-            questions, issues = validate_release(entry, version, release, rulebook, progress, strict)
+            questions, issues, positions = validate_release(entry, version, release, rulebook, progress, strict)
             errors.extend(f"{ident} · {issue}" for issue in issues)
             if is_selected:
                 releases.append((ident, questions))
+                orders.append((ident, positions))
     require(active or target, "Tidak ada paket yang diperiksa")
     errors.extend(compare_questions(releases))
+    for (ident, positions), (other, other_positions) in combinations(orders, 2):
+        for subtest, sequence in positions.items():
+            other_sequence = other_positions.get(subtest, [])
+            common = SequenceMatcher(None, sequence, other_sequence, autojunk=False).find_longest_match()
+            if common.size >= 10:
+                print(f"  Telaah blok posisi {subtest} identik ({common.size} butir): "
+                      f"{ident} mulai {common.a + 1} dan {other} mulai {common.b + 1}")
     require(not errors, "\n" + "\n".join(errors))
     outcome = "Laporan kemajuan" if args.progress else "Katalog valid"
     print(f"{outcome}: {active} paket aktif dari {len(packages)} slot.")
