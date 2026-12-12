@@ -41,3 +41,11 @@ test("pertukaran bobot TKP 4 dan 5 terdeteksi", () => {
   changed.questions[1].weights["pilihan-4"] = 4;
   assert.throws(() => verifyReview(changed, "sidik-uji", review), /uji-tkp\/pilihan-4 \(D\): aplikasi 4 poin, telaah 5/);
 });
+
+test("bukti yang belum lengkap dan perubahan isi setelah ekspor terdeteksi", () => {
+  const partial = structuredClone(review);
+  partial.questions["uji-tiu"].reasons.pop();
+  delete partial.questions["uji-tkp"];
+  assert.throws(() => verifyReview(pack, "sidik-uji", partial), /uji-tiu: isi bukti[\s\S]+uji-tkp: isi bukti/);
+  assert.throws(() => verifyReview(pack, "sidik-baru", review), /Sidik SHA-256 berbeda/);
+});
