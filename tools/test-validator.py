@@ -92,6 +92,16 @@ class ValidatorTest(unittest.TestCase):
         self.assertIn("Telaah set opsi SVG identik: paket-01/paket-01-figural dan paket-02/paket-02-figural", evidence)
         self.assertNotIn("Telaah stimulus mirip: paket-02/paket-02-hitung dan paket-02/paket-02-metode", evidence)
 
+    def test_cross_package_stimulus_and_reordered_options(self):
+        bank = self.banks["paket-02"]
+        bank["questions"][0]["stem"] = self.banks["paket-01"]["questions"][0]["stem"]
+        bank["questions"][0]["options"].reverse()
+        self.write("data/paket-02.json", bank)
+        evidence = self.run_validator(["--draft", "paket-02"], expect_error=True)
+        pair = "paket-01/paket-01-hitung dan paket-02/paket-02-hitung"
+        self.assertIn(f"Stimulus identik: {pair}", evidence)
+        self.assertIn(f"Telaah set opsi teks identik: {pair}", evidence)
+
     def test_equivalent_quantities_and_punctuation(self):
         bank = self.banks["paket-02"]
         options = bank["questions"][0]["options"]

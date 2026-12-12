@@ -153,7 +153,8 @@ def check_question(question, rule, seen_ids, seen_assets):
         require(url.scheme == "https" and url.netloc and nonempty(source.get("label")), "Rujukan tidak valid")
     preferred = max(weights, key=weights.get) if spec["scoring"] == "weighted" else question["correctId"]
     position = next(index for index, option in enumerate(options) if option["id"] == preferred)
-    return normalize(question["stem"]), "ABCDE"[position], image
+    options_signature = frozenset(normalize(option["text"]) for option in options)
+    return normalize(question["stem"]), "ABCDE"[position], image, options_signature
 
 
 def repeated_period(positions):
@@ -188,11 +189,11 @@ def validate_release(entry, version, release, rulebook, progress=False):
         try:
             require(isinstance(question, dict), "Format butir bukan objek")
             actual[question["subtest"]][question["topic"]] += 1
-            stem, position, image = check_question(question, rule, ids, assets)
+            stem, position, image, options = check_question(question, rule, ids, assets)
             require(stem not in stems, f"Stimulus identik dengan {stems.get(stem)}")
             stems[stem] = question["id"]
             positions[question["subtest"]].append(position)
-            reviewed.append((question["id"], stem, image))
+            reviewed.append((question["id"], stem, image, options))
         except (ValueError, TypeError, KeyError, ET.ParseError, OSError) as error:
             ident = question.get("id", "?") if isinstance(question, dict) else "?"
             errors.append(f"{ident}: {error}")
@@ -221,12 +222,12 @@ def stem_signature(stem):
 
 
 def compare_questions(releases):
-    rows = [(package, ident, stem, image, *stem_signature(stem))
-            for package, questions in releases for ident, stem, image in questions]
+    rows = [(package, ident, stem, image, options, *stem_signature(stem))
+            for package, questions in releases for ident, stem, image, options in questions]
     errors = []
     for a, b in combinations(rows, 2):
-        package, ident, stem, image, pattern, terms = a
-        other_pack, other_id, other_stem, other_image, other_pattern, other_terms = b
+        package, ident, stem, image, options, pattern, terms = a
+        other_pack, other_id, other_stem, other_image, other_options, other_pattern, other_terms = b
         pair = f"{package}/{ident} dan {other_pack}/{other_id}"
         if stem == other_stem:
             errors.append(f"Stimulus identik: {pair}")
@@ -235,6 +236,8 @@ def compare_questions(releases):
             if pattern == other_pattern or (common >= .72 and
                     SequenceMatcher(None, pattern, other_pattern, autojunk=False).ratio() >= .78):
                 print(f"  Telaah stimulus mirip: {pair}")
+        if options == other_options:
+            print(f"  Telaah set opsi teks identik: {pair}")
         if package != other_pack and image and other_image:
             if image[0] == other_image[0]:
                 print(f"  Telaah stimulus SVG identik: {pair}")
