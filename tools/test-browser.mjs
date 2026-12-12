@@ -561,6 +561,15 @@ try {
     await tab.send("Page.reload");
     await tab.heading(oldHeading(2));
     assert.deepEqual(await tab.run(session), oldActive);
+    await tab.click('[aria-label^="Soal 1,"]');
+    await tab.heading(oldHeading(1));
+    const oldLetter = "ABCDE"[firstOld.options.findIndex(option => option.id === firstOld.correctId)];
+    await tab.until((id, letter) => {
+      const selected = document.querySelector(".selected label");
+      return selected?.querySelector("input").value === id &&
+        selected.querySelector(".letter").textContent === letter &&
+        document.querySelector("[data-focus=mark]")?.getAttribute("aria-pressed") === "true";
+    }, "huruf dan penanda sesi arsip tetap tampil", firstOld.correctId, oldLetter);
     await tab.send("Page.navigate", { url: base + "/#percobaan/" + oldResult.id });
     await tab.heading(`Hasil ${priorEntry.title}`);
     assert.deepEqual(await tab.run(session), oldResult);
@@ -568,7 +577,7 @@ try {
     await tab.until(stem => document.querySelector(".review-body .stem")?.textContent === stem,
       "pembahasan versi lama", firstOld.stem);
     await tab.until(letter => document.querySelector(".review-body .notice")?.textContent.includes(`Kunci ${letter}`),
-      "huruf kunci pada pembahasan versi lama", "ABCDE"[firstOld.options.findIndex(option => option.id === firstOld.correctId)]);
+      "huruf kunci pada pembahasan versi lama", oldLetter);
     await tab.clickText("Buka riwayat");
     await tab.heading("Riwayat latihan");
     assert.equal(await tab.run(() => document.querySelectorAll(".history-list li").length), 4);
