@@ -494,49 +494,63 @@ try {
   await tab.until(() => !document.querySelector(".recovery"), "pemulihan satu catatan rusak");
   assert.equal((await tab.run(records)).length, 2);
 
-  if (args.fixture) {
-    const oldVersion = oldEntry.current;
-    const oldRule = oldEntry.versions[oldVersion].ruleVersion;
-    const oldFile = await readJSON(oldEntry.versions[oldVersion].files[0]);
+  const priorEntry = revisionPreview ? originalCatalog.packages.find(entry => entry.id === args.paket) : oldEntry;
+  if (args.draft && (args.paket !== priorEntry.id || selectedEntry.current !== priorEntry.current)) {
+    const oldVersion = priorEntry.current;
+    const oldRule = priorEntry.versions[oldVersion].ruleVersion;
+    const oldFile = await readJSON(priorEntry.versions[oldVersion].files[0]);
     const firstOld = oldFile.questions[0];
+    const oldCount = rules.versions[oldRule].questionCount;
+    const oldHeading = n => `Soal ${n} dari ${oldCount}`;
+    // Seed old sessions on the same origin before making the candidate visible again.
+    overrides["/data/paket.json"] = originalCatalog;
+    await writeFile(overlay, JSON.stringify(overrides));
+    await tab.send("Page.reload");
+    await tab.heading("Riwayat latihan");
     const openOld = async () => {
       await goHome(tab);
-      await tab.click(`.catalog a[href="#paket/${oldEntry.id}"]`);
+      await tab.click(`.catalog a[href="#paket/${priorEntry.id}"]`);
       await tab.clickText("Mulai simulasi");
-      await tab.heading(questionHeading(1));
+      await tab.heading(oldHeading(1));
       await tab.click(radio(firstOld.correctId));
       await tab.until(id => document.querySelector(".selected input")?.value === id, "jawaban versi lama", firstOld.correctId);
       await tab.clickText("◇ Tandai ragu-ragu");
       await tab.until(() => document.querySelector("[data-focus=mark]")?.getAttribute("aria-pressed") === "true", "penanda versi lama");
-      await jump(tab, 2);
+      await tab.click('[aria-label^="Soal 2,"]');
+      await tab.heading(oldHeading(2));
       return tab.run(session);
     };
     await openOld();
     await tab.clickText("Selesaikan ujian");
     await tab.clickText("Ya, selesaikan", "#modal");
-    await tab.heading(`Hasil ${oldEntry.title}`);
+    await tab.heading(`Hasil ${priorEntry.title}`);
     const oldResult = await tab.run(session);
     assert.equal(oldResult.result.total, 5);
     const oldActive = await openOld();
     assert.equal(oldActive.packageVersion, oldVersion);
     assert.equal(oldActive.ruleVersion, oldRule);
-    const newVersion = "2.0.0";
-    oldEntry.versions[newVersion] = await fixtureRelease(oldEntry, newVersion);
-    oldEntry.current = newVersion;
+    if (args.fixture) {
+      const fixtureVersion = "uji-riwayat";
+      oldEntry.versions[fixtureVersion] = await fixtureRelease(oldEntry, fixtureVersion);
+      oldEntry.current = fixtureVersion;
+    }
+    overrides["/data/paket.json"] = catalog;
     await writeFile(overlay, JSON.stringify(overrides));
     await tab.send("Page.reload");
-    await tab.heading(questionHeading(2));
+    await tab.heading(oldHeading(2));
     assert.deepEqual(await tab.run(session), oldActive);
     await tab.send("Page.navigate", { url: base + "/#percobaan/" + oldResult.id });
-    await tab.heading(`Hasil ${oldEntry.title}`);
+    await tab.heading(`Hasil ${priorEntry.title}`);
     assert.deepEqual(await tab.run(session), oldResult);
     await tab.click(".review-item summary");
     await tab.until(stem => document.querySelector(".review-body .stem")?.textContent === stem,
       "pembahasan versi lama", firstOld.stem);
+    await tab.until(letter => document.querySelector(".review-body .notice")?.textContent.includes(`Kunci ${letter}`),
+      "huruf kunci pada pembahasan versi lama", "ABCDE"[firstOld.options.findIndex(option => option.id === firstOld.correctId)]);
     await tab.clickText("Buka riwayat");
     await tab.heading("Riwayat latihan");
     assert.equal(await tab.run(() => document.querySelectorAll(".history-list li").length), 4);
-    console.log(`Draf ${args.paket} dan pemulihan Paket 01 versi ${oldVersion} setelah simulasi rilis ${newVersion} lulus.`);
+    console.log(`Pemulihan ${priorEntry.id}@${oldVersion} setelah pratinjau ${args.paket}@${selectedEntry.current} lulus.`);
   }
 
   if (imageDir) {
