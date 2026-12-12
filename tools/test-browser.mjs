@@ -346,6 +346,9 @@ try {
         unique: new Set(pixels).size };
     });
     assert.equal(images.sources.length, 6);
+    const question = questions[n - 1];
+    assert.deepEqual(images.sources, [question.asset, ...question.options.map(option => option.asset)]
+      .map(asset => asset.src), `Urutan aset keliru pada ${question.id}`);
     assert.ok(images.readable, `Aset tidak terbaca pada soal ${n}`);
     assert.equal(images.unique, 5, `Opsi gambar identik pada soal ${n}`);
     imageRows.push([n, images.sources]);
