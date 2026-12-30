@@ -1,0 +1,33 @@
+{
+  "name": "simulasi-cat-cpns-staging",
+  "account_id": "dfb48682d5a977f9ff363483e8cdd092",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-12",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist-online",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "FIREBASE_WEB_CONFIG": {
+      "apiKey": "AIzaSyBeGSMcFnCVgzlAhOQmZawniNWeqJgzQAM",
+      "authDomain": "simulasi-cat-skd-staging.firebaseapp.com",
+      "projectId": "simulasi-cat-skd-staging",
+      "appId": "1:1025824356920:web:2321df799eb3be1f31c4cd"
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "simulasi-cat-cpns-staging-db",
+      "database_id": "8bc29d01-1964-40dc-a754-552ab76e54fc"
+    }
+  ],
+  "ratelimits": [
+    {"name": "RL_EDGE", "namespace_id": "735201", "simple": {"limit": 1200, "period": 60}},
+    {"name": "RL_INVALID", "namespace_id": "735202", "simple": {"limit": 120, "period": 60}},
+    {"name": "RL_ACCOUNT", "namespace_id": "735203", "simple": {"limit": 90, "period": 60}}
+  ]
+}
