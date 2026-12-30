@@ -1,32 +1,48 @@
-"""Prepare the static files served by Cloudflare Workers."""
+"""Prepare the public files served by Cloudflare Workers."""
 
+import argparse
 import json
 from pathlib import Path
 from shutil import copyfile, rmtree
 from tempfile import TemporaryDirectory
 
-from validate import ROOT, local_path, read_json
+from validate import ROOT, local_path, read_json, require
 
 
-def main():
-    catalog = read_json("data/paket.json")
-    files = {"index.html", "styles.css", "data/aturan.json"}
-    files.update(path.relative_to(ROOT).as_posix() for path in (ROOT / "js").rglob("*.js"))
+def public_bank_files(catalog):
+    files = set()
     for entry in catalog["packages"]:
-        if entry["status"] != "active":
-            for field in ("current", "versions"):
-                entry.pop(field, None)
+        entry["access"] = "free" if entry["id"] == "paket-01" else "plus"
+        if entry["status"] == "draft":
+            entry["status"] = "unavailable"
+        if entry["status"] != "active" or entry["access"] == "plus":
+            entry.pop("current", None)
+            entry.pop("versions", None)
             continue
 
         for release in entry["versions"].values():
             for path in release["files"]:
+                require(path.startswith("data/paket-01-"), f"Bank Paket 01 di luar jalur publik: {path}")
                 files.add(path)
                 for question in read_json(path)["questions"]:
                     for item in (question, *question["options"]):
                         if asset := item.get("asset"):
+                            require(asset["src"].startswith("assets/figural/p01-"),
+                                    f"Aset Paket 01 di luar jalur publik: {asset['src']}")
                             files.add(asset["src"])
+    return files
 
-    output = ROOT / "dist"
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--online", action="store_true", help="Siapkan frontend untuk Worker staging dengan login.")
+    args = parser.parse_args()
+    catalog = read_json("data/paket.json")
+    catalog["online"] = args.online
+    files = {"index.html", "styles.css", "data/aturan.json"} | public_bank_files(catalog)
+    files.update(path.relative_to(ROOT).as_posix() for path in (ROOT / "js").rglob("*.js"))
+
+    output = ROOT / ("dist-online" if args.online else "dist")
     if output.resolve() != output or output.is_symlink():
         raise ValueError(f"Folder keluaran harus berada di dalam proyek: {output}")
 

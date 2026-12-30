@@ -15,7 +15,12 @@ __pycache__/
 
 # Hasil persiapan deploy dan cache Cloudflare
 /dist/
+/dist-online/
+/private-packets/
 /.wrangler/
+/node_modules/
+.dev.vars*
+.env*
 
 # Dokumen Markdown lokal
 *.[mM][dD]

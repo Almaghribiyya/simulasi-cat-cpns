@@ -73,7 +73,9 @@ def asset(value, seen_assets):
     require(isinstance(value, dict) and nonempty(value.get("alt")), "Deskripsi SVG kosong")
     src = value.get("src")
     path = local_path(src)
-    require(src.startswith("assets/figural/") and path.suffix == ".svg", f"Aset harus berupa SVG lokal: {src}")
+    figural_directory = src.startswith("assets/figural/") or re.match(
+        r"private-packets/paket-(?:0[2-9]|10)/assets/figural/", src)
+    require(figural_directory and path.suffix == ".svg", f"Aset harus berupa SVG lokal: {src}")
     root = ET.parse(path).getroot()
     require(root.tag == SVG and root.get("viewBox") == "0 0 360 300" and len(root) > 0, f"SVG tidak valid: {src}")
     for element in root.iter():

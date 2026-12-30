@@ -77,11 +77,13 @@ function home() {
     corrupt.length > 0 && h("p", { class: "notice error" }, "Ada catatan lokal yang tidak dapat dibaca. ", link("Buka Riwayat", "#riwayat")),
     h("div", { class: "home-grid", id: "katalog" },
       h("section", { class: "panel" }, h("h2", {}, "Katalog paket"),
+        h("p", { class: "notice" }, "Paket 01 bisa dicoba gratis. Paket 02–10 masih disiapkan. Saat tersedia, Plus memberi akses ke semua paket soal selama 30 hari."),
         h("ul", { class: "catalog" }, config.catalog.packages.map((entry) => {
-          const available = entry.status === "active";
+          const available = entry.status === "active" && entry.access !== "plus";
           return h("li", { class: available ? "available" : "" },
             h("strong", {}, entry.title),
-            h("span", {}, available ? link("Lihat petunjuk", `#paket/${entry.id}`, "button primary small") : "Belum tersedia"));
+            h("span", {}, available ? link("Lihat petunjuk", `#paket/${entry.id}`, "button primary small") :
+              entry.status === "active" ? "Akses Plus belum dibuka" : "Belum tersedia"));
         }))),
       h("aside", { class: "panel", "aria-label": "Acuan ujian" },
         h("h2", {}, "Ambang kebutuhan umum"),
@@ -595,6 +597,7 @@ async function renderRoute() {
     if (route === "paket") {
       const entry = config.catalog.packages.find((item) => item.id === id);
       if (entry?.status !== "active") throw new Error("Paket belum tersedia.");
+      if (entry.access === "plus") throw new Error("Akses Plus belum dibuka.");
       const pack = await loadVersion(id, entry.current);
       if (current === routeRevision) instructions(pack);
     } else if (route === "percobaan") {
