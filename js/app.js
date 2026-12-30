@@ -2,6 +2,7 @@ import { setup, loadPackage } from "./config.js";
 import { matchesReview, reviewData } from "./score.js";
 import { remaining, savedRecords, sessionStore, storagePrefix, verifySession } from "./session.js";
 import { h, button, link, assetImage, heading, formatClock, formatDate, letter, sourceLinks } from "./view.js";
+import { accountPage } from "./account.js";
 
 const main = document.querySelector("#app");
 const modal = document.querySelector("#modal");
@@ -12,6 +13,7 @@ let routeRevision = 0;
 let exam;
 let notice;
 let opening = false;
+let closeAccount;
 
 function setContent(content, focus = true) {
   main.replaceChildren(content);
@@ -590,6 +592,8 @@ function historyPage() {
 async function renderRoute() {
   const current = ++routeRevision;
   closeDialog();
+  closeAccount?.();
+  closeAccount = undefined;
   exam = null;
   window.scrollTo(0, 0);
   const [route, id] = location.hash.slice(1).split("/");
@@ -613,6 +617,11 @@ async function renderRoute() {
         tick();
       }
     } else if (route === "riwayat") historyPage();
+    else if (route === "akun" && config.catalog.online === true) {
+      const { page, close } = accountPage();
+      closeAccount = close;
+      setContent(page);
+    }
     else home();
   } catch (error) {
     if (current === routeRevision) setContent(h("div", { class: "narrow panel" },
@@ -625,6 +634,7 @@ async function renderRoute() {
 try {
   config = await setup();
   store = sessionStore();
+  document.querySelector("#account-link").hidden = config.catalog.online !== true;
   window.addEventListener("hashchange", renderRoute);
   window.addEventListener("pageshow", () => sync());
   window.addEventListener("focus", () => sync());

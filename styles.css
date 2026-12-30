@@ -42,6 +42,7 @@ h1:focus, main:focus { outline: none; }
 .site-bar nav { display: flex; gap: clamp(.8rem, 3vw, 1.7rem); align-items: center; }
 .site-bar nav a { text-decoration: none; font-weight: 650; }
 .site-bar nav a:hover, .back:hover { text-decoration: underline; }
+.account-panel .actions { margin-bottom: 1rem; }
 main { padding-block: clamp(21px, 4vw, 42px) 52px; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 15px; padding: clamp(16px, 3vw, 28px); }
 .narrow { max-width: 860px; margin-inline: auto; }
