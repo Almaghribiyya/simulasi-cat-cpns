@@ -2,12 +2,13 @@ import { loadAuth } from "./account.js";
 import { h, heading, link, button, formatDate } from "./view.js";
 
 function path(pack) {
-  return "#peringkat/" + pack.entry.id + "/" + pack.version;
+  return "#peringkat/" + pack.entry.id;
 }
 
 async function request(user, pack, action = "", body) {
   if (!user) throw new Error("Masuk dengan Google di halaman Akun untuk memakai peringkat.");
   const query = new URLSearchParams({ package: pack.entry.id, version: pack.version });
+  if (pack.entry.historyKey) query.set("history", pack.entry.historyKey);
   const url = "/api/leaderboard" + (action ? "/" + action : "") + "?" + query;
   const send = async refresh => fetch(url, {
     method: action ? "POST" : "GET",
@@ -225,11 +226,10 @@ export function rankingPanel(pack, record) {
   return { panel, close() { disposed = true; unsubscribe?.(); modal?.close(); } };
 }
 
-export function rankingPage(catalog, id, version) {
+export function rankingPage(catalog, id) {
   const entries = catalog.packages.filter(entry => entry.status === "active" && entry.access === "free");
   const boards = entries.map(entry => ({ entry, version: entry.current }));
-  const selected = boards.find(board => board.entry.id === id && board.version === version)
-    ?? boards.find(board => board.entry.id === id) ?? boards[0];
+  const selected = boards.find(board => board.entry.id === id) ?? boards[0];
   if (!selected) return { page: heading("Peringkat latihan", "Belum ada paket yang tersedia.") };
   const boardLink = board => link(board.entry.title, path(board),
     board === selected ? "button primary" : "button");

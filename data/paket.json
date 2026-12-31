@@ -4,6 +4,7 @@
       "id": "paket-01",
       "title": "Paket 01",
       "status": "active",
+      "historyKey": "rilis",
       "current": "1.1.0",
       "versions": {
         "1.1.0": {

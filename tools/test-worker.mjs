@@ -135,7 +135,7 @@ async function rankingEnvironment(t) {
     const path = new URL(req.url).pathname;
     return Response.json(path === "/data/paket.json" ? catalog : await data(path));
   };
-  const query = "?package=" + entry.id + "&version=" + entry.current;
+  const query = "?" + new URLSearchParams({ package: entry.id, version: entry.current, history: entry.historyKey });
   const questions = (await Promise.all(entry.versions[entry.current].files.map(file => data("/" + file))))
     .flatMap(file => file.questions);
   const answers = Object.fromEntries(questions.map(q =>
@@ -152,7 +152,7 @@ async function rankingEnvironment(t) {
       return value;
     };
   }
-  return { env, request, sqlite, query, login, answers, first };
+  return { env, request, sqlite, query, login, answers, first, entry };
 }
 
 test("peringkat hanya menerima hasil final milik akun sendiri dan menghitung ulang skor", async t => {
@@ -160,6 +160,7 @@ test("peringkat hanya menerima hasil final milik akun sendiri dan menghitung ula
   assert.equal((await request("/api/leaderboard" + query)).status, 401);
   const a = await login("akun-A", "Rani Putri");
   const b = await login("akun-B", "b@example.org");
+  await a("start", null, 404, query.replace(/&history=[^&]+/, ""));
   await a("start", null, 404, query.replace("paket-01", "paket-02"));
   await a("start", null, 404, "?package=paket-01&version=1.0.0");
   const { attempt } = await a("start");
@@ -241,4 +242,31 @@ test("nilai seri, peningkatan sukarela, batas daftar, pemblokiran dan kedaluwars
   assert.equal((await a()).participants, 0);
   await a("start");
   assert.equal(sqlite.prepare("SELECT count(points) AS n FROM leaderboard_entries").get().n, 0);
+});
+
+test("migrasi reset Paket 01 menghapus percobaan dan skor lama tanpa menyentuh data baru atau akun", async t => {
+  const { login, sqlite, entry, first } = await rankingEnvironment(t);
+  const a = await login("akun-uji");
+  const fresh = await a("start");
+  const { points } = await a("finish", { attempt: fresh.attempt, answers: first, revision: 1 });
+  await a("share", { attempt: fresh.attempt, expectedPoints: points, revision: (await a()).revision, mode: "anonymous" });
+
+  const oldBoard = [entry.id, entry.current, entry.versions[entry.current].ruleVersion].join("/");
+  const otherBoard = oldBoard.replace(entry.id, "paket-02");
+  for (const board of [oldBoard, otherBoard]) {
+    sqlite.prepare("INSERT INTO ranked_attempts (id, uid, board, deadline_ms, points) VALUES (?, ?, ?, ?, ?)")
+      .run(board, "akun-uji", board, Date.now() + 120_000, 10);
+    sqlite.prepare("INSERT INTO leaderboard_entries (board, uid, alias, revision, points, published_ms) VALUES (?, ?, ?, ?, ?, ?)")
+      .run(board, "akun-uji", "Anonim Uji", "revisi-lama", 10, Date.now());
+  }
+  const migration = await readFile(new URL("../migrations/0003_reset_paket_01.sql", import.meta.url), "utf8");
+  sqlite.exec(migration);
+  sqlite.exec(migration);
+  for (const table of ["ranked_attempts", "leaderboard_entries"]) {
+    const boards = sqlite.prepare(`SELECT board FROM ${table} ORDER BY board`).all().map(row => row.board);
+    assert.deepEqual(boards, [oldBoard + "/" + entry.historyKey, otherBoard]);
+  }
+  assert.equal((await a()).publication.points, points);
+  assert.equal(sqlite.prepare("SELECT count(*) AS n FROM accounts").get().n, 1);
+  await a("finish", { attempt: oldBoard, answers: first, revision: 1 }, 404);
 });

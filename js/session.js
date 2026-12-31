@@ -54,7 +54,8 @@ export function savedRecords(storage = localStorage) {
 export function verifySession(record, pack) {
   const questionMap = new Map(pack.questions.map((entry) => [entry.id, entry]));
   if (record.packageId !== pack.entry.id || record.packageVersion !== pack.version ||
-      record.ruleVersion !== pack.ruleVersion || record.position >= pack.questions.length ||
+      record.ruleVersion !== pack.ruleVersion || record.historyKey !== pack.entry.historyKey ||
+      record.position >= pack.questions.length ||
       record.deadline - record.startedAt !== pack.rule.durationMinutes * 60_000 ||
       Object.keys(record.marked).some((id) => !questionMap.has(id)) ||
       Object.entries(record.answers).some(([id, answer]) =>
@@ -76,9 +77,12 @@ export function remaining(record, now = Date.now()) {
 export function sessionStore({
   storage = localStorage,
   locks = navigator.locks,
+  packages = [],
   now = () => Date.now(),
   newId = () => crypto.randomUUID(),
 } = {}) {
+  const historyKeys = new Map(packages.filter(entry => entry.historyKey).map(entry => [entry.id, entry.historyKey]));
+
   function atomic(action) {
     if (!locks) throw new Error("Penyimpanan terkunci antartab memerlukan browser modern dan alamat localhost.");
     return locks.request(storagePrefix, action);
@@ -87,7 +91,30 @@ export function sessionStore({
   function read(id) {
     const raw = storage.getItem(storagePrefix + id);
     if (raw === null) throw new Error("Catatan percobaan tidak ditemukan.");
-    return parseRecord(raw, id);
+    const record = parseRecord(raw, id);
+    if (retired(record)) throw new Error("Catatan percobaan ini sudah direset. Mulai latihan baru dari katalog.");
+    return record;
+  }
+
+  function retired(record) {
+    return historyKeys.has(record?.packageId) && historyKeys.get(record.packageId) !== record.historyKey;
+  }
+
+  function purgeRetiredHistory(changedKey) {
+    if (!historyKeys.size) return;
+    return atomic(() => {
+      const keys = changedKey === undefined
+        ? Array.from({ length: storage.length }, (_, index) => storage.key(index))
+        : [changedKey];
+      for (const key of keys) {
+        if (!key?.startsWith(storagePrefix)) continue;
+        const raw = storage.getItem(key);
+        if (raw === null) continue;
+        let record;
+        try { record = JSON.parse(raw); } catch { continue; }
+        if (retired(record)) storage.removeItem(key);
+      }
+    });
   }
 
   function write(record) {
@@ -100,6 +127,7 @@ export function sessionStore({
       const startedAt = online?.startedAt ?? now();
       return write({
         id: newId(), packageId: pack.entry.id, packageVersion: pack.version, ruleVersion: pack.ruleVersion,
+        ...(pack.entry.historyKey && { historyKey: pack.entry.historyKey }),
         ...(online && { rankedAttempt: online.attempt }),
         startedAt, deadline: startedAt + pack.rule.durationMinutes * 60_000,
         status: "active", revision: 0, position: 0, answers: {}, marked: {},
@@ -157,5 +185,5 @@ export function sessionStore({
     });
   }
 
-  return { read, start, update, removeSaved };
+  return { read, start, update, removeSaved, purgeRetiredHistory };
 }

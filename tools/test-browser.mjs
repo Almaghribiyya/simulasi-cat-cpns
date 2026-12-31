@@ -587,37 +587,41 @@ try {
   await tab.until(() => !document.querySelector(".recovery"), "pemulihan satu catatan rusak");
   assert.equal((await tab.run(records)).length, 2);
 
-  const archived = await tab.run((result, attempt) => {
-    const oldVersion = "versi-uji-dihentikan";
-    const past = [result, attempt].map(record => ({
-      ...record, id: crypto.randomUUID(), packageVersion: oldVersion,
-    }));
-    for (const record of past) {
+  if (selectedEntry.historyKey) {
+    const seeded = await tab.run((result, attempt) => {
+      const beforeReset = [result, attempt].map(record => {
+        const copy = { ...record, id: crypto.randomUUID() };
+        delete copy.historyKey;
+        return copy;
+      });
+      beforeReset[1].packageVersion = "versi-uji-dihentikan";
+      const another = { ...beforeReset[0], id: crypto.randomUUID(), packageId: "paket-lain" };
+      for (const record of [...beforeReset, another]) {
+        localStorage.setItem("cat-skd-cpns:percobaan:v1:" + record.id, JSON.stringify(record));
+      }
+      return { deleted: beforeReset.map(record => record.id), kept: another.id };
+    }, final, second);
+    await tab.send("Page.reload", { ignoreCache: true });
+    await tab.until(() => document.querySelectorAll(".history-list li").length === 3, "riwayat Paket 01 setelah reset");
+    const ids = (await tab.run(records)).map(record => record.id);
+    assert.ok(seeded.deleted.every(id => !ids.includes(id)), "catatan aktif dan selesai sebelum reset sudah dihapus");
+    for (const id of [seeded.kept, final.id, expired.id]) assert.ok(ids.includes(id), "catatan yang berlaku tetap tersedia");
+    await tab.send("Page.navigate", { url: base + "/#percobaan/" + seeded.deleted[1] });
+    await tab.heading("Halaman tidak dapat dibuka");
+    await goHome(tab);
+    assert.equal(await tab.run(() => document.querySelector('.hero a[href^="#percobaan/"]')), null);
+    console.log("Reset Paket 01 menghapus sesi aktif dan selesai lama serta mempertahankan percobaan baru.");
+  } else {
+    const archived = await tab.run(result => {
+      const record = { ...result, id: crypto.randomUUID(), packageVersion: "versi-uji-dihentikan" };
       localStorage.setItem("cat-skd-cpns:percobaan:v1:" + record.id, JSON.stringify(record));
-    }
-    return past;
-  }, final, second);
-  await tab.send("Page.reload", { ignoreCache: true });
-  await tab.until(() => document.querySelectorAll(".history-list li").length === 4, "dua riwayat lama dan dua riwayat terkini");
-  const historyRows = await tab.run(() => [...document.querySelectorAll(".history-list li")].map(row => ({
-    text: row.textContent, canOpen: Boolean(row.querySelector("a[href^='#percobaan']")),
-    hasExport: Boolean(row.querySelector("button")),
-  })));
-  const retired = historyRows.filter(row => row.text.includes("Bank soal percobaan ini sudah tidak tersedia"));
-  assert.equal(retired.length, 2);
-  assert.ok(retired.every(row => !row.canOpen && row.hasExport));
-  assert.ok(retired.some(row => row.text.includes(final.result.total + "/" + final.result.max)));
-  assert.equal(historyRows.filter(row => row.canOpen).length, 2);
-
-  await tab.send("Page.navigate", { url: base + "/#percobaan/" + archived[1].id });
-  await tab.heading("Bank soal sudah diperbarui");
-  assert.deepEqual(await tab.run(session), archived[1]);
-  await goHome(tab);
-  assert.equal(await tab.run(() => document.querySelector('.hero a[href^="#percobaan/"]')), null);
-  await tab.click(`.catalog a[href="#paket/${args.paket}"]`);
-  await tab.heading(title);
-  assert.equal(await tab.run(() => document.querySelector('main a[href^="#percobaan/"]')), null);
-  console.log("Riwayat versi lama tetap tersimpan tanpa tautan sesi atau pembahasan yang rusak.");
+      return record;
+    }, final);
+    await tab.send("Page.reload", { ignoreCache: true });
+    await tab.until(() => document.querySelector(".history-list")?.textContent.includes("Bank soal percobaan ini sudah tidak tersedia"),
+      "riwayat paket tanpa reset");
+    assert.ok((await tab.run(records)).some(record => record.id === archived.id));
+  }
 
   if (imageDir) {
     await goHome(tab);

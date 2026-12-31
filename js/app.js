@@ -658,7 +658,7 @@ function historyPage() {
           h("div", { class: "actions" },
             available && link(finished ? "Buka hasil" : remaining(record) ? "Lanjutkan" : "Buka sesi", `#percobaan/${record.id}`, "button"),
             available && config.catalog.online && record.rankedAttempt && finished &&
-              link("Peringkat", `#peringkat/${record.packageId}/${record.packageVersion}`, "button"),
+              link("Peringkat", `#peringkat/${record.packageId}`, "button"),
             button("Opsi catatan", () => restore(key, raw, record.id), "button quiet",
               { "aria-label": `Opsi catatan ${title}, ${formatDate(record.startedAt)}` })));
       })) : h("p", {}, "Belum ada percobaan tersimpan."),
@@ -677,7 +677,7 @@ async function renderRoute() {
   closePage = undefined;
   exam = null;
   window.scrollTo(0, 0);
-  const [route, id, version] = location.hash.slice(1).split("/");
+  const [route, id] = location.hash.slice(1).split("/");
   try {
     if (route === "paket") {
       const entry = config.catalog.packages.find((item) => item.id === id);
@@ -709,7 +709,7 @@ async function renderRoute() {
     } else if (route === "riwayat") historyPage();
     else if (["akun", "peringkat"].includes(route) && config.catalog.online === true) {
       const entry = config.catalog.packages.find(item => item.id === id && item.status === "active" && item.access === "free");
-      const { page, close } = route === "akun" ? accountPage(entry) : rankingPage(config.catalog, id, version);
+      const { page, close } = route === "akun" ? accountPage(entry) : rankingPage(config.catalog, id);
       closePage = close;
       setContent(page);
     }
@@ -724,7 +724,8 @@ async function renderRoute() {
 
 try {
   config = await setup();
-  store = sessionStore();
+  store = sessionStore({ packages: config.catalog.packages });
+  await store.purgeRetiredHistory();
   document.querySelector("#account-link").hidden = config.catalog.online !== true;
   document.querySelector("#ranking-link").hidden = config.catalog.online !== true;
   window.addEventListener("online", () => {
@@ -733,7 +734,8 @@ try {
   window.addEventListener("hashchange", renderRoute);
   window.addEventListener("pageshow", () => sync());
   window.addEventListener("focus", () => sync());
-  window.addEventListener("storage", (event) => {
+  window.addEventListener("storage", async (event) => {
+    if (event.newValue !== null && event.key?.startsWith(storagePrefix)) await store.purgeRetiredHistory(event.key);
     if (exam && (event.key === storagePrefix + exam.record.id || event.key === null)) sync(true);
   });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) sync(); });

@@ -35,8 +35,9 @@ async function boardFor(assets, url, action) {
   const config = files.get("config");
   const entry = config.catalog.packages.find(item => item.id === id);
   if (entry?.status !== "active" || entry.access !== "free" || version !== entry.current) return null;
+  if (entry.historyKey && url.searchParams.get("history") !== entry.historyKey) return null;
 
-  const board = [id, version, entry.versions[version].ruleVersion].join("/");
+  const board = [id, version, entry.versions[version].ruleVersion, entry.historyKey].filter(Boolean).join("/");
   if (!["start", "save", "finish"].includes(action)) return { board };
   if (!files.has(board)) {
     const pack = await loadPackage(config, id, version, read);
