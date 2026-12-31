@@ -86,7 +86,7 @@ def main():
         qs = [q for q in bank if q["subtest"] == test]
         text = [q for q in qs if "asset" not in q]
         print(f"{test} {version} - {len(qs)} soal, {len(text)} tekstual")
-        if test == "TIU" and version == "1.1.0":
+        if test == "TIU":
             numeric_ranks(qs)
         letters = [sum(score(q, q["options"][i]) for q in qs) for i in range(5)]
         ids = sorted({o["id"] for q in qs for o in q["options"]})
