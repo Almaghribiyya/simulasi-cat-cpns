@@ -1,9 +1,11 @@
 import { FirebaseUnavailable, verifyFirebaseUser } from "./firebase.js";
+import { boardMethods, leaderboard } from "./leaderboard.js";
 
 const methods = new Map([
   ["/api/auth/config", "GET"],
   ["/api/me", "GET"],
   ["/api/account/session", "POST"],
+  ...boardMethods,
 ]);
 
 function json(data, status = 200, extraHeaders = {}) {
@@ -54,18 +56,19 @@ export function createWorker(verifyUser = verifyFirebaseUser) {
 
         const header = request.headers.get("Authorization") ?? "";
         const token = header.length <= 8192 && /^Bearer ([\w-]+\.[\w-]+\.[\w-]+)$/iu.exec(header)?.[1];
-        let uid;
+        let identity;
         if (token) {
           try {
-            uid = await verifyUser(token, config.projectId);
+            identity = await verifyUser(token, config.projectId);
           } catch (error) {
             if (error instanceof FirebaseUnavailable) throw error;
           }
         }
-        if (!uid) {
+        if (!identity) {
           return await limit(env.RL_INVALID, ip) ?? failure("UNAUTHENTICATED", 401);
         }
 
+        const { uid } = identity;
         const accountLimit = await limit(env.RL_ACCOUNT, uid);
         if (accountLimit) return accountLimit;
         if (url.pathname === "/api/account/session") {
@@ -75,6 +78,10 @@ export function createWorker(verifyUser = verifyFirebaseUser) {
         const account = await env.DB.prepare("SELECT created_at_ms, blocked FROM accounts WHERE uid = ?").bind(uid).first();
         if (!account) return failure("ACCOUNT_NOT_FOUND", 404);
         if (account.blocked) return failure("ACCOUNT_BLOCKED", 403);
+        if (boardMethods.has(url.pathname)) {
+          const result = await leaderboard(request, env, identity);
+          return json(result.body, result.status);
+        }
         return json({ createdAt: new Date(account.created_at_ms).toISOString() });
       } catch {
         return failure("SERVICE_UNAVAILABLE", 503);

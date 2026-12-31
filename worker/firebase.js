@@ -40,5 +40,7 @@ export async function verifyFirebaseUser(token, projectId, selectKey = firebaseK
       payload.firebase?.sign_in_provider !== "google.com") {
     throw new Error("Identitas Firebase tidak valid.");
   }
-  return payload.sub;
+  const name = typeof payload.name === "string" ? payload.name.normalize("NFC").trim() : "";
+  const safeName = /^[\p{L}][\p{L}\p{M} .'’-]{0,59}$/u.test(name) ? name : null;
+  return { uid: payload.sub, name: safeName };
 }

@@ -11,8 +11,8 @@ const issuer = `https://securetoken.google.com/${projectId}`;
 const { privateKey, publicKey } = await generateKeyPair("RS256");
 const schema = await readFile(new URL("../migrations/0001_accounts.sql", import.meta.url), "utf8");
 
-function issueToken({ uid = "google-uji", audience = projectId, source = issuer, expires = "5m", provider = "google.com" } = {}) {
-  return new SignJWT({ auth_time: Math.floor(Date.now() / 1000), firebase: { sign_in_provider: provider } })
+function issueToken({ uid = "google-uji", name, audience = projectId, source = issuer, expires = "5m", provider = "google.com" } = {}) {
+  return new SignJWT({ name, auth_time: Math.floor(Date.now() / 1000), firebase: { sign_in_provider: provider } })
     .setProtectedHeader({ alg: "RS256", kid: "uji" })
     .setSubject(uid).setAudience(audience).setIssuer(source).setIssuedAt().setExpirationTime(expires).sign(privateKey);
 }
@@ -27,19 +27,23 @@ function localEnvironment(t) {
     FIREBASE_WEB_CONFIG: { apiKey: "uji", authDomain: "uji.example", projectId, appId: "web-uji" },
     ASSETS: { fetch: () => new Response("aset publik") },
     RL_EDGE: limiter("edge"), RL_INVALID: limiter("invalid"), RL_ACCOUNT: limiter("account"),
-    DB: { prepare(sql) {
+    DB: { async batch(statements) {
+      return statements.map(statement => ({ results: statement.rows() }));
+    }, prepare(sql) {
       const statement = sqlite.prepare(sql);
       return { bind(...values) {
-        return { async run() { return statement.run(...values); }, async first() { return statement.get(...values); } };
+        return { rows: () => statement.all(...values),
+          async run() { return statement.run(...values); }, async first() { return statement.get(...values); } };
       } };
     } },
   };
   const worker = createWorker((token, project) => verifyFirebaseUser(token, project, () => publicKey));
-  function request(path, { method = "GET", token, origin } = {}) {
+  function request(path, { method = "GET", token, origin, body } = {}) {
     const headers = new Headers({ "CF-Connecting-IP": "192.0.2.10" });
     if (token) headers.set("Authorization", `Bearer ${token}`);
     if (origin) headers.set("Origin", origin);
-    return worker.fetch(new Request(`https://staging.example${path}`, { method, headers }), env);
+    if (body) headers.set("Content-Type", "application/json");
+    return worker.fetch(new Request(`https://staging.example${path}`, { method, headers, body: JSON.stringify(body) }), env);
   }
   return { calls, env, request, sqlite };
 }
@@ -118,4 +122,123 @@ test("pemuatan sertifikat memakai mode redirect yang didukung Worker dan menolak
   await assert.rejects(verifyFirebaseUser(await issueToken(), projectId), (error) =>
     error instanceof FirebaseUnavailable && error.cause?.message === "Gagal memuat sertifikat.");
   assert.equal(mockFetch.mock.callCount(), 1);
+});
+
+async function rankingEnvironment(t) {
+  const { env, request, sqlite } = localEnvironment(t);
+  sqlite.exec(await readFile(new URL("../migrations/0002_leaderboard.sql", import.meta.url), "utf8"));
+  const data = async path => JSON.parse(await readFile(new URL(".." + path, import.meta.url), "utf8"));
+  const catalog = await data("/data/paket.json");
+  const entry = catalog.packages[0];
+  entry.access = "free";
+  env.ASSETS.fetch = async req => {
+    const path = new URL(req.url).pathname;
+    return Response.json(path === "/data/paket.json" ? catalog : await data(path));
+  };
+  const query = "?package=" + entry.id + "&version=" + entry.current;
+  const questions = (await Promise.all(entry.versions[entry.current].files.map(file => data("/" + file))))
+    .flatMap(file => file.questions);
+  const answers = Object.fromEntries(questions.map(q =>
+    [q.id, q.correctId ?? Object.keys(q.weights).find(id => q.weights[id] === 5)]));
+  const first = { [questions[0].id]: answers[questions[0].id] };
+  async function login(uid, name) {
+    const token = await issueToken({ uid, name });
+    assert.equal((await request("/api/account/session", { method: "POST", token })).status, 200);
+    return async (action = "", body, expected = 200, search = query) => {
+      const response = await request("/api/leaderboard" + (action ? "/" + action : "") + search,
+        { token, method: action ? "POST" : "GET", body });
+      const value = await response.json();
+      assert.equal(response.status, expected, action + " " + JSON.stringify(value));
+      return value;
+    };
+  }
+  return { env, request, sqlite, query, login, answers, first };
+}
+
+test("peringkat hanya menerima hasil final milik akun sendiri dan menghitung ulang skor", async t => {
+  const { env, login, request, query, answers, first } = await rankingEnvironment(t);
+  assert.equal((await request("/api/leaderboard" + query)).status, 401);
+  const a = await login("akun-A", "Rani Putri");
+  const b = await login("akun-B", "b@example.org");
+  await a("start", null, 404, query.replace("paket-01", "paket-02"));
+  await a("start", null, 409, "?package=paket-01&version=1.0.0");
+  const { attempt } = await a("start");
+  const submission = { attempt, revision: 1, answers: first, points: 550 };
+  const share = { attempt, expectedPoints: 5, mode: "anonymous", revision: (await a()).revision };
+  await a("share", share, 409);
+  await b("finish", submission, 404);
+  await a("save", { ...submission, answers: { unknown: "A" } }, 400);
+  await a("save", { ...submission, answers: { [Object.keys(first)[0]]: "Z" } }, 400);
+  assert.deepEqual(await a("finish", submission), { points: 5 });
+  assert.deepEqual(await a("finish", { ...submission, answers, revision: 2 }), { points: 5 });
+  assert.equal((await b()).participants, 0);
+  await b("start");
+  await b("share", { ...share, revision: (await b()).revision }, 409);
+  await a("share", { ...share, expectedPoints: 550 }, 409);
+  await a("share", { ...share, mode: "account", name: "Orang lain" }, 409);
+  const published = await a("share", share);
+  const visible = await b();
+  assert.equal(visible.name, null);
+  assert.equal(visible.participants, 1);
+  assert.match(visible.rows[0].label, /^Anonim /);
+  assert.doesNotMatch(JSON.stringify(visible), /akun-A|Rani|@|answers|attempt|uid/);
+  assert.equal((await a("", undefined, 200, "?package=paket-01&version=1.0.0")).participants, 0);
+  const renamed = await a("rename", { ...published, mode: "account", name: "Rani Putri" });
+  assert.equal((await b()).rows[0].label, "Rani Putri");
+  env.LEADERBOARD_PAUSED = true;
+  await a("start", undefined, 423);
+  await a("share", share, 423);
+  await a("withdraw", renamed);
+  env.LEADERBOARD_PAUSED = false;
+  await a("share", share, 409);
+  await a("rename", { ...renamed, mode: "anonymous" }, 409);
+  assert.equal((await b()).participants, 0);
+  assert.notEqual((await a()).alias, visible.rows[0].label);
+});
+
+test("autosave yang terlambat dan jawaban setelah tenggat tidak mengubah skor daring", async t => {
+  const { login, sqlite, answers, first } = await rankingEnvironment(t);
+  const a = await login("akun-A");
+  const { attempt } = await a("start");
+  assert.deepEqual(await a("save", { attempt, revision: 2, answers: first }), { saved: true });
+  for (const revision of [1, 2]) assert.deepEqual(await a("save", { attempt, revision, answers }), { saved: false });
+  const empty = await a("start");
+  sqlite.prepare("UPDATE ranked_attempts SET deadline_ms = ?").run(Date.now() - 1);
+  assert.deepEqual(await a("save", { attempt, revision: 3, answers }), { saved: false });
+  assert.deepEqual(await a("finish", { attempt, revision: 4, answers }), { points: 5 });
+  assert.deepEqual(await a("finish", { attempt: empty.attempt, revision: 4, answers }), { points: null });
+});
+
+test("nilai seri, peningkatan sukarela, batas daftar, pemblokiran dan kedaluwarsa", async t => {
+  const { login, sqlite, answers, first } = await rankingEnvironment(t);
+  const a = await login("akun-A");
+  async function finish(user, choices) {
+    const { attempt } = await user("start");
+    const { points } = await user("finish", { attempt, revision: 1, answers: choices });
+    return { attempt, expectedPoints: points, revision: (await user()).revision, mode: "anonymous" };
+  }
+  await a("share", await finish(a, {}));
+  for (let i = 0; i < 14; i++) {
+    const user = await login("orang-" + i);
+    await user("share", await finish(user, i < 2 ? answers : first));
+  }
+  const old = await a();
+  assert.equal(old.rows.length, 13);
+  assert.deepEqual(old.rows.slice(0, 3).map(row => row.position), [1, 1, 3]);
+  assert.equal(old.rows.at(-1).position, 15);
+  assert.ok(old.rows.at(-1).mine);
+  const high = await finish(a, answers);
+  assert.equal(high.expectedPoints, 550);
+  assert.equal((await a()).publication.points, 0);
+  const updates = await Promise.allSettled([a("share", high), a("share", high)]);
+  assert.equal(updates.filter(u => u.status === "fulfilled").length, 1);
+  assert.match(updates.find(u => u.status === "rejected").reason.message, /PUBLICATION_CHANGED/);
+  await a("share", await finish(a, first), 409);
+  assert.equal((await a()).publication.points, 550);
+  sqlite.exec("UPDATE accounts SET blocked = 1 WHERE uid = 'orang-0'");
+  assert.equal((await a()).participants, 14);
+  sqlite.exec("UPDATE leaderboard_entries SET published_ms = 1");
+  assert.equal((await a()).participants, 0);
+  await a("start");
+  assert.equal(sqlite.prepare("SELECT count(points) AS n FROM leaderboard_entries").get().n, 0);
 });
