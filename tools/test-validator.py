@@ -17,8 +17,12 @@ class ValidatorTest(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name).resolve()
         (self.root / "data").mkdir()
-        data = (validate.ROOT / "data" / "paket-01-tiu.json").read_text(encoding="utf-8")
-        self.figural = next(question for question in json.loads(data)["questions"] if question.get("asset"))
+        catalog = validate.read_json("data/paket.json")
+        package = next(entry for entry in catalog["packages"] if entry["id"] == "paket-01")
+        release = package["versions"][package["current"]]
+        self.figural = next(question for path in release["files"]
+                            for question in validate.read_json(path)["questions"]
+                            if question.get("asset"))
         self.figural["topic"] = "Serial"
         rule = {"questionCount": 2, "maxScore": 10,
                 "subtests": {"TIU": {"count": 2, "max": 10, "scoring": "keyed",
