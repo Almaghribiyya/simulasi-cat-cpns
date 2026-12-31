@@ -49,8 +49,6 @@ h1:focus, main:focus { outline: none; }
 .rank-opt input, .rank-dialog input { accent-color: var(--green); width: 18px; height: 18px; flex: none; }
 .rank-opt p, .rank-sync { font-size: .9rem; margin: .55rem 0 0; }
 .rank-links { margin-bottom: 1rem; }
-.rank-links > summary { cursor: pointer; }
-.rank-links > .actions { margin-top: .65rem; }
 .rank-feedback:empty { display: none; }
 .rank-feedback { color: var(--green); font-weight: 600; }
 .rank-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; background: var(--forest); color: white; }

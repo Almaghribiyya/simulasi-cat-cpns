@@ -34,7 +34,7 @@ async function boardFor(assets, url, action) {
   if (!files.has("config")) files.set("config", await setup(read));
   const config = files.get("config");
   const entry = config.catalog.packages.find(item => item.id === id);
-  if (entry?.status !== "active" || entry.access !== "free" || !Object.hasOwn(entry.versions, version)) return null;
+  if (entry?.status !== "active" || entry.access !== "free" || version !== entry.current) return null;
 
   const board = [id, version, entry.versions[version].ruleVersion].join("/");
   if (!["start", "save", "finish"].includes(action)) return { board };
@@ -68,7 +68,6 @@ async function readBody(request) {
 }
 
 async function start(db, uid, { board, pack }, now) {
-  if (pack.entry.current !== pack.version) return fail(409, "OLD_VERSION");
   const attempt = crypto.randomUUID();
   const deadline = now + pack.rule.durationMinutes * 60_000;
   await db.batch([

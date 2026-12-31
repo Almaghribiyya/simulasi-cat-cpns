@@ -161,7 +161,7 @@ test("peringkat hanya menerima hasil final milik akun sendiri dan menghitung ula
   const a = await login("akun-A", "Rani Putri");
   const b = await login("akun-B", "b@example.org");
   await a("start", null, 404, query.replace("paket-01", "paket-02"));
-  await a("start", null, 409, "?package=paket-01&version=1.0.0");
+  await a("start", null, 404, "?package=paket-01&version=1.0.0");
   const { attempt } = await a("start");
   const submission = { attempt, revision: 1, answers: first, points: 550 };
   const share = { attempt, expectedPoints: 5, mode: "anonymous", revision: (await a()).revision };
@@ -182,7 +182,7 @@ test("peringkat hanya menerima hasil final milik akun sendiri dan menghitung ula
   assert.equal(visible.participants, 1);
   assert.match(visible.rows[0].label, /^Anonim /);
   assert.doesNotMatch(JSON.stringify(visible), /akun-A|Rani|@|answers|attempt|uid/);
-  assert.equal((await a("", undefined, 200, "?package=paket-01&version=1.0.0")).participants, 0);
+  await a("", undefined, 404, "?package=paket-01&version=1.0.0");
   const renamed = await a("rename", { ...published, mode: "account", name: "Rani Putri" });
   assert.equal((await b()).rows[0].label, "Rani Putri");
   env.LEADERBOARD_PAUSED = true;

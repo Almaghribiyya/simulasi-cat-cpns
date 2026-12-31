@@ -59,6 +59,12 @@ function loadVersion(id, version) {
   return versions.get(key);
 }
 
+function currentReleaseFor(record) {
+  const entry = config.catalog.packages.find(item => item.id === record.packageId);
+  if (entry?.status === "active" && entry.access !== "plus" && entry.current === record.packageVersion &&
+      entry.versions?.[entry.current]?.ruleVersion === record.ruleVersion) return entry;
+}
+
 function durationRow(rule) {
   return h("dl", { class: "summary" },
     [[rule.questionCount, "Soal"], [rule.durationMinutes, "Menit"], [rule.maxScore, "Skor maksimum"]].map(([value, title]) =>
@@ -68,7 +74,7 @@ function durationRow(rule) {
 function home() {
   const rule = config.rules.versions[config.rules.current];
   const { records, corrupt } = savedRecords();
-  const active = records.find((record) => record.status === "active");
+  const active = records.find(record => record.status === "active" && currentReleaseFor(record));
   setContent(h("div", {},
     h("section", { class: "hero", "aria-labelledby": "hero-title" },
       h("div", { class: "hero-copy" }, h("p", { class: "eyebrow" }, "Simulasi pribadi"),
@@ -126,7 +132,7 @@ async function begin(pack, ranked) {
 function instructions(pack) {
   const ranked = config.catalog.online && pack.entry.access === "free" ? h("input", { type: "checkbox" }) : null;
   const previous = savedRecords().records.find((record) =>
-    record.status === "active" && record.packageId === pack.entry.id);
+    record.status === "active" && record.packageId === pack.entry.id && currentReleaseFor(record));
   const startNew = () => {
     if (!previous) return begin(pack, ranked?.checked);
     dialog("Mulai percobaan baru?", h("p", {}, "Sesi sebelumnya tetap tersimpan dan waktunya terus berjalan."), [
@@ -534,7 +540,7 @@ function resultPage(pack, record) {
         h("td", {}, values.threshold), h("td", {}, signed(values.margin)),
         h("td", { class: values.met ? "pass" : "fail" }, values.met ? "Memenuhi" : "Belum memenuhi")))));
   setContent(h("div", { class: "narrow result" },
-    heading(`Hasil ${pack.entry.title}`, `Versi ${pack.version} · ${formatDate(record.finishedAt)} · ${durationLabel(record)} · ${record.finishReason === "expired" ? "Waktu habis" : "Diselesaikan peserta"}`),
+    heading(`Hasil ${pack.entry.title}`, `${formatDate(record.finishedAt)} · ${durationLabel(record)} · ${record.finishReason === "expired" ? "Waktu habis" : "Diselesaikan peserta"}`),
     h("section", { class: "panel" },
       h("p", { class: "total" }, result.total, h("small", {}, ` / ${result.max}`)),
       h("p", { class: result.met ? "pass decision" : "fail decision" }, status),
@@ -638,17 +644,20 @@ function historyPage() {
     h("section", { class: "panel" },
       records.length ? h("ul", { class: "history-list" }, records.map((record) => {
         const title = config.catalog.packages.find((entry) => entry.id === record.packageId)?.title ?? record.packageId;
+        const available = currentReleaseFor(record);
         const finished = record.status === "finished";
         const key = storagePrefix + record.id;
         const raw = localStorage.getItem(key);
         return h("li", {},
-          h("div", {}, h("strong", {}, title), h("p", { class: "muted" }, `Versi ${record.packageVersion} · `, formatDate(record.startedAt), " · ",
-            finished ? `${durationLabel(record)} · ${record.result.total}/${record.result.max}` : remaining(record) ? "Sesi berjalan" : "Waktu habis · buka untuk menyelesaikan"),
+          h("div", {}, h("strong", {}, title), h("p", { class: "muted" }, formatDate(record.startedAt), " · ",
+            finished ? `${durationLabel(record)} · ${record.result.total}/${record.result.max}`
+              : !available ? "Sesi tidak dapat dilanjutkan" : remaining(record) ? "Sesi berjalan" : "Waktu habis · buka untuk menyelesaikan"),
+            !available && h("p", { class: "muted" }, "Bank soal percobaan ini sudah tidak tersedia."),
             finished && h("p", { class: "muted" }, Object.entries(record.result.subtests)
               .map(([subtest, values]) => `${subtest} ${values.points}/${values.max}`).join(" · "))),
           h("div", { class: "actions" },
-            link(finished ? "Buka hasil" : remaining(record) ? "Lanjutkan" : "Buka sesi", `#percobaan/${record.id}`, "button"),
-            config.catalog.online && record.rankedAttempt && finished &&
+            available && link(finished ? "Buka hasil" : remaining(record) ? "Lanjutkan" : "Buka sesi", `#percobaan/${record.id}`, "button"),
+            available && config.catalog.online && record.rankedAttempt && finished &&
               link("Peringkat", `#peringkat/${record.packageId}/${record.packageVersion}`, "button"),
             button("Opsi catatan", () => restore(key, raw, record.id), "button quiet",
               { "aria-label": `Opsi catatan ${title}, ${formatDate(record.startedAt)}` })));
@@ -678,6 +687,14 @@ async function renderRoute() {
       if (current === routeRevision) instructions(pack);
     } else if (route === "percobaan") {
       const record = store.read(id);
+      if (!currentReleaseFor(record)) {
+        setContent(h("div", { class: "narrow panel" },
+          heading("Bank soal sudah diperbarui", "Buka Riwayat untuk melihat catatan percobaan ini atau mengunduh salinannya."),
+          h("div", { class: "actions" },
+            link("Buka riwayat", "#riwayat", "button"),
+            link("Lihat paket", "#katalog", "button primary"))));
+        return;
+      }
       const pack = await loadVersion(record.packageId, record.packageVersion);
       verifySession(record, pack);
       const resolved = record.status === "finished" ? record : (await store.update(id, pack)).record;

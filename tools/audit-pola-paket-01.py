@@ -80,7 +80,6 @@ def main():
     entry = next(x for x in read_json("data/paket.json")["packages"] if x["id"] == "paket-01")
     version = args.version or entry["current"]
     bank = load(entry, version)
-    prior = {q["id"]: q for q in load(entry, "1.0.1")}
     spec = read_json("data/aturan.json")["versions"][entry["versions"][version]["ruleVersion"]]
     flags = []
     for test, limits in spec["subtests"].items():
@@ -95,15 +94,6 @@ def main():
         print("Huruf tetap A-E", letters, "ID tetap", by_id)
         if max(letters + by_id) >= limits["threshold"]:
             flags.append(test + " posisi/ID")
-        if version != "1.0.1":
-            previous = 0
-            for q in qs:
-                old = prior[q["id"]]
-                k = next(i for i, o in enumerate(old["options"]) if score(old, o) == 5)
-                previous += score(q, q["options"][k])
-            print("Huruf terbaik 1.0.1", previous)
-            if previous >= limits["threshold"]:
-                flags.append(test + " kunci lama")
         print("Skor per peringkat rendah ke tinggi, rata-rata untuk nilai seri")
         for name, values in ranked(text).items():
             print(f"  {name:17}", " ".join(f"{float(v):5.1f}" for v in values))

@@ -12,7 +12,6 @@ if (!browser) throw new Error("Jalankan dengan path Chrome atau Chromium sebagai
 const { values: args } = parseArgs({ args: flags, options: {
   paket: { type: "string", default: "paket-01" },
   version: { type: "string" },
-  previous: { type: "string" },
   draft: { type: "boolean" },
   fixture: { type: "boolean" },
   images: { type: "string" },
@@ -588,99 +587,37 @@ try {
   await tab.until(() => !document.querySelector(".recovery"), "pemulihan satu catatan rusak");
   assert.equal((await tab.run(records)).length, 2);
 
-  const previousCatalog = structuredClone(originalCatalog);
-  const priorId = args.draft && !revisionPreview && !args.previous ? oldEntry.id : args.paket;
-  const priorEntry = previousCatalog.packages.find(entry => entry.id === priorId);
-  if (args.previous) {
-    assert.ok(Object.hasOwn(priorEntry.versions, args.previous) && args.previous !== selectedEntry.current,
-      "Pilih versi arsip lain untuk --previous");
-    priorEntry.current = args.previous;
-    priorEntry.status = "active";
-  } else if (!args.draft) {
-    const versions = Object.keys(priorEntry.versions);
-    priorEntry.current = versions[versions.indexOf(selectedEntry.current) - 1] ?? selectedEntry.current;
-  }
-  if (args.paket !== priorEntry.id || selectedEntry.current !== priorEntry.current) {
-    const oldVersion = priorEntry.current;
-    const oldRule = priorEntry.versions[oldVersion].ruleVersion;
-    const oldFile = await readJSON(priorEntry.versions[oldVersion].files[0]);
-    const firstOld = oldFile.questions[0];
-    const oldCount = rules.versions[oldRule].questionCount;
-    const oldHeading = n => `Soal ${n} dari ${oldCount}`;
-    // Seed old sessions on the same origin before making the candidate visible again.
-    overrides["/data/paket.json"] = previousCatalog;
-    await writeFile(overlay, JSON.stringify(overrides));
-    await tab.send("Page.reload", { ignoreCache: true });
-    await tab.heading("Riwayat latihan");
-    const openOld = async () => {
-      await goHome(tab);
-      await tab.click(`.catalog a[href="#paket/${priorEntry.id}"]`);
-      await tab.clickText("Mulai simulasi");
-      await tab.heading(oldHeading(1));
-      assert.equal((await tab.run(session)).packageVersion, oldVersion);
-      await tab.click(radio(firstOld.correctId));
-      await tab.until(id => document.querySelector(".selected input")?.value === id, "jawaban versi lama", firstOld.correctId);
-      await tab.clickText("◇ Tandai ragu-ragu");
-      await tab.until(() => document.querySelector("[data-focus=mark]")?.getAttribute("aria-pressed") === "true", "penanda versi lama");
-      await tab.click('[aria-label^="Soal 2,"]');
-      await tab.heading(oldHeading(2));
-      return tab.run(session);
-    };
-    await openOld();
-    await tab.clickText("Selesaikan ujian");
-    await tab.clickText("Ya, selesaikan", "#modal");
-    await tab.heading(`Hasil ${priorEntry.title}`);
-    const oldResult = await tab.run(session);
-    assert.equal(oldResult.result.total, 5);
-    const oldActive = await openOld();
-    assert.equal(oldActive.packageVersion, oldVersion);
-    assert.equal(oldActive.ruleVersion, oldRule);
-    if (args.fixture) {
-      const fixtureVersion = "uji-riwayat";
-      oldEntry.versions[fixtureVersion] = await fixtureRelease(oldEntry, fixtureVersion);
-      oldEntry.current = fixtureVersion;
+  const archived = await tab.run((result, attempt) => {
+    const oldVersion = "versi-uji-dihentikan";
+    const past = [result, attempt].map(record => ({
+      ...record, id: crypto.randomUUID(), packageVersion: oldVersion,
+    }));
+    for (const record of past) {
+      localStorage.setItem("cat-skd-cpns:percobaan:v1:" + record.id, JSON.stringify(record));
     }
-    overrides["/data/paket.json"] = catalog;
-    await writeFile(overlay, JSON.stringify(overrides));
-    await tab.send("Page.reload", { ignoreCache: true });
-    await tab.heading(oldHeading(2));
-    assert.deepEqual(await tab.run(session), oldActive);
-    await tab.click('[aria-label^="Soal 1,"]');
-    await tab.heading(oldHeading(1));
-    const oldLetter = "ABCDE"[firstOld.options.findIndex(option => option.id === firstOld.correctId)];
-    await tab.until((id, letter) => {
-      const selected = document.querySelector(".selected label");
-      return selected?.querySelector("input").value === id &&
-        selected.querySelector(".letter").textContent === letter &&
-        document.querySelector("[data-focus=mark]")?.getAttribute("aria-pressed") === "true";
-    }, "huruf dan penanda sesi arsip tetap tampil", firstOld.correctId, oldLetter);
-    await tab.send("Page.navigate", { url: base + "/#percobaan/" + oldResult.id });
-    await tab.heading(`Hasil ${priorEntry.title}`);
-    assert.deepEqual(await tab.run(session), oldResult);
-    await tab.click(".review-item summary");
-    await tab.until(stem => document.querySelector(".review-body .stem")?.textContent === stem,
-      "pembahasan versi lama", firstOld.stem);
-    await tab.until(letter => document.querySelector(".review-body .notice")?.textContent.includes(`Kunci ${letter}`),
-      "huruf kunci pada pembahasan versi lama", oldLetter);
-    if (!priorEntry.versions[oldVersion].studyGuide) {
-      await tab.until(() => document.querySelector(".study-note dt")?.textContent === "Tips submateri",
-        "panduan umum pada riwayat tanpa panduan khusus");
-    } else {
-      const archive = priorEntry.versions[oldVersion];
-      const { items } = await readJSON(archive.studyGuide);
-      const archivedQuestions = (await Promise.all(archive.files.map(readJSON))).flatMap(file => file.questions);
-      await tab.run(() => document.querySelectorAll(".review-item").forEach(item => { item.open = true; }));
-      await tab.until(n => document.querySelectorAll(".study-note:not([hidden])").length === n,
-        "panduan belajar versi arsip", oldCount);
-      const archivedNotes = await tab.run(() => [...document.querySelectorAll(".study-note")].map(note =>
-        [...note.querySelectorAll("dd")].map(node => node.textContent)));
-      assert.deepEqual(archivedNotes, archivedQuestions.map(q => [items[q.id].tip, items[q.id].basics]));
-    }
-    await tab.clickText("Buka riwayat");
-    await tab.heading("Riwayat latihan");
-    assert.equal(await tab.run(() => document.querySelectorAll(".history-list li").length), 4);
-    console.log(`Pemulihan ${priorEntry.id}@${oldVersion} setelah pratinjau ${args.paket}@${selectedEntry.current} lulus.`);
-  }
+    return past;
+  }, final, second);
+  await tab.send("Page.reload", { ignoreCache: true });
+  await tab.until(() => document.querySelectorAll(".history-list li").length === 4, "dua riwayat lama dan dua riwayat terkini");
+  const historyRows = await tab.run(() => [...document.querySelectorAll(".history-list li")].map(row => ({
+    text: row.textContent, canOpen: Boolean(row.querySelector("a[href^='#percobaan']")),
+    hasExport: Boolean(row.querySelector("button")),
+  })));
+  const retired = historyRows.filter(row => row.text.includes("Bank soal percobaan ini sudah tidak tersedia"));
+  assert.equal(retired.length, 2);
+  assert.ok(retired.every(row => !row.canOpen && row.hasExport));
+  assert.ok(retired.some(row => row.text.includes(final.result.total + "/" + final.result.max)));
+  assert.equal(historyRows.filter(row => row.canOpen).length, 2);
+
+  await tab.send("Page.navigate", { url: base + "/#percobaan/" + archived[1].id });
+  await tab.heading("Bank soal sudah diperbarui");
+  assert.deepEqual(await tab.run(session), archived[1]);
+  await goHome(tab);
+  assert.equal(await tab.run(() => document.querySelector('.hero a[href^="#percobaan/"]')), null);
+  await tab.click(`.catalog a[href="#paket/${args.paket}"]`);
+  await tab.heading(title);
+  assert.equal(await tab.run(() => document.querySelector('main a[href^="#percobaan/"]')), null);
+  console.log("Riwayat versi lama tetap tersimpan tanpa tautan sesi atau pembahasan yang rusak.");
 
   if (imageDir) {
     await goHome(tab);

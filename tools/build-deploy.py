@@ -20,19 +20,21 @@ def public_bank_files(catalog):
             entry.pop("versions", None)
             continue
 
-        for release in entry["versions"].values():
-            if guide := release.get("studyGuide"):
-                require(guide.startswith("data/paket-01-"), f"Panduan di luar jalur publik: {guide}")
-                files.add(guide)
-            for path in release["files"]:
-                require(path.startswith("data/paket-01-"), f"Bank Paket 01 di luar jalur publik: {path}")
-                files.add(path)
-                for question in read_json(path)["questions"]:
-                    for item in (question, *question["options"]):
-                        if asset := item.get("asset"):
-                            require(asset["src"].startswith("assets/figural/p01-"),
-                                    f"Aset Paket 01 di luar jalur publik: {asset['src']}")
-                            files.add(asset["src"])
+        version = entry["current"]
+        release = entry["versions"][version]
+        entry["versions"] = {version: release}
+        if guide := release.get("studyGuide"):
+            require(guide.startswith("data/paket-01-"), f"Panduan di luar jalur publik: {guide}")
+            files.add(guide)
+        for path in release["files"]:
+            require(path.startswith("data/paket-01-"), f"Bank Paket 01 di luar jalur publik: {path}")
+            files.add(path)
+            for question in read_json(path)["questions"]:
+                for item in (question, *question["options"]):
+                    if asset := item.get("asset"):
+                        require(asset["src"].startswith("assets/figural/p01-"),
+                                f"Aset Paket 01 di luar jalur publik: {asset['src']}")
+                        files.add(asset["src"])
     return files
 
 

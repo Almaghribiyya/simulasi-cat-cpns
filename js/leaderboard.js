@@ -120,7 +120,7 @@ export function rankingPanel(pack, record) {
   const panel = h("section", { class: "panel ranking" });
   const content = h("div", {}, "Memuat peringkat…");
   const feedback = h("p", { role: "status", class: "rank-feedback" });
-  const title = h("h2", {}, record ? "Peringkat latihan" : pack.entry.title + " · Versi " + pack.version);
+  const title = h("h2", {}, record ? "Peringkat latihan" : pack.entry.title);
   const header = h("div", { class: "ranking-header" }, title);
   panel.append(header, feedback, content);
   let modal;
@@ -228,20 +228,17 @@ export function rankingPanel(pack, record) {
 export function rankingPage(catalog, id, version) {
   const entries = catalog.packages.filter(entry => entry.status === "active" && entry.access === "free");
   const boards = entries.map(entry => ({ entry, version: entry.current }));
-  const older = entries.flatMap(entry => Object.keys(entry.versions).filter(v => v !== entry.current)
-    .map(v => ({ entry, version: v })));
-  const selected = [...boards, ...older].find(board => board.entry.id === id && board.version === version) ?? boards[0];
+  const selected = boards.find(board => board.entry.id === id && board.version === version)
+    ?? boards.find(board => board.entry.id === id) ?? boards[0];
   if (!selected) return { page: heading("Peringkat latihan", "Belum ada paket yang tersedia.") };
-  const boardLink = board => link(board.entry.title + " · " + board.version, path(board),
+  const boardLink = board => link(board.entry.title, path(board),
     board === selected ? "button primary" : "button");
   const { panel, close } = rankingPanel(selected);
   const page = h("div", { class: "narrow" },
-    heading("Peringkat latihan", "Satu skor terbaik yang dibagikan per akun dan versi paket. Posisi ini hanya berlaku di simulasi ini."),
+    heading("Peringkat latihan", "Satu skor terbaik yang dibagikan per akun untuk setiap paket yang tersedia."),
     h("div", { class: "actions rank-links" },
-      boards.map(boardLink),
+      boards.length > 1 && boards.map(boardLink),
       link("Mulai latihan", "#paket/" + selected.entry.id, "button")),
-    older.length > 0 && h("details", { class: "rank-links", open: older.includes(selected) },
-      h("summary", {}, "Kelola skor versi lama"), h("div", { class: "actions" }, older.map(boardLink))),
     panel);
   return { page, close };
 }
