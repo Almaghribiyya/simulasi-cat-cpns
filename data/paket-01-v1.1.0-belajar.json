@@ -1,0 +1,446 @@
+{
+  "packageId": "paket-01",
+  "version": "1.1.0",
+  "items": {
+    "p01-twk-01": {
+      "tip": "Garisbawahi kata “menentukan”. Cari jejak usul setiap regu sampai ke jadwal akhir. Daftar hadir hanya membuktikan siapa yang datang.",
+      "basics": "Partisipasi dalam keputusan bersama. Bedakan keterwakilan kelompok dari pengaruhnya terhadap hasil."
+    },
+    "p01-twk-02": {
+      "tip": "Cari kebutuhan yang sama di kedua wilayah. Uji setiap simpulan terhadap batas percobaan yang hanya dilakukan di daerah masing-masing.",
+      "basics": "Persatuan dalam keberagaman. Teknik lokal yang berbeda dapat mendukung satu tujuan nasional."
+    },
+    "p01-twk-03": {
+      "tip": "Buat dua kolom kecil untuk tahun dan peristiwa yang benar-benar dicatat. Coret klaim tentang pendiri jika dokumen hanya mencatat sewa.",
+      "basics": "Kronologi dan kritik sumber. Bukti kegiatan dan bukti peresmian dapat memiliki tanggal berbeda."
+    },
+    "p01-twk-04": {
+      "tip": "Bayangkan satu usulan menguntungkan hulu tetapi merugikan hilir. Pilih ukuran yang tetap menghitung perubahan di kedua tempat.",
+      "basics": "Kepentingan bersama lintas wilayah. Dampak gangguan dapat dibandingkan melalui jumlah warga terdampak dikali lama gangguan."
+    },
+    "p01-twk-05": {
+      "tip": "Pisahkan gangguan alat dari kemampuan yang diuji. Tanyakan apakah peserta asli masih bisa dinilai setelah volume disetarakan.",
+      "basics": "Penilaian adil dalam keberagaman bahasa. Keterpahaman dapat diuji melalui pesan yang ditangkap pendengar."
+    },
+    "p01-twk-06": {
+      "tip": "Tanyakan apakah teknisi lain mampu mengulang keberhasilan tersebut di lokasi baru. Bedakan bukti kemampuan dari angka pemesanan.",
+      "basics": "Kemandirian teknologi. Penguasaan rancangan mencakup kemampuan membuat, menerapkan, dan merawat hasilnya."
+    },
+    "p01-twk-07": {
+      "tip": "Telusuri aliran angka dari kas ke rekap lalu ke laporan. Mulai koreksi pada titik pertama yang salah dan cek semua penerimanya.",
+      "basics": "Integritas pelaporan. Catatan transaksi, ringkasan, dan laporan turunan memiliki fungsi berbeda."
+    },
+    "p01-twk-08": {
+      "tip": "Tandai dua tahap yang dipengaruhi pembimbing. Uji apakah tindakan perbaikan juga menangani diskusi sebelum pemberian nilai.",
+      "basics": "Konflik kepentingan. Pengaruh juri dapat masuk melalui pertimbangan bersama maupun nilai pribadi."
+    },
+    "p01-twk-09": {
+      "tip": "Buat dua hitungan terpisah untuk responden dan pendukung. Kurangi jumlah orang yang muncul dua kali pada masing-masing kelompok.",
+      "basics": "Gabungan himpunan. Jumlah anggota unik = jumlah kelompok pertama + kelompok kedua − anggota yang sama."
+    },
+    "p01-twk-10": {
+      "tip": "Ikuti siapa yang akhirnya membayar biaya kebersihan. Bandingkan dengan biaya yang biasanya ditanggung panitia jika peserta tender tidak terlibat.",
+      "basics": "Integritas pengadaan. Fasilitas umum yang gratis berbeda dari biaya khusus yang ditanggung pihak berkepentingan."
+    },
+    "p01-twk-11": {
+      "tip": "Cocokkan tiap klaim dengan bukti yang terlihat. Uji apakah isi tas, waktu jatuh tempo, atau lokasi akhir laptop benar-benar diketahui.",
+      "basics": "Batas bukti dalam pencatatan aset. Kolom kosong menunjukkan informasi yang perlu dikonfirmasi."
+    },
+    "p01-twk-12": {
+      "tip": "Gambar satu garis waktu per orang. Gabungkan jam yang bertumpang tindih pada orang yang sama, lalu tambahkan durasi orang lain.",
+      "basics": "Jam kontribusi dan relawan unik. Dua orang bekerja satu jam menghasilkan dua jam kontribusi."
+    },
+    "p01-twk-13": {
+      "tip": "Pisahkan pertanyaan tentang kewajiban warga dari pertanyaan tentang kedudukan rakyat. Periksa keduanya sebelum memilih pernyataan gabungan.",
+      "basics": "UUD 1945 Pasal 27 ayat (3) tentang pembelaan negara dan Pasal 30 ayat (2) tentang pembagian peran."
+    },
+    "p01-twk-14": {
+      "tip": "Telusuri rute kabar tanpa melewati pusat. Cari bukti yang hanya mungkin diberikan jika isi baru sudah sampai ke penerima terakhir.",
+      "basics": "Kesiapsiagaan komunikasi. Konfirmasi isi pesan dari tujuan lebih kuat daripada tanda kirim di titik asal."
+    },
+    "p01-twk-15": {
+      "tip": "Urutkan rekaman, perbaikan, dan pengumuman. Tandai wilayah yang sudah terkonfirmasi pulih serta wilayah yang masih diperiksa.",
+      "basics": "Literasi informasi. Keaslian, waktu penerbitan, dan cakupan wilayah perlu diperiksa secara terpisah."
+    },
+    "p01-twk-16": {
+      "tip": "Identifikasi bagian latihan yang masih memerlukan bantuan. Cari bukti bahwa relawan bisa menangani kasus baru saat bantuan itu tidak ada.",
+      "basics": "Kesiapan layanan masyarakat. Kemandirian perlu diuji pada kondisi yang menyerupai saat layanan terganggu."
+    },
+    "p01-twk-17": {
+      "tip": "Bandingkan daya tahan cadangan dengan jeda kapal. Sisakan ruang angkut untuk kebutuhan yang tidak bisa dipenuhi lewat komunikasi jarak jauh.",
+      "basics": "Prioritas sumber daya. Bedakan kekurangan peralatan fisik dari kebutuhan pelatihan petugas."
+    },
+    "p01-twk-18": {
+      "tip": "Bayangkan bergantian jam pos pertama dan kedua yang maju. Jika kesimpulan berubah, pertahankan kedua pengamatan sampai waktunya terverifikasi.",
+      "basics": "Ketelitian pelaporan. Jam yang belum selaras dan kemiripan ciri membatasi kesimpulan tentang identitas serta urutan."
+    },
+    "p01-twk-19": {
+      "tip": "Pisahkan nama lambang, semboyan, dan saran kurator. Cocokkan ketiganya satu per satu dengan bunyi pasal.",
+      "basics": "UUD 1945 Pasal 36A tentang Garuda Pancasila dan Bhinneka Tunggal Ika. Bedakan ketentuan tertulis dari penafsiran penerapannya."
+    },
+    "p01-twk-20": {
+      "tip": "Uji usulan baru terhadap dua tujuan yang sudah disepakati. Periksa apakah pihak yang keberatan bisa ikut menilai alasannya.",
+      "basics": "Sila keempat Pancasila. Dalam musyawarah, wakil membawa kepentingan kelompok untuk dipertimbangkan bersama."
+    },
+    "p01-twk-21": {
+      "tip": "Pisahkan bentuk negara dari pembagian urusan. Uji klaim tentang perbedaan jadwal dan klaim tentang wewenang pusat secara terpisah.",
+      "basics": "UUD 1945 Pasal 1 ayat (1) mengatur bentuk negara. Pasal 18 ayat (2) dan (5) memberi kerangka otonomi daerah."
+    },
+    "p01-twk-22": {
+      "tip": "Anggap kedua berkas identik, lalu tukar asal keluarga pemohon. Jika syarat ikut berubah, cari dasar pembedaan yang relevan.",
+      "basics": "UUD 1945 Pasal 27 ayat (1). Persamaan kedudukan warga berlaku dalam hukum dan pemerintahan."
+    },
+    "p01-twk-23": {
+      "tip": "Hitung jam yang benar-benar bisa dipakai oleh tiap kelompok. Abaikan durasi di atas kertas ketika aksesnya tertutup.",
+      "basics": "UUD 1945 Pasal 29 ayat (2) tentang kemerdekaan beribadat. Bedakan alokasi waktu dari kesempatan menggunakan fasilitas."
+    },
+    "p01-twk-24": {
+      "tip": "Cocokkan setiap pendapat dengan dua kata kunci, yaitu “kedudukan” dan “pemeliharaan”. Periksa apakah satu kewajiban hilang dalam simpulan.",
+      "basics": "UUD 1945 Pasal 36 tentang bahasa negara dan Pasal 32 ayat (2) tentang bahasa daerah sebagai kekayaan budaya nasional."
+    },
+    "p01-twk-25": {
+      "tip": "Baca bagian setelah “kecuali” sebagai dua syarat yang harus terpenuhi bersama. Uji Nia dan Rio secara terpisah.",
+      "basics": "Cakupan pengecualian dalam kalimat. Bedakan penerimaan pengajuan, pemrosesan, dan pengambilan hasil."
+    },
+    "p01-twk-26": {
+      "tip": "Periksa ejaan dulu, lalu ikuti perjalanan alat dari tempat pemeriksaan ke tujuan. Pilihan dengan ejaan benar masih bisa membalik urutan.",
+      "basics": "Kata depan di dan ke ditulis terpisah dari tempat. Awalan di- pada kata kerja pasif ditulis serangkai."
+    },
+    "p01-twk-27": {
+      "tip": "Lingkari satuan angka yang berubah. Setelah memastikan selisihnya, periksa apakah laporan benar-benar bisa memisahkan dua penyebab.",
+      "basics": "Membaca laporan. Kunjungan bisa berulang untuk orang yang sama. Dua kejadian bersamaan belum membuktikan sebab."
+    },
+    "p01-twk-28": {
+      "tip": "Tulis tiga pelaku secara berurutan. Setiap menemukan kata kerja, periksa siapa pelakunya, terutama setelah kata “lalu” dan “yang”.",
+      "basics": "Subjek, predikat, dan rujukan kata dalam kalimat majemuk. Perubahan penghubung dapat mengubah pelaku tindakan."
+    },
+    "p01-twk-29": {
+      "tip": "Ubah “hanya jika” menjadi keadaan yang mencegah penutupan. Setelah maknanya cocok, periksa letak koma terhadap anak kalimat.",
+      "basics": "Syarat perlu dan tanda koma. Anak kalimat bersyarat di depan induk kalimat dipisahkan dengan koma."
+    },
+    "p01-twk-30": {
+      "tip": "Pisahkan izin untuk memindai dari izin mengirim. Baca ulang pengecualian untuk tiap alamat tujuan sebelum memilih jawaban.",
+      "basics": "Ruang lingkup kata “hanya” dan “kecuali”. Pengecualian pada satu tujuan pengiriman tidak otomatis berlaku untuk tujuan lain."
+    },
+    "p01-tiu-01": {
+      "tip": "Ambil satu naskah utara yang siap cetak. Coba letakkan di folder draf dan cari dua aturan yang akan bertabrakan.",
+      "basics": "Silogisme dan kontradiksi. Kata “sebagian” menjamin minimal satu contoh yang dapat ditelusuri."
+    },
+    "p01-tiu-02": {
+      "tip": "Mulai dari tiket yang tidak diarsipkan. Karena lampirannya ada, cek syarat lain yang harus gagal, lalu telusuri jalur cepat.",
+      "basics": "Logika “dan”. Jika dua syarat bersama menjamin hasil dan hasilnya gagal, setidaknya satu syarat tidak terpenuhi."
+    },
+    "p01-tiu-03": {
+      "tip": "Mulai dari kotak tanpa nomor. Coret dua jalan yang bisa memberinya nomor sebelum memeriksa label dan segel.",
+      "basics": "Kontraposisi. Jika A menjamin B, ketiadaan B meniadakan A. Pada aturan “atau”, uji kedua jalan."
+    },
+    "p01-tiu-04": {
+      "tip": "Telusuri lokasi dan kabel sampai status lampu diketahui. Baru gunakan catatan yang kosong untuk menguji pengecualian.",
+      "basics": "Implikasi berantai dan pengecualian. Aturan umum berlaku di luar kelompok yang dikecualikan."
+    },
+    "p01-tiu-05": {
+      "tip": "Ubah dulu komposisi pengunjung menjadi pecahan sederhana. Kalikan waktu tiap loket dengan bagiannya, lalu jumlahkan per hari.",
+      "basics": "Rata-rata tertimbang. Kelompok dengan lebih banyak pengunjung memberi pengaruh lebih besar pada hasil gabungan."
+    },
+    "p01-tiu-06": {
+      "tip": "Buat dua kolom menurut urutan tes. Bandingkan arah perubahan tiap kelas, lalu susun ulang menurut pemakaian panduan.",
+      "basics": "Perbandingan berpasangan. Efek mengulang tes bisa bercampur dengan efek penggunaan panduan."
+    },
+    "p01-tiu-07": {
+      "tip": "Tandai rak yang memakai pelindung di tiap bulan. Periksa apakah angka yang lebih rendah ikut berpindah saat pelindung dipindah.",
+      "basics": "Penalaran induktif. Pola yang berulang mendukung dugaan, tetapi faktor lain masih mungkin berpengaruh."
+    },
+    "p01-tiu-08": {
+      "tip": "Hitung tambahan gelas untuk setiap cuaca. Bagi masing-masing dengan penjualan tanpa promosi pada cuaca yang sama.",
+      "basics": "Kenaikan relatif = (nilai baru − nilai awal) ÷ nilai awal. Selisih yang berbeda bisa menghasilkan persentase sama."
+    },
+    "p01-tiu-09": {
+      "tip": "Gambar enam kotak. Satukan D dan B sebagai satu blok berurutan, lalu coba tempatkan C dua nomor sebelum atau sesudah E.",
+      "basics": "Permutasi dengan batasan. “Tepat satu di antara” berarti nomor posisi berselisih dua. Untuk pertanyaan “siapa saja”, kumpulkan semua kemungkinan."
+    },
+    "p01-tiu-10": {
+      "tip": "Coret calon yang tak mungkin datang pertama. Setelah jam pertama dan ketiga terisi, gunakan aturan tepat sesudah untuk mengunci jam Bela.",
+      "basics": "Tabel logika dua atribut. Satu orang mendapat satu jam dan satu bacaan. Setiap jam serta bacaan hanya dipakai sekali."
+    },
+    "p01-tiu-11": {
+      "tip": "Pisahkan kasus tanpa K dan S dari kasus yang memuat keduanya. Jika satu kasus mustahil, cukup daftarkan pasangan pelengkap kasus lain.",
+      "basics": "Kombinasi dan logika syarat. Urutan anggota tidak dihitung. “Tepat satu” menolak keadaan keduanya masuk atau keduanya absen."
+    },
+    "p01-tiu-12": {
+      "tip": "Samakan penyebut menjadi 20. Anggap (x + 1/10) sebagai satu bilangan pembagi. Cari nilainya dulu, lalu kurangi 1/10 untuk memperoleh x.",
+      "basics": "Pecahan dan persamaan linear. Jika a ÷ b = c dengan c tidak nol, maka b = a ÷ c."
+    },
+    "p01-tiu-13": {
+      "tip": "Kerjakan dari belakang. Kurangi 18, bagi dengan 0,8, lalu bagi dengan 1,125. Bandingkan dua nilai terakhir untuk menemukan kenaikan pertama.",
+      "basics": "Persentase bertingkat. Naik 12,5% mengalikan nilai dengan 9/8. Turun 20% menyisakan 4/5 dari nilai saat itu."
+    },
+    "p01-tiu-14": {
+      "tip": "Ubah selisih kuadrat desimal menjadi perkalian. Untuk langkah akhir, sederhanakan bentuk aljabarnya sebelum memasukkan angka.",
+      "basics": "Identitas aljabar. a² − b² = (a − b)(a + b) dan (a + b)² − 4ab = (a − b)²."
+    },
+    "p01-tiu-15": {
+      "tip": "Tulis selisih di bawah deret. Jika selisih naik turun, coba pasangkan (3, 6), (5, 10), (7, 14). Uji pola sampai melewati tanda tanya.",
+      "basics": "Selisih antarsuku dan kelipatan. Dari 11 ke 14, selisihnya 14 − 11 = 3. Dari 14 ke 20, selisihnya 6, dua kali selisih pertama."
+    },
+    "p01-tiu-16": {
+      "tip": "Tandai langkah naik dan turun dengan dua simbol. Cari aturan untuk tiap jenis langkah, lalu beri nomor suku agar tidak berhenti di suku ke-10.",
+      "basics": "Operasi bergantian. Untuk kenaikan besar, coba perkalian lalu hitung sisanya. Untuk penurunan, bandingkan besar selisihnya."
+    },
+    "p01-tiu-17": {
+      "tip": "Pisahkan posisi 1, 3, 5, … dari posisi 2, 4, 6, …. Cari perubahan dalam tiap baris, lalu jumlahkan dua suku baru sesuai permintaan.",
+      "basics": "Deret berselang-seling dan selisih bertingkat. Ganjil dan genap di sini mengacu pada nomor urut suku."
+    },
+    "p01-tiu-18": {
+      "tip": "Bandingkan tiap suku dengan jumlah dua suku sebelumnya. Cari sisa yang berulang, lalu uji isian dengan kedua angka sesudah ruang kosong.",
+      "basics": "Pola rekursif. Sebuah suku dapat bergantung pada dua suku sebelumnya ditambah suatu bilangan tetap."
+    },
+    "p01-tiu-19": {
+      "tip": "Satukan isi semua wadah sebelum menghitung 8%. Kalikan tambahan 15 gram dengan banyak wadah dan cek tanda hasil P − Q.",
+      "basics": "Konversi satuan dan persen sisa. Satu kilogram setara 1.000 gram. Setelah 8% diambil, tersisa 92%."
+    },
+    "p01-tiu-20": {
+      "tip": "Cari titik saat kedua tangki sama penuh secara persentase. Jika titik itu tepat pada kelipatan setengah liter, maju satu langkah lagi.",
+      "basics": "Pertidaksamaan pecahan. Bandingkan isi dibagi kapasitas. Tanda > tidak memasukkan nilai yang sama."
+    },
+    "p01-tiu-21": {
+      "tip": "Uji P − Q di dekat titik tengah 5,5 lalu bergerak ke luar berpasangan. Berhenti ketika selisih tak lagi negatif.",
+      "basics": "Fungsi kuadrat. Untuk x² − 11x + 23, dua nilai x yang berjarak sama dari 5,5 memberi hasil sama."
+    },
+    "p01-tiu-22": {
+      "tip": "Bayangkan semua kotak biasa. Hitung kekurangan ruang, lalu cari berapa tempat tambahan yang diperoleh setiap kali satu kotak diganti.",
+      "basics": "Kapasitas efektif dan pembulatan ke atas. Kurangi ruang penyekat sebelum membandingkan kapasitas dua jenis kotak."
+    },
+    "p01-tiu-23": {
+      "tip": "Hitung jatah waktu seluruh perjalanan dalam menit. Coret waktu ruas pertama dan waktu berhenti sebelum mencari laju ruas kedua.",
+      "basics": "Kecepatan rata-rata = jarak total ÷ waktu total. Untuk satuan km/jam, ubah menit menjadi jam dengan membagi 60."
+    },
+    "p01-tiu-24": {
+      "tip": "Catat liter sari yang masih ada sesudah setiap pengambilan. Pisahkan penggantian dengan air dari penggantian dengan minuman bersari.",
+      "basics": "Campuran homogen. Saat sebagian campuran dikeluarkan, bagian sari yang tersisa sebanding dengan bagian volume yang tersisa."
+    },
+    "p01-tiu-25": {
+      "tip": "Balik arus kas hingga kembali ke penjualan awal. Setelah itu, bayangkan seluruh kupon berharga murah dan hitung kelebihan penerimaan.",
+      "basics": "Model dua harga. Selisih dari biaya dasar dibagi selisih harga satuan memberi jumlah barang yang lebih mahal."
+    },
+    "p01-tiu-26": {
+      "tip": "Lacak bulatan hitam dulu, lalu ulangi untuk putih. Hitung jarak setiap perpindahan dan cocokkan isian dengan panel terakhir.",
+      "basics": "Urutan melingkar. Sesudah posisi 8 kembali ke 1. Saat mundur dari 1, posisi berikutnya adalah 8."
+    },
+    "p01-tiu-27": {
+      "tip": "Bandingkan dua panel berurutan. Tandai petak yang berubah dan cek apakah letaknya cocok dengan penunjuk sebelum atau sesudah perubahan.",
+      "basics": "Perubahan keadaan. Pisahkan posisi penanda dari isi petak dan tentukan urutan dua tindakan."
+    },
+    "p01-tiu-28": {
+      "tip": "Catat arah panah kiri sebagai angka jam. Untuk panah kanan, coba bandingkan dengan panah kiri satu panel sebelumnya.",
+      "basics": "Rotasi 90° dan 180° serta pola tertunda. Satu ciri dapat menyalin ciri lain dari tahap sebelumnya."
+    },
+    "p01-tiu-29": {
+      "tip": "Baca kolom kiri dari atas dan bandingkan dengan baris atas hasil. Periksa posisi serta warna secara terpisah pada contoh kedua.",
+      "basics": "Transposisi kisi menukar baris dan kolom. Pembalikan warna menukar petak hitam dengan putih dan sebaliknya."
+    },
+    "p01-tiu-30": {
+      "tip": "Lima kotak memiliki empat celah. Pasangkan setiap bulatan dengan satu celah, lalu cek warna dua kotak yang mengapitnya.",
+      "basics": "Perbandingan tetangga. Dalam deretan n objek ada n − 1 pasangan bersebelahan. Satu objek tengah bisa ikut dua pasangan."
+    },
+    "p01-tiu-31": {
+      "tip": "Lihat baris tengah yang berisi tiga bulatan pada kedua contoh. Karena hasilnya berbeda, cari pembanding di baris sebelahnya.",
+      "basics": "Perbandingan relatif dan urutan melingkar. Pada susunan tiga tingkat, tingkat terbawah dapat menjadi tetangga tingkat teratas."
+    },
+    "p01-tiu-32": {
+      "tip": "Ikuti satu warna dahulu. Tentukan panel asal nomor barisnya dan panel asal nomor kolomnya, lalu cek warna kedua.",
+      "basics": "Koordinat kisi. Dalam pasangan (baris, kolom), angka pertama menentukan posisi vertikal dan angka kedua posisi mendatar."
+    },
+    "p01-tiu-33": {
+      "tip": "Tulis empat angka dari dua kartu awal secara berjajar. Lingkari dua ujung dan bandingkan dengan pasangan di tengah. Cek pada baris kedua.",
+      "basics": "Selisih mutlak adalah jarak dua nilai. Kurangi nilai yang lebih besar dengan yang lebih kecil, apa pun urutannya pada kartu."
+    },
+    "p01-tiu-34": {
+      "tip": "Tutup titik sebentar untuk melacak letak garis. Tentukan jumlah titik secara terpisah, lalu periksa hasil dari arah kolom juga.",
+      "basics": "Rotasi seperempat putaran dan kelengkapan himpunan. Ciri posisi dan jumlah dapat mengikuti pola berbeda."
+    },
+    "p01-tiu-35": {
+      "tip": "Baca tiga kisi pada satu baris besar hanya di tingkat atas. Cari posisi yang belum terpakai, kemudian ulangi pada tingkat tengah dan bawah.",
+      "basics": "Matriks bertingkat. Bedakan posisi panel dalam matriks besar dari posisi petak di dalam setiap panel."
+    },
+    "p01-tkp-01": {
+      "tip": "Pikirkan dua orang sekaligus, yaitu warga di depan Anda dan warga berikutnya yang akan membaca papan yang sama.",
+      "basics": "Pemulihan layanan mencakup bantuan langsung dan perbaikan sumber informasi yang keliru."
+    },
+    "p01-tkp-02": {
+      "tip": "Bayangkan nomor dipanggil saat petugas sedang sibuk. Cek apakah pemohon yang duduk di ruang lain tetap bisa mendengarnya.",
+      "basics": "Aksesibilitas antrean. Bantuan dapat disesuaikan dengan kebutuhan warga sambil menjaga giliran semula."
+    },
+    "p01-tkp-03": {
+      "tip": "Tentukan bukti yang diperlukan malam ini. Periksa apakah warga dapat menunjukkan keasliannya sebelum meninggalkan meja layanan.",
+      "basics": "Batas kewenangan petugas dan verifikasi dokumen. Bukti pengajuan memiliki fungsi berbeda dari hasil pemeriksaan."
+    },
+    "p01-tkp-04": {
+      "tip": "Sebelum mengirim ulang, cari jejak permintaan yang sama. Perubahan jumlah kursi bisa berasal dari pemohon lain.",
+      "basics": "Penanganan transaksi ganda. Kode permintaan menghubungkan status sistem dengan satu tindakan pengguna."
+    },
+    "p01-tkp-05": {
+      "tip": "Coba baca pengumuman sebagai peminjam, lalu sebagai pengembali buku. Periksa apakah masing-masing bisa menentukan jam terakhir yang tepat.",
+      "basics": "Kejelasan informasi layanan. Jam operasional perlu dikaitkan dengan kegiatan dan media yang digunakan warga."
+    },
+    "p01-tkp-06": {
+      "tip": "Cari bagian pengaduan yang dapat dicatat sekarang tanpa menyebut rincian keluarga. Pastikan warga bisa melacak kelanjutannya.",
+      "basics": "Privasi dan tindak lanjut pengaduan. Pencatatan awal dapat dipisahkan dari percakapan yang memuat data sensitif."
+    },
+    "p01-tkp-07": {
+      "tip": "Ikuti ejaan nama dari identitas ke data induk hingga surat. Periksa di mana kesalahan bisa muncul lagi setelah dicetak ulang.",
+      "basics": "Konsistensi data. Koreksi pada sumber perlu tercermin pada dokumen yang diterima warga."
+    },
+    "p01-tkp-08": {
+      "tip": "Bayangkan petugas bantu sudah pulang. Nilai apakah perubahan petunjuk tetap bekerja dengan membandingkan jumlah salah antre pada waktu yang sebanding.",
+      "basics": "Evaluasi layanan. Pengukuran sebelum dan sesudah perubahan membantu menilai manfaat perbaikan."
+    },
+    "p01-tkp-09": {
+      "tip": "Hitung jumlah giliran minimum dari kapasitas komputer. Sebelum menetapkan nama, cocokkan jam tiap kelompok dengan angkutan yang tersedia.",
+      "basics": "Koordinasi kapasitas dan jadwal. Ketersediaan tempat, pengajar, serta akses perjalanan harus beririsan."
+    },
+    "p01-tkp-10": {
+      "tip": "Gunakan satu orang yang datang pada dua pekan sebagai contoh uji. Cek berapa kali ia seharusnya dihitung oleh setiap unit.",
+      "basics": "Definisi indikator. Jumlah pengguna unik menghitung orang, sedangkan jumlah kunjungan menghitung peristiwa."
+    },
+    "p01-tkp-11": {
+      "tip": "Gambar tiga titik waktu dari gudang sampai tanda tangan. Cari titik tambahan yang memisahkan perjalanan dari antrean di pintu.",
+      "basics": "Serah terima lintas unit. Nomor kiriman yang sama memungkinkan seluruh waktu satu pengiriman dicocokkan."
+    },
+    "p01-tkp-12": {
+      "tip": "Tentukan kapan peserta benar-benar membutuhkan bantuan bahasa. Uji apakah mereka bisa mengikuti langkah saat alat masih tersedia.",
+      "basics": "Ketergantungan jadwal. Bantuan saat praktik dan pembahasan setelah praktik melayani kebutuhan berbeda."
+    },
+    "p01-tkp-13": {
+      "tip": "Pisahkan hal yang boleh digabung dari yang harus tetap terpisah. Pertemuan bersama masih dapat menggunakan dua formulir berbeda.",
+      "basics": "Koordinasi layanan dan batas persetujuan. Izin penggunaan jawaban bergantung pada tujuan pengumpulannya."
+    },
+    "p01-tkp-14": {
+      "tip": "Tandai titik yang sama di kedua rute. Tentukan persiapan yang tetap berguna apa pun keputusan ketua besok.",
+      "basics": "Pengelolaan perubahan. Pekerjaan yang sudah disepakati bisa dipisahkan dari bagian yang masih menunggu pengesahan."
+    },
+    "p01-tkp-15": {
+      "tip": "Periksa dua hal pada pengganti, yakni siapa yang menunjuknya dan apakah ia siap menerima barang pada waktu yang diperlukan.",
+      "basics": "Pelimpahan tugas. Mandat yang sah dan kesiapan pelaksana perlu dikonfirmasi secara terpisah."
+    },
+    "p01-tkp-16": {
+      "tip": "Jadikan pendatang sebagai penguji. Jika ia bisa menelusuri rute tanpa pengetahuan lokal, petunjuk telah mencapai tujuannya.",
+      "basics": "Komunikasi lintas latar. Ukur keberhasilan dari pemahaman penerima yang belum mengenal lingkungan tersebut."
+    },
+    "p01-tkp-17": {
+      "tip": "Periksa siapa yang berhak memastikan arti catatan. Saat waktu sempit, berikan cara cepat bagi penulis untuk mengoreksi rangkuman.",
+      "basics": "Fasilitasi inklusif. Mengembalikan giliran dan memberi pilihan cara berbicara membantu mempertahankan suara peserta."
+    },
+    "p01-tkp-18": {
+      "tip": "Bayangkan meja sedang ramai dan petugas menangani hal lain. Cari pengaturan yang tetap jelas tanpa meminta peserta menjelaskan keyakinannya.",
+      "basics": "Akomodasi kebutuhan beragam. Penanda pada perlengkapan dapat menggantikan pelabelan terhadap orang."
+    },
+    "p01-tkp-19": {
+      "tip": "Bagi waktu menurut ketersediaan ruang. Cari bagian kegiatan yang perlu dilakukan bersama dan bagian yang bisa dilanjutkan secara pribadi.",
+      "basics": "Mediasi penggunaan ruang. Kepentingan kedua pihak dapat dipenuhi melalui kombinasi tempat, waktu, dan alat."
+    },
+    "p01-tkp-20": {
+      "tip": "Ikuti nama yang akan dilihat dan didengar peserta. Tentukan media yang masih dapat diperbaiki tanpa membuka alasan pribadi rekan.",
+      "basics": "Penghormatan identitas. Gunakan sapaan yang disetujui pemilik nama dan batasi pembagian informasi pribadinya."
+    },
+    "p01-tkp-21": {
+      "tip": "Periksa siapa yang mengajar dan siapa yang belajar dalam gambar. Cocokkan peran itu dengan kegiatan yang benar-benar tercatat.",
+      "basics": "Representasi yang adil. Contoh konkret yang beragam membantu menghindari stereotip tentang usia."
+    },
+    "p01-tkp-22": {
+      "tip": "Tentukan titik pertama saat informasi keluarga akan terlihat. Tempatkan bantuan bahasa sebelum titik itu dengan memakai contoh rekaan.",
+      "basics": "Akses bahasa dan kerahasiaan. Latihan prosedur dapat dilakukan terpisah dari pengisian data pribadi."
+    },
+    "p01-tkp-23": {
+      "tip": "Uji dari mengetik hingga bukti pendaftaran muncul pada ponsel yang bermasalah. Tombol yang terlihat baru membuktikan satu tahap.",
+      "basics": "Uji alur pengguna. Keberhasilan tugas diukur dari hasil akhir pada perangkat yang benar-benar dipakai."
+    },
+    "p01-tkp-24": {
+      "tip": "Buat dua notula rekaan yang hanya berbeda satu frasa, misalnya “disetujui” dan “disetujui jika”. Periksa apakah klasifikasinya ikut berubah.",
+      "basics": "Uji terkontrol dan data rekaan. Ubah satu faktor pada satu waktu dan tentukan hasil yang diharapkan sebelum pengujian."
+    },
+    "p01-tkp-25": {
+      "tip": "Coba jalankan tugas tanpa melihat layar. Periksa apakah pengguna mengenali fungsi tombol, bisa mengaktifkannya, dan mendapat konfirmasi.",
+      "basics": "Aksesibilitas digital. Fokus papan ketik, nama kontrol yang dibacakan, dan fungsi tombol merupakan aspek berbeda."
+    },
+    "p01-tkp-26": {
+      "tip": "Samakan dulu tanggal acuan kedua laporan, kemudian samakan definisi kategori. Gunakan arsip untuk memeriksa perpindahan setelah penutupan.",
+      "basics": "Keterbandingan data. Total yang cocok dapat menyembunyikan perbedaan pengelompokan atau waktu pencatatan."
+    },
+    "p01-tkp-27": {
+      "tip": "Buat empat cek singkat untuk penerima, dokumen, tanggal berakhir, dan pembaruan. Uji tiap pilihan terhadap keempatnya.",
+      "basics": "Hak akses minimum dan kendali versi. Salinan terbatas memerlukan cara tersendiri untuk menjaga isinya tetap mutakhir."
+    },
+    "p01-tkp-28": {
+      "tip": "Pisahkan pesan dikirim, pesan diterima, dan pemberitahuan tampil. Bandingkan kejadian yang sama pada dua pengaturan izin.",
+      "basics": "Diagnosis aplikasi. Status kirim, waktu terima, dan izin menampilkan notifikasi menjelaskan tahap yang berbeda."
+    },
+    "p01-tkp-29": {
+      "tip": "Sisakan contoh yang belum pernah diperagakan. Gunakan contoh itu untuk melihat apakah rekan bisa menangani pengecualian tanpa dibimbing.",
+      "basics": "Transfer keterampilan. Kemandirian terlihat saat seseorang menerapkan aturan pada kasus yang berbeda dari contoh latihan."
+    },
+    "p01-tkp-30": {
+      "tip": "Coba cari panduan untuk satu kasus sebelum dan satu sesudah tanggal peralihan. Periksa versi mana yang dipilih untuk masing-masing.",
+      "basics": "Masa berlaku dokumen. Tanggal unggah dan popularitas pencarian belum tentu menunjukkan versi yang berlaku bagi suatu kasus."
+    },
+    "p01-tkp-31": {
+      "tip": "Samakan jam alat dan jam pintu sebelum mencocokkan kejadian. Ulangi pengukuran dengan mengubah satu kondisi sambil menyimpan bacaan awal.",
+      "basics": "Pengukuran berulang dan kendali variabel. Nilai menyimpang perlu diselidiki sebelum dikeluarkan dari analisis."
+    },
+    "p01-tkp-32": {
+      "tip": "Hitung mundur dari jam tutup untuk pekerjaan yang memerlukan rekan. Sisipkan pekerjaan mandiri selama rekan memeriksa hasil.",
+      "basics": "Penjadwalan tugas yang saling bergantung. Bedakan waktu kerja pribadi, waktu tunggu, dan cadangan bila terjadi keterlambatan."
+    },
+    "p01-tkp-33": {
+      "tip": "Gunakan waktu bersama ahli untuk memperlihatkan apa yang bisa Anda lakukan. Periksa siapa yang bisa menemukan kesalahan saat praktik.",
+      "basics": "Umpan balik langsung. Mengamati demonstrasi dan menjalankan prosedur secara mandiri menguji kemampuan yang berbeda."
+    },
+    "p01-tkp-34": {
+      "tip": "Tandai kiriman yang melewati printer bermasalah sejak antrean dimulai ulang. Verifikasi tiap nomor dalam kelompok itu sebelum melepasnya.",
+      "basics": "Pengendalian mutu berdasarkan risiko. Batas pemeriksaan mengikuti sumber gangguan dan waktu terjadinya."
+    },
+    "p01-tkp-35": {
+      "tip": "Cari waktu yang menentukan sahnya tindakan. Uji apakah jam foto dan jam kendaraan benar-benar menunjukkan kapan serah terima berlangsung.",
+      "basics": "Verifikasi mandat. Waktu tindakan, waktu dokumentasi, dan masa berlaku penunjukan dapat berbeda."
+    },
+    "p01-tkp-36": {
+      "tip": "Pisahkan tiket yang kembali karena masalah lama dari pertanyaan baru. Bandingkan jumlah kasus lama per tiket yang ditutup pada tiap periode.",
+      "basics": "Indikator mutu layanan. Proporsi memerlukan pembilang yang konsisten dan penyebut dari periode yang sama."
+    },
+    "p01-tkp-37": {
+      "tip": "Bandingkan sisa waktu pemesanan dengan lama uji yang dibutuhkan. Dahulukan keputusan yang kesempatannya akan tertutup lebih awal.",
+      "basics": "Rencana cadangan dan uji fungsi. Durasi pengujian perlu cukup panjang untuk memunculkan gangguan yang dilaporkan."
+    },
+    "p01-tkp-38": {
+      "tip": "Coba langkah yang sama dengan dua jenis akun. Sesudah memperbaiki panduan, amati apakah pemula dapat menyelesaikannya tanpa petunjuk lisan.",
+      "basics": "Uji keterpakaian. Hak akun dapat mengubah tampilan, sedangkan pengalaman pengguna memengaruhi pemahaman instruksi."
+    },
+    "p01-tkp-39": {
+      "tip": "Pisahkan keberatan atas anggaran dari upaya menghalangi orang hadir. Periksa jejak daftar untuk memulihkan hak sambil menilai bukti tekanan.",
+      "basics": "Kebebasan berpendapat dan pencegahan pemaksaan. Nilai tindakan tiap orang berdasarkan bukti perilakunya."
+    },
+    "p01-tkp-40": {
+      "tip": "Periksa untuk apa pesan dikutip dan siapa yang bisa dikenali dari kutipan. Bedakan yang perlu disimpan sebagai bukti dari yang aman ditampilkan.",
+      "basics": "Konteks pelaporan dan perlindungan identitas. Kutipan untuk meminta bantuan dapat tetap mengekspos sasaran."
+    },
+    "p01-tkp-41": {
+      "tip": "Telusuri dua tahap dari presensi hingga sertifikat. Tentukan hak yang bisa Anda jaga langsung dan keputusan yang perlu dikonfirmasi pejabat terkait.",
+      "basics": "Pencegahan tekanan dan batas peran. Kehadiran dalam pelatihan terpisah dari dukungan sukarela terhadap organisasi."
+    },
+    "p01-tkp-42": {
+      "tip": "Dengarkan bagian sebelum dan sesudah kutipan. Cari penanda yang membedakan pembicara sedang memberi contoh, menolak, atau mendukung tindakan.",
+      "basics": "Literasi media. Makna pernyataan bergantung pada konteks, sumber asli, dan tujuan pengutipan."
+    },
+    "p01-tkp-43": {
+      "tip": "Cek apakah kedua laporan berasal dari satu pesan. Pisahkan bukti adanya ajakan, bukti penolakan, dan bukti yang menghubungkan keduanya.",
+      "basics": "Verifikasi independen. Dua salinan dari satu sumber belum memberi dua kesaksian yang berdiri sendiri."
+    },
+    "p01-tkp-44": {
+      "tip": "Buat dua kolom penilaian untuk isi argumen dan cara memperlakukan penanya. Terapkan ukuran yang sama pada kedua calon setelah klarifikasi.",
+      "basics": "Penilaian berbasis perilaku. Perbedaan pendapat dapat diterima, sedangkan dugaan penghalangan perlu diperiksa."
+    },
+    "p01-tkp-45": {
+      "tip": "Baca poster dari sudut pandang orang yang mengenal pelapor. Cek apakah rincian kecil masih bisa mengungkap identitasnya dan siapa yang memerlukan bantuan langsung.",
+      "basics": "Kerahasiaan pelapor dan pencegahan stigma. Dugaan atas satu tindakan individu tidak mewakili seluruh kelompok."
+    }
+  }
+}

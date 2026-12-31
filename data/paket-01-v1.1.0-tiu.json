@@ -1,0 +1,1506 @@
+{
+  "packageId": "paket-01",
+  "version": "1.1.0",
+  "questions": [
+    {
+      "id": "p01-tiu-01",
+      "subtest": "TIU",
+      "topic": "Silogisme",
+      "difficulty": "sedang",
+      "stem": "Setiap naskah siap cetak memiliki kode. Naskah berkode yang berada di folder draf wajib ditinjau ulang. Tidak ada naskah siap cetak yang wajib ditinjau ulang. Sebagian naskah dari redaksi utara sudah siap cetak. Apa yang pasti benar?",
+      "options": [
+        {
+          "id": "o2",
+          "text": "Semua naskah redaksi utara yang berkode sudah siap cetak.",
+          "reason": "Memiliki kode belum menjamin kesiapan cetak."
+        },
+        {
+          "id": "o5",
+          "text": "Semua naskah yang ditinjau ulang berada di folder draf.",
+          "reason": "Syarat wajib ditinjau tidak membatasi semua kemungkinan alasan peninjauan."
+        },
+        {
+          "id": "o4",
+          "text": "Sebagian naskah berkode dari utara tidak masuk draf.",
+          "reason": "Contoh siap cetak itu berkode dan tidak mungkin memicu peninjauan."
+        },
+        {
+          "id": "o3",
+          "text": "Sebagian naskah di luar folder draf belum memiliki kode.",
+          "reason": "Belum tentu ada naskah tanpa kode."
+        },
+        {
+          "id": "o1",
+          "text": "Ada naskah berkode di folder draf dari redaksi utara.",
+          "reason": "Keberadaan naskah utara dalam draf tidak diberikan."
+        }
+      ],
+      "explanation": "Ambil satu naskah utara yang siap cetak. Jika masuk draf, kodenya membuat peninjauan ulang wajib. Ini bertentangan dengan premis ketiga sehingga tempatnya di luar draf.",
+      "correctId": "o4"
+    },
+    {
+      "id": "p01-tiu-02",
+      "subtest": "TIU",
+      "topic": "Silogisme",
+      "difficulty": "sukar",
+      "stem": "Semua tiket yang diuji mempunyai lampiran. Tiket yang mempunyai lampiran dan disetujui masuk arsip. Ada tiket yang diuji tetapi tidak masuk arsip. Setiap tiket jalur cepat disetujui. Simpulan mana pasti benar?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Semua tiket di luar jalur cepat belum mendapat persetujuan.",
+          "reason": "Persetujuan dapat diberikan di luar jalur cepat."
+        },
+        {
+          "id": "o3",
+          "text": "Sebagian tiket yang tidak diuji telah memperoleh persetujuan.",
+          "reason": "Belum tentu ada tiket yang tidak diuji."
+        },
+        {
+          "id": "o5",
+          "text": "Sebagian tiket jalur cepat masuk arsip tanpa lampiran.",
+          "reason": "Keberadaan tiket jalur cepat seperti itu tidak dipastikan."
+        },
+        {
+          "id": "o4",
+          "text": "Ada tiket dengan lampiran yang bukan tiket jalur cepat.",
+          "reason": "Contoh yang diuji tetapi tidak diarsipkan tidak mungkin disetujui."
+        },
+        {
+          "id": "o2",
+          "text": "Semua tiket berlampiran yang masuk arsip telah diuji.",
+          "reason": "Asal lampiran tidak harus pengujian."
+        }
+      ],
+      "explanation": "Tiket contoh punya lampiran. Seandainya disetujui, tiket itu harus masuk arsip. Karena tidak masuk, ia tidak disetujui sehingga tidak mungkin berasal dari jalur cepat.",
+      "correctId": "o4"
+    },
+    {
+      "id": "p01-tiu-03",
+      "subtest": "TIU",
+      "topic": "Silogisme",
+      "difficulty": "sukar",
+      "stem": "Jika segel utuh dan label terbaca, kotak diterima. Kotak yang diterima atau yang memiliki surat pengganti diberi nomor. Kotak K tidak bernomor. Jika label K tidak terbaca, surat pengganti pasti tersedia untuk K. Keadaan K mana yang harus benar?",
+      "options": [
+        {
+          "id": "o4",
+          "text": "Label tidak terbaca dan segel utuh.",
+          "reason": "Label tak terbaca mengharuskan surat yang memicu nomor."
+        },
+        {
+          "id": "o1",
+          "text": "Label terbaca dan segel tidak utuh.",
+          "reason": "K tidak bersurat sehingga label terbaca. Segel utuh akan memaksa penerimaan."
+        },
+        {
+          "id": "o5",
+          "text": "Label terbaca dan segel utuh.",
+          "reason": "Kedua kondisi itu menjamin penerimaan dan penomoran."
+        },
+        {
+          "id": "o3",
+          "text": "Segel tidak utuh dan surat tersedia.",
+          "reason": "Surat saja cukup untuk memastikan nomor."
+        },
+        {
+          "id": "o2",
+          "text": "Label tidak terbaca dan surat tidak tersedia.",
+          "reason": "Pasangan ini langsung melanggar aturan terakhir."
+        }
+      ],
+      "explanation": "Telusuri dari tidak adanya nomor. Kotak tidak diterima dan tidak punya surat. Label harus terbaca agar ketiadaan surat mungkin. Karena kotak tidak diterima, segelnya tidak utuh.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-tiu-04",
+      "subtest": "TIU",
+      "topic": "Silogisme",
+      "difficulty": "sukar",
+      "stem": "Semua panel seri G berada di barat. Panel barat yang tersambung kabel uji akan menyala. Tiap panel yang menyala tercatat, kecuali panel cadangan yang tidak pernah dicatat. Panel S dari seri G tersambung kabel uji tetapi tidak tercatat. Semua panel cadangan memiliki stiker. Apa yang pasti benar tentang S?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "S memiliki stiker tetapi tidak menyala.",
+          "reason": "Kondisi di barat dengan kabel sudah cukup untuk menyala."
+        },
+        {
+          "id": "o4",
+          "text": "S tidak memiliki stiker dan bukan panel cadangan.",
+          "reason": "Status biasa tidak dapat menjelaskan catatan kosong."
+        },
+        {
+          "id": "o5",
+          "text": "S adalah panel cadangan tetapi tidak memiliki stiker.",
+          "reason": "Premis terakhir mewajibkan stiker pada panel cadangan."
+        },
+        {
+          "id": "o3",
+          "text": "S menyala dan bukan panel cadangan.",
+          "reason": "Panel menyala biasa harus tercatat."
+        },
+        {
+          "id": "o2",
+          "text": "S menyala dan memiliki stiker.",
+          "reason": "Letak dan kabel menjamin nyala. Pengecualian pencatatan mengharuskan status cadangan."
+        }
+      ],
+      "explanation": "Seri G memastikan lokasi barat. Kabel membuat S menyala. Satu-satunya cara menyala tanpa tercatat adalah menjadi cadangan. Akibatnya stiker juga wajib ada.",
+      "correctId": "o2"
+    },
+    {
+      "id": "p01-tiu-05",
+      "subtest": "TIU",
+      "topic": "Penalaran induktif",
+      "difficulty": "sukar",
+      "stem": "Waktu tunggu rata-rata di loket cepat turun dari 6 ke 5 menit dan di loket reguler turun dari 16 ke 15 menit. Pada hari pertama 80 dari 100 pengunjung memakai loket cepat, pada hari kedua hanya 20 dari 100. Temuan mana paling sesuai dengan data?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "Rata-rata gabungan tetap karena jumlah pengunjung kedua hari sama.",
+          "reason": "Pembagian seratus pengunjung itu berubah."
+        },
+        {
+          "id": "o3",
+          "text": "Rata-rata gabungan meningkat meski kedua loket membaik.",
+          "reason": "Bobot beralih ke loket yang lebih lama sehingga rata-rata naik dari 8 ke 13."
+        },
+        {
+          "id": "o1",
+          "text": "Rata-rata gabungan turun satu menit seperti pada tiap loket.",
+          "reason": "Penurunan seragam tidak cukup saat komposisi pengunjung berubah."
+        },
+        {
+          "id": "o2",
+          "text": "Selisih rata-rata gabungan sama dengan selisih kedua loket hari kedua.",
+          "reason": "Selisih antarloket 10 menit, perubahan gabungan 5 menit."
+        },
+        {
+          "id": "o4",
+          "text": "Kenaikan waktu gabungan menunjukkan loket reguler melambat.",
+          "reason": "Waktu reguler justru turun menjadi 15 menit."
+        }
+      ],
+      "explanation": "Berikan bobot menurut jumlah orang. Hari pertama (80 × 6 + 20 × 16)/100 = 8 menit. Hari kedua (20 × 5 + 80 × 15)/100 = 13 menit. Jangan menyimpulkan penyebab perubahan pilihan pengunjung dari dua hari ini.",
+      "correctId": "o3"
+    },
+    {
+      "id": "p01-tiu-06",
+      "subtest": "TIU",
+      "topic": "Penalaran induktif",
+      "difficulty": "sedang",
+      "stem": "Dua kelas memakai panduan dengan urutan berbeda. Kelas A mendapat skor 68 tanpa panduan pada tes pertama dan 76 dengan panduan pada tes kedua. Kelas B mendapat 74 dengan panduan pada tes pertama dan 76 tanpa panduan pada tes kedua. Pola mana tampak pada kedua kelas?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "Skor tes kedua lebih tinggi meskipun urutan penggunaan panduan berbeda.",
+          "reason": "Kenaikan delapan dan dua sama-sama terjadi pada kesempatan kedua."
+        },
+        {
+          "id": "o3",
+          "text": "Kesenjangan nilai antarkelas bertahan setelah urutan panduan dibalik.",
+          "reason": "Kedua kelas berakhir dengan 76."
+        },
+        {
+          "id": "o2",
+          "text": "Panduan menambah skor dengan besaran serupa pada dua urutan.",
+          "reason": "Selisih menurut penggunaan panduan berbeda arah."
+        },
+        {
+          "id": "o1",
+          "text": "Skor dengan panduan lebih tinggi di masing-masing kelas.",
+          "reason": "B mencatat 74 dengan panduan dan 76 tanpa panduan."
+        },
+        {
+          "id": "o4",
+          "text": "Kenaikan skor terjadi terutama setelah panduan ditarik dari kelas.",
+          "reason": "Kenaikan yang lebih besar terjadi ketika panduan ditambahkan di A."
+        }
+      ],
+      "explanation": "Susun dua pasangan menurut waktu. Keduanya meningkat pada tes kedua. Bila disusun menurut penggunaan panduan, arah selisih berlawanan. Belum ada dasar memisahkan efek latihan dari perbedaan kelas.",
+      "correctId": "o5"
+    },
+    {
+      "id": "p01-tiu-07",
+      "subtest": "TIU",
+      "topic": "Penalaran induktif",
+      "difficulty": "sukar",
+      "stem": "Pada dua rak, map rusak per 100 map dicatat selama dua bulan. Bulan pertama rak timur berlapis pelindung mencatat 3, barat tanpa pelindung 9. Bulan kedua pelindung dipindah ke barat. Timur mencatat 8 dan barat 4. Kumpulan map tiap bulan baru tetapi sejenis. Hipotesis mana paling layak diuji ulang?",
+      "options": [
+        {
+          "id": "o4",
+          "text": "Rak timur cenderung melindungi map lebih baik pada tiap bulan.",
+          "reason": "Timur memiliki lebih banyak kerusakan pada bulan kedua."
+        },
+        {
+          "id": "o3",
+          "text": "Perbedaan risiko antarrak membesar setelah pelindung dipindah.",
+          "reason": "Selisih turun dari enam menjadi empat per seratus."
+        },
+        {
+          "id": "o2",
+          "text": "Risiko kerusakan turun secara umum pada bulan kedua.",
+          "reason": "Jumlah gabungan tetap 12 dari 200 map."
+        },
+        {
+          "id": "o1",
+          "text": "Lokasi dengan pelindung mencatat lebih sedikit map rusak.",
+          "reason": "Urutan kerusakan berbalik mengikuti perpindahan pelindung."
+        },
+        {
+          "id": "o5",
+          "text": "Pelindung mencegah enam kerusakan per seratus pada tiap rak.",
+          "reason": "Selisih antarbulan di tiap rak adalah lima dan sebabnya belum dipastikan."
+        }
+      ],
+      "explanation": "Bandingkan rak pada bulan yang sama, lalu lihat apakah pola bertahan saat lokasi ditukar. Rak berpelindung lebih rendah pada kedua perbandingan. Ulangan perlu mengendalikan kondisi lain sebelum menetapkan sebab.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-tiu-08",
+      "subtest": "TIU",
+      "topic": "Penalaran induktif",
+      "difficulty": "sedang",
+      "stem": "Kios mencatat penjualan pada hari hujan dan cerah. Ketika ada promosi, terjual 36 gelas pada hari hujan dan 30 saat cerah. Tanpa promosi, terjual 24 dan 20 gelas pada kondisi yang sama. Tiap angka merupakan rata-rata empat hari. Pernyataan mana paling didukung?",
+      "options": [
+        {
+          "id": "o2",
+          "text": "Selisih menurut cuaca mengecil ketika ada promosi.",
+          "reason": "Selisih meningkat dari empat menjadi enam gelas."
+        },
+        {
+          "id": "o4",
+          "text": "Persentase kenaikan saat promosi setara ketika hujan maupun cerah.",
+          "reason": "Tambahan 12 dari 24 dan 10 dari 20 sama-sama setengah."
+        },
+        {
+          "id": "o5",
+          "text": "Pengaruh cuaca menghilang pada hari tanpa promosi.",
+          "reason": "Masih ada selisih antara 24 dan 20 gelas."
+        },
+        {
+          "id": "o3",
+          "text": "Kenaikan relatif saat promosi lebih besar pada hari hujan.",
+          "reason": "Tambahan lebih besar berasal dari dasar yang juga lebih besar."
+        },
+        {
+          "id": "o1",
+          "text": "Tambahan gelas saat promosi sama pada dua kondisi cuaca.",
+          "reason": "Perubahan absolut berbeda dua gelas."
+        }
+      ],
+      "explanation": "Ukur kenaikan terhadap nilai awal masing-masing. Kedua rasio 50%. Angka ini menggambarkan pengamatan kios, tanpa memastikan besarnya dampak promosi pada hari lain.",
+      "correctId": "o4"
+    },
+    {
+      "id": "p01-tiu-09",
+      "subtest": "TIU",
+      "topic": "Analitis",
+      "difficulty": "sukar",
+      "stem": "Enam presentasi A sampai F mengisi giliran 1–6 satu kali masing-masing. B tepat setelah D. A sebelum D dan sebelum E. E sebelum F. Antara C dan E ada tepat satu presentasi. C bukan yang pertama. Siapa saja yang mungkin mengisi giliran kelima?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "C atau D",
+          "reason": "C kelima meminta E ketiga sehingga pasangan DB tidak muat bersama A sebelum keduanya."
+        },
+        {
+          "id": "o2",
+          "text": "B atau C",
+          "reason": "Keduanya tidak muncul pada posisi kelima dalam dua susunan yang memenuhi syarat."
+        },
+        {
+          "id": "o4",
+          "text": "B atau F",
+          "reason": "Agar B kelima, D keempat. Sisa tempat tidak dapat memenuhi jarak C dan E sekaligus E sebelum F."
+        },
+        {
+          "id": "o1",
+          "text": "F atau D",
+          "reason": "Susunan ADBEFC dan AEFCDB menempatkan F atau D di urutan lima."
+        },
+        {
+          "id": "o5",
+          "text": "E atau F",
+          "reason": "E kelima meminta C ketiga dan F terakhir, memisahkan tempat tersisa untuk DB setelah A."
+        }
+      ],
+      "explanation": "C tidak dapat mendahului E dengan jarak dua karena A harus mendahului E dan D, serta F harus sesudah E. Jika C kedua dan E keempat, DB tak muat. Jika C ketiga dan E kelima, F harus keenam dan DB juga tak muat. Jadi C dua tempat setelah E. E kedua memberi AEFCDB dan E keempat memberi ADBEFC. E ketiga menyisakan tempat terpisah untuk DB.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-tiu-10",
+      "subtest": "TIU",
+      "topic": "Analitis",
+      "difficulty": "sukar",
+      "stem": "Ari, Bela, Ceri, Deni datang pada jam 1–4 yang berbeda. Masing-masing membaca satu jenis berbeda di antara novel, puisi, esai dan sejarah. Sejarah dibaca terakhir. Bela datang tepat satu jam setelah pembaca puisi. Ari mendahului Ceri dan tidak membaca puisi atau sejarah. Deni tidak datang pertama. Novel dibaca sebelum esai. Jika Ceri datang ketiga, pernyataan mana yang pasti benar?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "Deni membaca esai pada jam kedua.",
+          "reason": "Bela harus keempat sesudah Ceri membaca puisi. Deni mengisi tempat tersisa."
+        },
+        {
+          "id": "o5",
+          "text": "Deni membaca puisi pada jam kedua.",
+          "reason": "Bela harus ketiga setelah Deni, bertabrakan dengan giliran Ceri."
+        },
+        {
+          "id": "o2",
+          "text": "Ceri membaca novel pada jam ketiga.",
+          "reason": "Esai harus setelah novel, padahal jam terakhir diisi sejarah."
+        },
+        {
+          "id": "o1",
+          "text": "Bela membaca esai pada jam kedua.",
+          "reason": "Bela kedua memerlukan pembaca puisi pertama, padahal orang pertama adalah Ari."
+        },
+        {
+          "id": "o4",
+          "text": "Deni membaca sejarah pada jam keempat.",
+          "reason": "Jika Deni terakhir, Bela kedua dan Ari harus membaca puisi padahal dilarang."
+        }
+      ],
+      "explanation": "Ceri sudah ketiga. Ari datang pertama karena Bela mengikuti pembaca puisi dan Deni tidak pertama. Ari membaca novel sebab esai didahului novel. Bela tidak mungkin kedua sesudah novel, jadi ia terakhir. Ceri membaca puisi tepat sebelumnya dan Deni membaca esai pada giliran kedua.",
+      "correctId": "o3"
+    },
+    {
+      "id": "p01-tiu-11",
+      "subtest": "TIU",
+      "topic": "Analitis",
+      "difficulty": "sukar",
+      "stem": "Pilih empat perangkat berbeda dari K, L, M, N, P, R, S. K dan S harus dipilih bersama atau sama-sama ditinggalkan. R dan N tidak dapat bersama. Jika M dipilih, tepat satu dari L dan P ikut. P memerlukan R. Berapa banyak himpunan yang memenuhi seluruh syarat?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "7",
+          "reason": "Jumlah ini masih memasukkan pasangan dengan N bersama R atau P dan pasangan MP yang kekurangan R."
+        },
+        {
+          "id": "o5",
+          "text": "2",
+          "reason": "Selain dua pilihan bersama R, pasangan LM dan LN juga dapat melengkapi KS."
+        },
+        {
+          "id": "o2",
+          "text": "4",
+          "reason": "Himpunan yang mungkin adalah KLMS, KLNS, KLRS dan KPRS."
+        },
+        {
+          "id": "o4",
+          "text": "5",
+          "reason": "M dan P tidak bisa mengisi dua tempat di samping KS karena P masih memerlukan R."
+        },
+        {
+          "id": "o1",
+          "text": "3",
+          "reason": "Pasangan PR juga dapat menemani KS tanpa M."
+        }
+      ],
+      "explanation": "Tanpa KS harus dipilih empat dari LMNPR. Memilih R memaksa N keluar sehingga tersisa LMPR yang melanggar syarat M. Tanpa R, P juga keluar. Jadi KS wajib. Dari lima sisanya, pasangan yang sah adalah LM, LN, LR, PR.",
+      "correctId": "o2"
+    },
+    {
+      "id": "p01-tiu-12",
+      "subtest": "TIU",
+      "topic": "Berhitung",
+      "difficulty": "sedang",
+      "stem": "Nilai x memenuhi (3/4 − 2/5) ÷ (x + 1/10) = 7/12. Berapa nilai (2x + 1) ÷ (3/5)?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "6/5",
+          "reason": "Hasil ini mengalikan 2 dengan 3/5."
+        },
+        {
+          "id": "o5",
+          "text": "8/3",
+          "reason": "Angka ini memerlukan pembilang 8/5, padahal substitusi x = 1/2 memberi 2."
+        },
+        {
+          "id": "o4",
+          "text": "10/3",
+          "reason": "Pembilang 2 dibagi 3/5 menghasilkan 10/3."
+        },
+        {
+          "id": "o2",
+          "text": "5/3",
+          "reason": "Nilai ini hanya memakai 2x tanpa menambah satu."
+        },
+        {
+          "id": "o3",
+          "text": "11/3",
+          "reason": "Nilai ini masih memakai x + 1/10 sebagai x."
+        }
+      ],
+      "explanation": "Selisih pertama 7/20. Penyebutnya harus (7/20) ÷ (7/12) = 3/5. Jadi x = 1/2. Hasil akhir (1 + 1) × 5/3 = 10/3.",
+      "correctId": "o4"
+    },
+    {
+      "id": "p01-tiu-13",
+      "subtest": "TIU",
+      "topic": "Berhitung",
+      "difficulty": "sedang",
+      "stem": "Suatu bilangan ditambah 12,5% dari nilainya. Hasil itu dikurangi 20% dari hasil penambahan, kemudian ditambah 18 sehingga menjadi 234. Berapa selisih positif antara hasil penambahan pertama dan bilangan awal?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "25",
+          "reason": "Jika penambahan pertama 25 maka bilangan awal 200. Hasil akhirnya hanya 198."
+        },
+        {
+          "id": "o1",
+          "text": "27",
+          "reason": "Ini seperdelapan dari 216, padahal 216 sudah melalui dua perubahan."
+        },
+        {
+          "id": "o3",
+          "text": "30",
+          "reason": "Bilangan awal 240 dan penambahan pertama seperdelapannya."
+        },
+        {
+          "id": "o4",
+          "text": "32",
+          "reason": "Ini seperdelapan dari 256 yang tidak menghasilkan 234 saat diuji balik."
+        },
+        {
+          "id": "o2",
+          "text": "24",
+          "reason": "Ini hanya 10% dari bilangan awal, yaitu penurunan bersih sebelum ditambah 18."
+        }
+      ],
+      "explanation": "Balik urutan operasi. Setelah pengurangan tersisa 234 − 18 = 216. Sebelum pengurangan nilainya 216/0,8 = 270. Nilai awal 270/1,125 = 240. Selisih 270 − 240 = 30.",
+      "correctId": "o3"
+    },
+    {
+      "id": "p01-tiu-14",
+      "subtest": "TIU",
+      "topic": "Berhitung",
+      "difficulty": "sukar",
+      "stem": "Jika a = (2,75² − 1,25²) ÷ 0,375 dan b = 3/8 × (a + 8), berapa nilai (a + b)² − 4ab?",
+      "options": [
+        {
+          "id": "o2",
+          "text": "337",
+          "reason": "Ini jumlah kedua kuadrat, belum dikurangi dua kali hasil kali a dan b."
+        },
+        {
+          "id": "o1",
+          "text": "625",
+          "reason": "Hasil ini baru kuadrat jumlah a dan b, sebelum dikurangi 4ab."
+        },
+        {
+          "id": "o3",
+          "text": "7",
+          "reason": "Ini selisih a dan b yang belum dikuadratkan."
+        },
+        {
+          "id": "o4",
+          "text": "81",
+          "reason": "Hasil ini baru kuadrat b tanpa memperhitungkan a."
+        },
+        {
+          "id": "o5",
+          "text": "49",
+          "reason": "Bentuk ini sama dengan (a − b)² sehingga hasilnya 7²."
+        }
+      ],
+      "explanation": "Selisih kuadrat = (2,75 − 1,25)(2,75 + 1,25) = 6. Maka a = 16 dan b = 9. Gunakan (a + b)² − 4ab = a² − 2ab + b² = (a − b)². Hasilnya (16 − 9)² = 49.",
+      "correctId": "o5"
+    },
+    {
+      "id": "p01-tiu-15",
+      "subtest": "TIU",
+      "topic": "Deret angka",
+      "difficulty": "sukar",
+      "stem": "Bilangan berapakah yang menggantikan tanda tanya pada deret 11, 14, 20, 25, 35, 42, 56, ?, 83, 94, 116?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "69",
+          "reason": "Menyisakan selisih 14 ke 83 padahal 14 telah mengikuti 7."
+        },
+        {
+          "id": "o5",
+          "text": "65",
+          "reason": "Tambahkan 9 ke 56, lalu 18 untuk mencapai 83."
+        },
+        {
+          "id": "o4",
+          "text": "63",
+          "reason": "Kenaikan 7 sudah dipakai pada 35 menuju 42."
+        },
+        {
+          "id": "o3",
+          "text": "67",
+          "reason": "Kenaikan 11 baru berlaku setelah 83."
+        },
+        {
+          "id": "o2",
+          "text": "70",
+          "reason": "Mengulang selisih terakhir 14 memutus pola pasangan."
+        }
+      ],
+      "explanation": "Selisih berurutan diawali 3, 6, 5, 10, 7, 14. Dalam tiap pasangan selisih kedua dua kali yang pertama. Awal pasangan naik dua. Pasangan 9 dan 18 memberi 65 lalu 83, cocok dengan penutup 11 dan 22.",
+      "correctId": "o5"
+    },
+    {
+      "id": "p01-tiu-16",
+      "subtest": "TIU",
+      "topic": "Deret angka",
+      "difficulty": "sukar",
+      "stem": "Perhatikan urutan 4, 13, 10, 31, 27, 82, 77, 232, 226, …. Berapa suku ke-11?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "672",
+          "reason": "Suku kesepuluh adalah 679 dan sesudah itu berkurang tujuh."
+        },
+        {
+          "id": "o4",
+          "text": "679",
+          "reason": "Ini baru suku kesepuluh, masih ada satu langkah lagi."
+        },
+        {
+          "id": "o2",
+          "text": "670",
+          "reason": "Hasil ini mengurangi sembilan dari suku kesepuluh, padahal penurunan terakhir baru enam."
+        },
+        {
+          "id": "o5",
+          "text": "671",
+          "reason": "Mengabaikan tambahan satu setelah perkalian menghasilkan 678 lalu 671."
+        },
+        {
+          "id": "o3",
+          "text": "673",
+          "reason": "Penurunan enam dari 232 ke 226 diulang padahal berikutnya bertambah satu."
+        }
+      ],
+      "explanation": "Dari 4 ke 13, 10 ke 31, dan 27 ke 82 berlaku kali tiga tambah satu. Sebaliknya penurunan berturut-turut 3, 4, 5 dan 6. Suku ke-10 ialah 226 × 3 + 1 = 679. Berikutnya 679 − 7 = 672.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-tiu-17",
+      "subtest": "TIU",
+      "topic": "Deret angka",
+      "difficulty": "sukar",
+      "stem": "Lengkapi urutan 5, 44, 8, 42, 14, 38, 23, 32, …, …. Berapa jumlah dua bilangan yang hilang?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "59",
+          "reason": "Dua suku berikutnya 35 dan 24."
+        },
+        {
+          "id": "o1",
+          "text": "61",
+          "reason": "Penurunan 6 sudah terjadi dari 38 ke 32."
+        },
+        {
+          "id": "o3",
+          "text": "65",
+          "reason": "Untuk mencapai 65 bersama 35, posisi genap harus menjadi 30 sehingga justru mengulang penurunan pertama."
+        },
+        {
+          "id": "o2",
+          "text": "62",
+          "reason": "Kenaikan 15 seharusnya baru dipakai setelah kenaikan 12."
+        },
+        {
+          "id": "o4",
+          "text": "63",
+          "reason": "Menambah 12 pada 23 dan hanya mengurangi 4 dari 32 mengulang penurunan kedua."
+        }
+      ],
+      "explanation": "Baca posisi ganjil 5, 8, 14, 23. Kenaikannya 3, 6, 9 lalu 12. Posisi genap 44, 42, 38, 32 turun 2, 4, 6 lalu 8. Hasilnya 35 + 24 = 59.",
+      "correctId": "o5"
+    },
+    {
+      "id": "p01-tiu-18",
+      "subtest": "TIU",
+      "topic": "Deret angka",
+      "difficulty": "sukar",
+      "stem": "Pada urutan 4, 9, 15, 26, 43, 71, …, 189, 307, bilangan mana yang tepat mengisi bagian kosong?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "118",
+          "reason": "Pengurangan 189 − 71 belum memperhitungkan tambahan dua."
+        },
+        {
+          "id": "o5",
+          "text": "115",
+          "reason": "Tambahan satu tidak cocok dengan peralihan 9 dan 15 menjadi 26."
+        },
+        {
+          "id": "o3",
+          "text": "113",
+          "reason": "Setelah memperoleh 113, langkah berikutnya memberi 186, bukan 189."
+        },
+        {
+          "id": "o4",
+          "text": "114",
+          "reason": "Dua suku sebelumnya dijumlahkan tanpa koreksi tetap."
+        },
+        {
+          "id": "o2",
+          "text": "116",
+          "reason": "43 + 71 + 2 = 116 dan 71 + 116 + 2 = 189."
+        }
+      ],
+      "explanation": "Kurangi 15 dengan jumlah 4 dan 9. Sisanya 2. Coba juga 26 − 15 − 9 dan 43 − 26 − 15. Keduanya 2. Maka isian 43 + 71 + 2 = 116. Cek penutup 116 + 189 + 2 = 307.",
+      "correctId": "o2"
+    },
+    {
+      "id": "p01-tiu-19",
+      "subtest": "TIU",
+      "topic": "Perbandingan kuantitatif",
+      "difficulty": "sedang",
+      "stem": "Empat wadah masing-masing berisi 375 g. Sebanyak 8% isi setiap wadah dipindah ke tempat lain, lalu 15 g ditambahkan ke tiap wadah. P adalah massa akhir gabungan keempat wadah dalam gram. Q adalah 1,45 kg dalam gram. Berapa P − Q?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "−55",
+          "reason": "Baru satu tambahan 15 g yang dihitung."
+        },
+        {
+          "id": "o2",
+          "text": "10",
+          "reason": "Arah pengurangan berbalik sehingga tandanya positif."
+        },
+        {
+          "id": "o1",
+          "text": "−70",
+          "reason": "Ini selisih sebelum memasukkan penambahan pada empat wadah."
+        },
+        {
+          "id": "o5",
+          "text": "−10",
+          "reason": "Massa akhir 1.440 g lebih kecil 10 g dari Q."
+        },
+        {
+          "id": "o4",
+          "text": "50",
+          "reason": "Ini selisih antara massa awal dan Q sebelum pemindahan serta penambahan."
+        }
+      ],
+      "explanation": "Massa awal 4 × 375 = 1.500 g. Sesudah pemindahan tersisa 0,92 × 1.500 = 1.380 g. Tambahkan 60 g menjadi 1.440 g. Q = 1.450 g, sehingga P − Q = −10.",
+      "correctId": "o5"
+    },
+    {
+      "id": "p01-tiu-20",
+      "subtest": "TIU",
+      "topic": "Perbandingan kuantitatif",
+      "difficulty": "sukar",
+      "stem": "Tangki P berkapasitas 36 L berisi 30 L. Tangki Q berkapasitas 48 L berisi 33 L. Air dipindahkan dari P ke Q dalam kelipatan 0,5 L tanpa kehilangan. Berapa liter paling sedikit yang harus dipindah agar persentase isi Q lebih tinggi daripada P?",
+      "options": [
+        {
+          "id": "o2",
+          "text": "2,0 L",
+          "reason": "Dengan isi 28 L dan 35 L, bagian terisi di P masih lebih besar."
+        },
+        {
+          "id": "o3",
+          "text": "3,0 L",
+          "reason": "Kedua tangki tepat 75% dan belum memenuhi syarat lebih tinggi."
+        },
+        {
+          "id": "o1",
+          "text": "1,5 L",
+          "reason": "Menyamakan kenaikan volume dengan perubahan persentase mengabaikan kapasitas berbeda."
+        },
+        {
+          "id": "o5",
+          "text": "3,5 L",
+          "reason": "Pada 3 L persentase sama sehingga perlu setengah liter lagi."
+        },
+        {
+          "id": "o4",
+          "text": "2,5 L",
+          "reason": "P masih berisi 27,5/36 dan Q 35,5/48 sehingga P lebih penuh secara relatif."
+        }
+      ],
+      "explanation": "Misalkan x liter dipindah. Bandingkan (33 + x)/48 dengan (30 − x)/36. Kalikan dengan 144 untuk mendapat 99 + 3x > 120 − 4x. Jadi 7x > 21 dan x > 3. Kelipatan setengah liter terkecil di atasnya 3,5 L.",
+      "correctId": "o5"
+    },
+    {
+      "id": "p01-tiu-21",
+      "subtest": "TIU",
+      "topic": "Perbandingan kuantitatif",
+      "difficulty": "sukar",
+      "stem": "Untuk bilangan bulat x dari 1 sampai 12, P = (x − 3)(x − 9) dan Q = 4 − x. Ada berapa nilai x yang membuat P lebih kecil daripada Q?",
+      "options": [
+        {
+          "id": "o4",
+          "text": "8",
+          "reason": "Nilai 2 dan 9 tidak memberikan P lebih kecil daripada Q."
+        },
+        {
+          "id": "o3",
+          "text": "6",
+          "reason": "Seluruh bilangan bulat dari 3 hingga 8 memberi selisih P − Q negatif."
+        },
+        {
+          "id": "o1",
+          "text": "5",
+          "reason": "Mengabaikan salah satu ujung akan mengurangi hitungan satu."
+        },
+        {
+          "id": "o2",
+          "text": "4",
+          "reason": "Rentang ini terlalu sempit jika nilai batas yang sah ikut diuji."
+        },
+        {
+          "id": "o5",
+          "text": "7",
+          "reason": "Memasukkan 9 tidak tepat karena P = 0 sedangkan Q = −5."
+        }
+      ],
+      "explanation": "P − Q = x² − 11x + 23. Bentuk itu bernilai negatif dari x = 3 hingga 8. Nilainya pada 2 dan 9 positif, dan makin besar ketika menjauh dari titik tengah 5,5. Jadi ada enam nilai.",
+      "correctId": "o3"
+    },
+    {
+      "id": "p01-tiu-22",
+      "subtest": "TIU",
+      "topic": "Soal cerita",
+      "difficulty": "sukar",
+      "stem": "Sebanyak 143 map harus dibawa dalam paling banyak 11 kotak. Kotak biasa memuat paling banyak 12 map, kotak besar 18 map. Tiap kotak besar wajib menyisakan dua ruang untuk penyekat. Jika semua kotak tersedia, berapa kotak besar paling sedikit yang diperlukan?",
+      "options": [
+        {
+          "id": "o2",
+          "text": "4 kotak",
+          "reason": "Kapasitas 148 mencukupi, tetapi satu kotak besar masih bisa diganti biasa."
+        },
+        {
+          "id": "o5",
+          "text": "7 kotak",
+          "reason": "Tujuh kotak besar dan empat biasa memberi 160 tempat, jauh di atas 143."
+        },
+        {
+          "id": "o4",
+          "text": "6 kotak",
+          "reason": "Kapasitas efektif menjadi 156, cukup untuk mengurangi kotak besar hingga tiga."
+        },
+        {
+          "id": "o3",
+          "text": "5 kotak",
+          "reason": "Tambahan 20 tempat melebihi kekurangan 11 tempat."
+        },
+        {
+          "id": "o1",
+          "text": "3 kotak",
+          "reason": "Tiga kotak besar dan delapan kotak biasa menampung 144 map."
+        }
+      ],
+      "explanation": "Gunakan seluruh 11 kotak agar kebutuhan kotak besar minimum. Sebelas kotak biasa memuat 132 map. Satu kotak besar efektif memuat 16 sehingga menambah 4 tempat. Kekurangan 11 memerlukan pembulatan 11/4 ke atas, menjadi 3.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-tiu-23",
+      "subtest": "TIU",
+      "topic": "Soal cerita",
+      "difficulty": "sedang",
+      "stem": "Pesepeda menempuh 12 km pertama dengan laju 18 km/jam. Setelah berhenti 10 menit, ia menyelesaikan sisa 8 km tepat saat kecepatan rata-rata seluruh perjalanan termasuk berhenti mencapai 15 km/jam. Berapa laju rata-rata untuk 8 km terakhir?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "20 km/jam",
+          "reason": "Sisa perjalanan hanya akan memerlukan 24 menit."
+        },
+        {
+          "id": "o1",
+          "text": "16 km/jam",
+          "reason": "Sisa waktu bergerak 30 menit untuk delapan kilometer."
+        },
+        {
+          "id": "o2",
+          "text": "24 km/jam",
+          "reason": "Ini akan menyisakan sepuluh menit dari total waktu perjalanan yang ditentukan."
+        },
+        {
+          "id": "o4",
+          "text": "15 km/jam",
+          "reason": "Rata-rata keseluruhan tidak sama dengan laju bagian akhir."
+        },
+        {
+          "id": "o3",
+          "text": "18 km/jam",
+          "reason": "Laju itu hanya memerlukan 26 menit 40 detik untuk sisa rute."
+        }
+      ],
+      "explanation": "Jarak total 20 km memerlukan 20/15 jam atau 80 menit. Bagian awal memakai 12/18 jam atau 40 menit. Setelah waktu berhenti, tersisa 30 menit. Maka 8/0,5 = 16 km/jam.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-tiu-24",
+      "subtest": "TIU",
+      "topic": "Soal cerita",
+      "difficulty": "sukar",
+      "stem": "Dari 60 liter campuran homogen berkadar sari 40%, dikeluarkan 15 liter dan diganti air dengan volume sama. Setelah merata, 20 liter dikeluarkan dan diganti 20 liter minuman berkadar sari 15%. Volume dapat dijumlahkan. Berapa kadar sari akhir?",
+      "options": [
+        {
+          "id": "o4",
+          "text": "25%",
+          "reason": "Tersisa 12 liter sari sebelum tambahan tiga liter."
+        },
+        {
+          "id": "o1",
+          "text": "15%",
+          "reason": "Ini kadar cairan pengganti, sedangkan campuran lama masih tersisa."
+        },
+        {
+          "id": "o3",
+          "text": "24%",
+          "reason": "Angka ini memakai pengurangan relatif 40% langsung pada kadar awal sehingga mengabaikan dua tahap penggantian."
+        },
+        {
+          "id": "o2",
+          "text": "20%",
+          "reason": "Hanya memperhitungkan sari yang bertahan sebelum tambahan terakhir."
+        },
+        {
+          "id": "o5",
+          "text": "22%",
+          "reason": "Nilai ini setara 13,2 liter sari, kurang dari jumlah setelah tambahan tiga liter."
+        }
+      ],
+      "explanation": "Sari awal 24 liter. Setelah pengambilan pertama tersisa 24 × 45/60 = 18 liter. Pengambilan kedua menyisakan 18 × 40/60 = 12 liter. Tambahan 3 liter memberi 15/60 = 25%.",
+      "correctId": "o4"
+    },
+    {
+      "id": "p01-tiu-25",
+      "subtest": "TIU",
+      "topic": "Soal cerita",
+      "difficulty": "sukar",
+      "stem": "Koperasi menjual 32 kupon jenis K dan L seharga Rp12.000 dan Rp8.000 per kupon. Tiga kupon K dikembalikan dengan pengembalian uang penuh. Dua kupon L kemudian ditukar menjadi K dengan membayar selisih. Jika kas bersih akhirnya Rp288.000, berapa kupon K yang terjual sebelum kedua perubahan?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "8 kupon",
+          "reason": "Rp288.000 dianggap sebagai penerimaan awal tanpa mengoreksi arus kas."
+        },
+        {
+          "id": "o2",
+          "text": "12 kupon",
+          "reason": "Dua belas K memberi kas awal Rp304.000 dan kas akhir Rp276.000."
+        },
+        {
+          "id": "o4",
+          "text": "15 kupon",
+          "reason": "Penerimaan awal Rp316.000 memberi 15 kupon K."
+        },
+        {
+          "id": "o5",
+          "text": "14 kupon",
+          "reason": "Ini jumlah K yang masih beredar setelah seluruh perubahan."
+        },
+        {
+          "id": "o1",
+          "text": "17 kupon",
+          "reason": "Menambahkan lagi dua kupon hasil penukaran mengubah yang ditanyakan."
+        }
+      ],
+      "explanation": "Kas berkurang Rp36.000 lalu bertambah Rp8.000. Sebelum perubahan jumlahnya Rp316.000. Bila semua L, nilainya Rp256.000. Selisih Rp60.000 dibagi tambahan Rp4.000 per K menghasilkan 15 kupon.",
+      "correctId": "o4"
+    },
+    {
+      "id": "p01-tiu-26",
+      "subtest": "TIU",
+      "topic": "Serial",
+      "difficulty": "sedang",
+      "stem": "Panel mana yang mengisi tempat kosong jika urutan dibaca dari kiri ke kanan lalu ke baris berikutnya?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "Hitam 4, putih 8",
+          "reason": "Dari 7 maju lima terlalu awal dan tidak cocok dengan panel akhir.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-26/o3.svg",
+            "alt": "Hitam 4, putih 8"
+          }
+        },
+        {
+          "id": "o4",
+          "text": "Hitam 2, putih 8",
+          "reason": "Dari 7 hanya maju tiga sehingga jarak sebelumnya diulang.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-26/o4.svg",
+            "alt": "Hitam 2, putih 8"
+          }
+        },
+        {
+          "id": "o2",
+          "text": "Hitam 3, putih 2",
+          "reason": "Posisi putih bergerak maju sesudah mencapai 1.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-26/o2.svg",
+            "alt": "Hitam 3, putih 2"
+          }
+        },
+        {
+          "id": "o1",
+          "text": "Hitam 2, putih 7",
+          "reason": "Hitam mengulang jarak tiga dan putih melewati 8.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-26/o1.svg",
+            "alt": "Hitam 2, putih 7"
+          }
+        },
+        {
+          "id": "o5",
+          "text": "Hitam 3, putih 8",
+          "reason": "Dari 7 maju empat ke 3, sedangkan dari 1 mundur ke 8.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-26/o5.svg",
+            "alt": "Hitam 3, putih 8"
+          }
+        }
+      ],
+      "explanation": "Hitam maju 1, 2, 3, 4 lalu 5 tempat, dengan posisi 1 sesudah 8. Maka 7 menuju 3 lalu 8. Putih mundur satu setiap kali, dari 1 menuju 8 lalu 7. Kedua lintasan cocok dengan panel terakhir.",
+      "correctId": "o5",
+      "asset": {
+        "src": "assets/figural/p01-v1.1.0/p01-tiu-26/soal.svg",
+        "alt": "Delapan tempat bernomor dari 1 di atas hingga 8 di kiri atas searah jarum jam. Ada dua bulatan besar. Baris 1. Hitam 1, putih 4; Hitam 2, putih 3; Hitam 4, putih 2. Baris 2. Hitam 7, putih 1; kosong; Hitam 8, putih 7."
+      }
+    },
+    {
+      "id": "p01-tiu-27",
+      "subtest": "TIU",
+      "topic": "Serial",
+      "difficulty": "sukar",
+      "stem": "Baca urutan panel per baris dari kiri. Pilih panel keempat yang hilang.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Penunjuk 4, petak 1010",
+          "reason": "Dua perubahan sekaligus menghasilkan isi panel kelima.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-27/o1.svg",
+            "alt": "Penunjuk 4, petak 1010"
+          }
+        },
+        {
+          "id": "o5",
+          "text": "Penunjuk 4, petak 1000",
+          "reason": "Petak keempat diubah sebelum penunjuk lama bekerja.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-27/o5.svg",
+            "alt": "Penunjuk 4, petak 1000"
+          }
+        },
+        {
+          "id": "o3",
+          "text": "Penunjuk 4, petak 1011",
+          "reason": "Petak ketiga berubah dahulu, lalu penunjuk berada di atas petak keempat.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-27/o3.svg",
+            "alt": "Penunjuk 4, petak 1011"
+          }
+        },
+        {
+          "id": "o2",
+          "text": "Penunjuk 3, petak 1000",
+          "reason": "Petak yang diubah dan tempat penunjuk berikutnya terbalik.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-27/o2.svg",
+            "alt": "Penunjuk 3, petak 1000"
+          }
+        },
+        {
+          "id": "o4",
+          "text": "Penunjuk 3, petak 1011",
+          "reason": "Petak ketiga tepat berubah tetapi penunjuk belum maju.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-27/o4.svg",
+            "alt": "Penunjuk 3, petak 1011"
+          }
+        }
+      ],
+      "explanation": "Bandingkan 0101 ke 1101 lalu 1001. Petak di bawah penunjuk lama bertukar warna, sesudah itu penunjuk maju satu dengan kembali ke kiri setelah ujung. Dari 1001 ubah petak ketiga menjadi 1011. Langkah berikut memberi 1010 seperti contoh.",
+      "correctId": "o3",
+      "asset": {
+        "src": "assets/figural/p01-v1.1.0/p01-tiu-27/soal.svg",
+        "alt": "Penunjuk dihitung dari kiri. Angka 1 menunjukkan hitam dan 0 putih. Baris 1. Penunjuk 1, petak 0101; Penunjuk 2, petak 1101; Penunjuk 3, petak 1001. Baris 2. kosong; Penunjuk 1, petak 1010; Penunjuk 2, petak 0010."
+      }
+    },
+    {
+      "id": "p01-tiu-28",
+      "subtest": "TIU",
+      "topic": "Serial",
+      "difficulty": "sukar",
+      "stem": "Manakah lanjutan rangkaian panah jika dibaca dari kiri atas hingga kanan bawah per baris?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "Kiri ke kanan, kanan ke bawah",
+          "reason": "Kiri berbelok ke arah yang berlawanan dari dua putaran pendek sebelumnya.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-28/o5.svg",
+            "alt": "Kiri ke kanan, kanan ke bawah"
+          }
+        },
+        {
+          "id": "o1",
+          "text": "Kiri ke atas, kanan ke bawah",
+          "reason": "Kiri melangkah dua kali berturut-turut dengan jarak setengah putaran.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-28/o1.svg",
+            "alt": "Kiri ke atas, kanan ke bawah"
+          }
+        },
+        {
+          "id": "o3",
+          "text": "Kiri ke kiri, kanan ke bawah",
+          "reason": "Kiri bergerak satu langkah dari bawah dan kanan mengambil arah bawah.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-28/o3.svg",
+            "alt": "Kiri ke kiri, kanan ke bawah"
+          }
+        },
+        {
+          "id": "o2",
+          "text": "Kiri ke atas, kanan ke kiri",
+          "reason": "Pasangan ini mengulang panel keempat dan mengabaikan arah bawah panel terakhir.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-28/o2.svg",
+            "alt": "Kiri ke atas, kanan ke kiri"
+          }
+        },
+        {
+          "id": "o4",
+          "text": "Kiri ke kiri, kanan ke atas",
+          "reason": "Arah kanan tertahan di atas meski kiri sebelumnya sudah ke bawah.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-28/o4.svg",
+            "alt": "Kiri ke kiri, kanan ke atas"
+          }
+        }
+      ],
+      "explanation": "Panah kiri berputar searah jarum jam bergantian 90 dan 180 derajat. Dari bawah giliran 90 derajat sehingga mengarah ke kiri. Panah kanan selalu menyalin arah kiri panel sebelumnya, jadi mengarah ke bawah.",
+      "correctId": "o3",
+      "asset": {
+        "src": "assets/figural/p01-v1.1.0/p01-tiu-28/soal.svg",
+        "alt": "Setiap panel memuat dua panah. Baris 1. Kiri ke atas, kanan ke kiri; Kiri ke kanan, kanan ke atas; Kiri ke kiri, kanan ke kanan. Baris 2. Kiri ke atas, kanan ke kiri; Kiri ke bawah, kanan ke atas; kosong."
+      }
+    },
+    {
+      "id": "p01-tiu-29",
+      "subtest": "TIU",
+      "topic": "Analogi gambar",
+      "difficulty": "sukar",
+      "stem": "Gunakan kedua pasangan kisi lengkap untuk menentukan pasangan kisi kiri bawah.",
+      "options": [
+        {
+          "id": "o5",
+          "text": "100/011/010",
+          "reason": "Urutan kolom dimulai dari kanan sehingga baris pertama dan ketiga tertukar.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-29/o5.svg",
+            "alt": "100/011/010"
+          }
+        },
+        {
+          "id": "o3",
+          "text": "010/110/001",
+          "reason": "Isi tiap kolom dibaca dari bawah, padahal kedua contoh dimulai dari atas.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-29/o3.svg",
+            "alt": "010/110/001"
+          }
+        },
+        {
+          "id": "o1",
+          "text": "101/100/011",
+          "reason": "Susunan kolom sudah dipindah ke baris tetapi warnanya dipertahankan.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-29/o1.svg",
+            "alt": "101/100/011"
+          }
+        },
+        {
+          "id": "o2",
+          "text": "010/011/100",
+          "reason": "Kolom asal 101, 100 dan 011 dibaca menjadi baris dengan isian dibalik.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-29/o2.svg",
+            "alt": "010/011/100"
+          }
+        },
+        {
+          "id": "o4",
+          "text": "001/110/010",
+          "reason": "Warna dibalik tanpa mengubah letak di luar diagonal.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-29/o4.svg",
+            "alt": "001/110/010"
+          }
+        }
+      ],
+      "explanation": "Baca kolom kiri, tengah, kanan dari atas. Jadikan masing-masing satu baris dan tukar hitam dengan putih. Pada contoh pertama 110, 011, 000 menjadi 001, 100, 111. Contoh kedua 001, 010, 110 menjadi 110, 101, 001. Terapkan pada 101, 100, 011.",
+      "correctId": "o2",
+      "asset": {
+        "src": "assets/figural/p01-v1.1.0/p01-tiu-29/soal.svg",
+        "alt": "Kisi dibaca per baris. Angka 1 hitam, 0 putih, garis miring memisahkan baris. Baris 1. 100/110/010; 001/100/111. Baris 2. 001/011/100; 110/101/001. Baris 3. 110/001/101; kosong."
+      }
+    },
+    {
+      "id": "p01-tiu-30",
+      "subtest": "TIU",
+      "topic": "Analogi gambar",
+      "difficulty": "sedang",
+      "stem": "Manakah deretan bulatan yang sesuai untuk baris ketiga?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "Bulatan 1001",
+          "reason": "Pasangan ketiga berbeda sedangkan dua kotak terakhir sama.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-30/o5.svg",
+            "alt": "Bulatan 1001"
+          }
+        },
+        {
+          "id": "o4",
+          "text": "Bulatan 0011",
+          "reason": "Ini menyalin empat kotak terakhir tanpa membandingkan tetangga.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-30/o4.svg",
+            "alt": "Bulatan 0011"
+          }
+        },
+        {
+          "id": "o1",
+          "text": "Bulatan 0101",
+          "reason": "Ini menandai pasangan sewarna sehingga hasilnya terbalik.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-30/o1.svg",
+            "alt": "Bulatan 0101"
+          }
+        },
+        {
+          "id": "o3",
+          "text": "Bulatan 1000",
+          "reason": "Peralihan putih ke hitam di tengah juga harus ditandai.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-30/o3.svg",
+            "alt": "Bulatan 1000"
+          }
+        },
+        {
+          "id": "o2",
+          "text": "Bulatan 1010",
+          "reason": "Perbedaan terdapat pada pasangan pertama dan ketiga.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-30/o2.svg",
+            "alt": "Bulatan 1010"
+          }
+        }
+      ],
+      "explanation": "Bulat pertama membandingkan kotak pertama dan kedua, lalu bergeser satu kotak. Warna berbeda menghasilkan bulat hitam. Pada 11001 ada perbedaan di celah 2 dan 4. Pada 01110 perbedaan di 1 dan 4. Untuk 10011 celah 1 dan 3 memberi 1010.",
+      "correctId": "o2",
+      "asset": {
+        "src": "assets/figural/p01-v1.1.0/p01-tiu-30/soal.svg",
+        "alt": "Setiap baris memuat lima kotak di kiri dan empat bulatan di kanan. Angka 1 hitam dan 0 putih dari kiri. Baris 1. Kotak 11001; Bulatan 0101. Baris 2. Kotak 01110; Bulatan 1001. Baris 3. Kotak 10011; kosong."
+      }
+    },
+    {
+      "id": "p01-tiu-31",
+      "subtest": "TIU",
+      "topic": "Analogi gambar",
+      "difficulty": "sukar",
+      "stem": "Dua baris pertama merupakan contoh. Pilih hasil untuk susunan bulatan terakhir.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Atas 2, tengah 6, bawah 1",
+          "reason": "Atas lebih besar daripada bawah sehingga seharusnya bertambah.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-31/o1.svg",
+            "alt": "Atas 2, tengah 6, bawah 1"
+          }
+        },
+        {
+          "id": "o5",
+          "text": "Atas 2, tengah 4, bawah 3",
+          "reason": "Arah perubahan terbalik dan tidak mempertimbangkan perbandingan tiap baris.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-31/o5.svg",
+            "alt": "Atas 2, tengah 4, bawah 3"
+          }
+        },
+        {
+          "id": "o2",
+          "text": "Atas 4, tengah 6, bawah 3",
+          "reason": "Semua baris ditambah satu meski bawah lebih kecil daripada tengah.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-31/o2.svg",
+            "alt": "Atas 4, tengah 6, bawah 3"
+          }
+        },
+        {
+          "id": "o4",
+          "text": "Atas 4, tengah 4, bawah 1",
+          "reason": "Tengah dikurangi padahal lebih besar daripada atas.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-31/o4.svg",
+            "alt": "Atas 4, tengah 4, bawah 1"
+          }
+        },
+        {
+          "id": "o3",
+          "text": "Atas 4, tengah 6, bawah 1",
+          "reason": "Atas dan tengah bertambah satu. Bawah berkurang satu.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-31/o3.svg",
+            "alt": "Atas 4, tengah 6, bawah 1"
+          }
+        }
+      ],
+      "explanation": "Pada tiap baris bulatan, bandingkan jumlahnya dengan baris tepat di atasnya, dengan baris bawah menjadi pembanding untuk baris atas. Tambah satu jika lebih besar dan kurangi satu jika lebih kecil. Maka 2, 3, 5 menjadi 1, 4, 6 dan 4, 3, 2 menjadi 5, 2, 1. Pada 3, 5, 2 periksa 3 > 2, 5 > 3 dan 2 < 5 sehingga diperoleh 4, 6, 1.",
+      "correctId": "o3",
+      "asset": {
+        "src": "assets/figural/p01-v1.1.0/p01-tiu-31/soal.svg",
+        "alt": "Setiap panel memiliki tiga deret bulatan. Angka menunjukkan banyaknya bulatan. Baris 1. Atas 2, tengah 3, bawah 5; Atas 1, tengah 4, bawah 6. Baris 2. Atas 4, tengah 3, bawah 2; Atas 5, tengah 2, bawah 1. Baris 3. Atas 3, tengah 5, bawah 2; kosong."
+      }
+    },
+    {
+      "id": "p01-tiu-32",
+      "subtest": "TIU",
+      "topic": "Penalaran matriks",
+      "difficulty": "sukar",
+      "stem": "Tentukan letak dua bulatan untuk panel kanan bawah.",
+      "options": [
+        {
+          "id": "o2",
+          "text": "Hitam (3,2), putih (2,3)",
+          "reason": "Hitam mendapat baris 3 kolom 2, putih mendapat baris 2 kolom 3.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-32/o2.svg",
+            "alt": "Hitam (3,2), putih (2,3)"
+          }
+        },
+        {
+          "id": "o1",
+          "text": "Hitam (3,2), putih (2,1)",
+          "reason": "Kolom putih masih menyalin masukan kiri.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-32/o1.svg",
+            "alt": "Hitam (3,2), putih (2,1)"
+          }
+        },
+        {
+          "id": "o3",
+          "text": "Hitam (3,3), putih (2,2)",
+          "reason": "Kolom hitam dan putih saling tertukar.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-32/o3.svg",
+            "alt": "Hitam (3,3), putih (2,2)"
+          }
+        },
+        {
+          "id": "o5",
+          "text": "Hitam (1,3), putih (1,1)",
+          "reason": "Baris diambil dari tengah dan kolom dari kiri, kebalikan dari contoh.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-32/o5.svg",
+            "alt": "Hitam (1,3), putih (1,1)"
+          }
+        },
+        {
+          "id": "o4",
+          "text": "Hitam (2,2), putih (3,3)",
+          "reason": "Ketinggian kedua bulatan terbalik.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-32/o4.svg",
+            "alt": "Hitam (2,2), putih (3,3)"
+          }
+        }
+      ],
+      "explanation": "Telusuri warna secara terpisah. Posisi vertikal mengikuti panel kiri, posisi mendatar mengikuti panel tengah. Hitam pada dua hasil awal berada di (1,3) dan (2,1). Pada hasil akhir hitam memakai (3,2), sedangkan putih memakai (2,3).",
+      "correctId": "o2",
+      "asset": {
+        "src": "assets/figural/p01-v1.1.0/p01-tiu-32/soal.svg",
+        "alt": "Koordinat berupa (baris dari atas, kolom dari kiri), dimulai dari 1. Baris 1. Hitam (1,1), putih (3,2); Hitam (2,3), putih (2,1); Hitam (1,3), putih (3,1). Baris 2. Hitam (2,2), putih (1,3); Hitam (3,1), putih (3,2); Hitam (2,1), putih (1,2). Baris 3. Hitam (3,3), putih (2,1); Hitam (1,2), putih (1,3); kosong."
+      }
+    },
+    {
+      "id": "p01-tiu-33",
+      "subtest": "TIU",
+      "topic": "Penalaran matriks",
+      "difficulty": "sukar",
+      "stem": "Kartu mana yang melengkapi sudut kosong pada susunan ini?",
+      "options": [
+        {
+          "id": "o2",
+          "text": "Kiri 2, kanan 1",
+          "reason": "Sisi luar sudah benar tetapi ruas kanan kedua kartu dibandingkan satu sama lain.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-33/o2.svg",
+            "alt": "Kiri 2, kanan 1"
+          }
+        },
+        {
+          "id": "o5",
+          "text": "Kiri 3, kanan 2",
+          "reason": "Selisih bagian dalam ditempatkan di kiri alih-alih di kanan.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-33/o5.svg",
+            "alt": "Kiri 3, kanan 2"
+          }
+        },
+        {
+          "id": "o3",
+          "text": "Kiri 4, kanan 3",
+          "reason": "Kiri mengambil selisih dua bagian kiri padahal acuannya kedua ujung terluar.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-33/o3.svg",
+            "alt": "Kiri 4, kanan 3"
+          }
+        },
+        {
+          "id": "o1",
+          "text": "Kiri 2, kanan 3",
+          "reason": "Selisih kedua ujung luar dua dan selisih kedua sisi yang berdekatan tiga.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-33/o1.svg",
+            "alt": "Kiri 2, kanan 3"
+          }
+        },
+        {
+          "id": "o4",
+          "text": "Kiri 4, kanan 1",
+          "reason": "Bagian kiri dibandingkan dengan kiri dan kanan dengan kanan.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-33/o4.svg",
+            "alt": "Kiri 4, kanan 1"
+          }
+        }
+      ],
+      "explanation": "Baca empat bidang dari dua kartu pertama tiap baris. Hitung selisih mutlak bidang terluar untuk kiri dan kedua bidang di tengah untuk kanan. Baris pertama memberi 5 − 1 dan 3 − 2. Baris kedua memberi 4 − 2 dan 5 − 3. Terakhir 3 − 1 = 2 dan 5 − 2 = 3.",
+      "correctId": "o1",
+      "asset": {
+        "src": "assets/figural/p01-v1.1.0/p01-tiu-33/soal.svg",
+        "alt": "Setiap kartu memiliki dua bidang dengan sejumlah titik. Baris 1. Kiri 5, kanan 3; Kiri 2, kanan 1; Kiri 4, kanan 1. Baris 2. Kiri 2, kanan 5; Kiri 3, kanan 4; Kiri 2, kanan 2. Baris 3. Kiri 1, kanan 2; Kiri 5, kanan 3; kosong."
+      }
+    },
+    {
+      "id": "p01-tiu-34",
+      "subtest": "TIU",
+      "topic": "Penalaran matriks",
+      "difficulty": "sukar",
+      "stem": "Pilih isi panel tengah pada baris terbawah.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Garis di kanan, 1 titik",
+          "reason": "Jumlah tepat tetapi garis berputar ke arah yang salah.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-34/o1.svg",
+            "alt": "Garis di kanan, 1 titik"
+          }
+        },
+        {
+          "id": "o4",
+          "text": "Garis di kiri, 1 titik",
+          "reason": "Dari bawah bergeser ke kiri, sedangkan jumlah yang belum muncul adalah satu.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-34/o4.svg",
+            "alt": "Garis di kiri, 1 titik"
+          }
+        },
+        {
+          "id": "o2",
+          "text": "Garis di bawah, 1 titik",
+          "reason": "Garis mengulang sisi sebelumnya tanpa berputar.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-34/o2.svg",
+            "alt": "Garis di bawah, 1 titik"
+          }
+        },
+        {
+          "id": "o3",
+          "text": "Garis di kiri, 2 titik",
+          "reason": "Garis tepat namun dua titik sudah dipakai di ujung kiri baris ini.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-34/o3.svg",
+            "alt": "Garis di kiri, 2 titik"
+          }
+        },
+        {
+          "id": "o5",
+          "text": "Garis di kiri, 3 titik",
+          "reason": "Tiga titik muncul dua kali di baris bawah.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-34/o5.svg",
+            "alt": "Garis di kiri, 3 titik"
+          }
+        }
+      ],
+      "explanation": "Ke kanan, letak garis maju seperempat putaran searah jam. Ke bawah, arahnya berlawanan. Setelah bawah harus kiri lalu atas. Jumlah titik pada tiap baris adalah 1, 2, 3 dalam urutan berbeda. Pada baris bawah 2 dan 3 sudah ada, sehingga tersisa 1.",
+      "correctId": "o4",
+      "asset": {
+        "src": "assets/figural/p01-v1.1.0/p01-tiu-34/soal.svg",
+        "alt": "Garis berbentuk siku ganda berada pada salah satu sisi panel. Baris 1. Garis di atas, 1 titik; Garis di kanan, 3 titik; Garis di bawah, 2 titik. Baris 2. Garis di kiri, 3 titik; Garis di atas, 2 titik; Garis di kanan, 1 titik. Baris 3. Garis di bawah, 2 titik; kosong; Garis di atas, 3 titik."
+      }
+    },
+    {
+      "id": "p01-tiu-35",
+      "subtest": "TIU",
+      "topic": "Penalaran matriks",
+      "difficulty": "sukar",
+      "stem": "Kisi mana yang paling sesuai untuk melengkapi matriks?",
+      "options": [
+        {
+          "id": "o2",
+          "text": "Atas 2, tengah 2, bawah 3",
+          "reason": "Pada dua tingkat atas posisi 2 tersisa, pada tingkat bawah posisi 3 tersisa.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-35/o2.svg",
+            "alt": "Atas 2, tengah 2, bawah 3"
+          }
+        },
+        {
+          "id": "o4",
+          "text": "Atas 3, tengah 2, bawah 1",
+          "reason": "Tingkat paling atas dan bawah mengulang posisi dari kisi kiri.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-35/o4.svg",
+            "alt": "Atas 3, tengah 2, bawah 1"
+          }
+        },
+        {
+          "id": "o3",
+          "text": "Atas 2, tengah 3, bawah 3",
+          "reason": "Tingkat tengah kembali memakai posisi 3.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-35/o3.svg",
+            "alt": "Atas 2, tengah 3, bawah 3"
+          }
+        },
+        {
+          "id": "o1",
+          "text": "Atas 3, tengah 3, bawah 1",
+          "reason": "Setiap tingkat mengulang posisi yang sudah dipakai.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-35/o1.svg",
+            "alt": "Atas 3, tengah 3, bawah 1"
+          }
+        },
+        {
+          "id": "o5",
+          "text": "Atas 2, tengah 2, bawah 1",
+          "reason": "Tingkat bawah mengulang letak hitam di kiri.",
+          "asset": {
+            "src": "assets/figural/p01-v1.1.0/p01-tiu-35/o5.svg",
+            "alt": "Atas 2, tengah 2, bawah 1"
+          }
+        }
+      ],
+      "explanation": "Perhatikan tiga kisi pada satu baris besar. Pada setiap ketinggian, tiga posisi berbeda harus muncul. Misalnya pada baris besar kedua, 221 dan 113 menyisakan 332. Terakhir 311 dan 132 menyisakan 223.",
+      "correctId": "o2",
+      "asset": {
+        "src": "assets/figural/p01-v1.1.0/p01-tiu-35/soal.svg",
+        "alt": "Setiap kisi berisi satu petak hitam per baris. Angka adalah posisi dari kiri. Baris 1. Atas 1, tengah 2, bawah 3; Atas 2, tengah 3, bawah 1; Atas 3, tengah 1, bawah 2. Baris 2. Atas 2, tengah 2, bawah 1; Atas 1, tengah 1, bawah 3; Atas 3, tengah 3, bawah 2. Baris 3. Atas 3, tengah 1, bawah 1; Atas 1, tengah 3, bawah 2; kosong."
+      }
+    }
+  ]
+}

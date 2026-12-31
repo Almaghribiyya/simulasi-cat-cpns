@@ -1,0 +1,1140 @@
+{
+  "packageId": "paket-01",
+  "version": "1.1.0",
+  "questions": [
+    {
+      "id": "p01-twk-01",
+      "subtest": "TWK",
+      "topic": "Nasionalisme",
+      "difficulty": "sedang",
+      "stem": "Museum pelabuhan menguji pernyataan bahwa pekerja dari pulau berbeda ikut menentukan tata kerja bersama. Daftar upah membuktikan asal pekerja. Arsip tambahan mana paling menguatkan pernyataan itu?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "Jadwal akhir beserta jumlah pekerja per pulau di tiap regu",
+          "reason": "Keanggotaan tidak membuktikan keterlibatan menyusun jadwal."
+        },
+        {
+          "id": "o5",
+          "text": "Risalah usul dua regu lintas pulau yang masuk jadwal akhir",
+          "reason": "Usul yang dipakai menunjukkan pengaruh kedua regu pada keputusan."
+        },
+        {
+          "id": "o4",
+          "text": "Catatan bahwa jam kerja antarpulau akhirnya disamakan",
+          "reason": "Hasil seragam bisa berasal dari keputusan sepihak."
+        },
+        {
+          "id": "o2",
+          "text": "Daftar hadir rapat penyusunan jadwal dari seluruh bagian",
+          "reason": "Hadir belum berarti pendapat dipakai."
+        },
+        {
+          "id": "o1",
+          "text": "Surat penempatan mandor yang lahir di luar pulau pelabuhan",
+          "reason": "Asal mandor tidak mewakili pengaruh sejumlah kelompok."
+        }
+      ],
+      "explanation": "Pisahkan kehadiran pekerja dari pengaruh mereka. Untuk mengakui sumbangan lintas daerah secara bertanggung jawab, cari hubungan antara gagasan yang diajukan dan keputusan yang berlaku.",
+      "correctId": "o5"
+    },
+    {
+      "id": "p01-twk-02",
+      "subtest": "TWK",
+      "topic": "Nasionalisme",
+      "difficulty": "sukar",
+      "stem": "Dua sekolah menyusun buku pangan Nusantara. Sekolah pesisir menjelaskan pengawetan ikan, sekolah pegunungan membahas penyimpanan umbi. Setiap sekolah hanya dapat menguji tekniknya sendiri. Bab penutup mana menunjukkan tujuan bersama tanpa menyeragamkan kondisi lokal?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "Bandingkan cara kedua teknik menjaga persediaan pada musim sulit.",
+          "reason": "Fungsi bersama bisa dibandingkan dari hasil setempat."
+        },
+        {
+          "id": "o3",
+          "text": "Simpulkan bahwa kedua teknik bisa dipertukarkan sepanjang musim.",
+          "reason": "Belum dilakukan pengujian silang pada bahan dan lokasi lain."
+        },
+        {
+          "id": "o4",
+          "text": "Pilih satu produk acuan dan nilai teknik lain dari kemiripan prosesnya.",
+          "reason": "Kemiripan tidak mengukur keberhasilan memenuhi kebutuhan bersama."
+        },
+        {
+          "id": "o1",
+          "text": "Tentukan teknik nasional dari biaya terendah pada kedua uji lokal.",
+          "reason": "Perbedaan bahan dan lingkungan membatasi pemindahan hasil."
+        },
+        {
+          "id": "o2",
+          "text": "Urutkan ketahanan pangan kedua wilayah dari umur simpan produknya.",
+          "reason": "Umur simpan satu produk belum mengukur ketahanan seluruh wilayah."
+        }
+      ],
+      "explanation": "Kepentingan bersama dapat berupa kesinambungan pangan. Menilai fungsi yang sama memungkinkan tiap daerah mempertahankan teknik yang sesuai dengan sumber dayanya.",
+      "correctId": "o5"
+    },
+    {
+      "id": "p01-twk-03",
+      "subtest": "TWK",
+      "topic": "Nasionalisme",
+      "difficulty": "sukar",
+      "stem": "Arsip kota memuat izin pembukaan pasar tahun 1956 untuk pedagang setempat. Dua keluarga perantau menyimpan kuitansi sewa lapak tahun 1954 di lokasi itu. Keaslian dokumen telah diperiksa. Kalimat mana layak dipasang dalam pameran sejarah bersama?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "Kegiatan pasar sejak 1954 telah dicakup oleh izin yang terbit kemudian.",
+          "reason": "Berlakunya izin secara surut tidak didukung bukti."
+        },
+        {
+          "id": "o3",
+          "text": "Pasar resmi berdiri tahun 1954 atas prakarsa keluarga perantau.",
+          "reason": "Kuitansi tidak menetapkan tanggal peresmian atau pemrakarsa."
+        },
+        {
+          "id": "o2",
+          "text": "Izin tahun 1956 memindahkan hak sewa dari perantau kepada warga lokal.",
+          "reason": "Peralihan hak tidak tercantum dalam dua sumber."
+        },
+        {
+          "id": "o1",
+          "text": "Kuitansi menunjukkan keluarga pendatang menyewa lapak sebelum izin terbit.",
+          "reason": "Urutan bukti diakui tanpa menetapkan pendiri."
+        },
+        {
+          "id": "o4",
+          "text": "Pedagang setempat baru ikut berdagang setelah penerbitan izin pasar.",
+          "reason": "Tidak ada catatan waktu mulai berdagang kelompok setempat."
+        }
+      ],
+      "explanation": "Kedua dokumen menjawab pertanyaan berbeda. Mengakui jejak perantau tidak memerlukan klaim mengenai siapa yang mendirikan pasar atau siapa yang menggantikan siapa.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-twk-04",
+      "subtest": "TWK",
+      "topic": "Nasionalisme",
+      "difficulty": "sedang",
+      "stem": "Tiga kota membentuk dewan pengelola sungai. Kota hulu menanggung biaya pemeliharaan, kota tengah menyediakan petugas, kota hilir menghadapi gangguan air paling lama. Dana hanya cukup untuk satu intervensi. Aturan pilihan mana paling mengutamakan manfaat lintas batas?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "Rotasikan hak memilih menurut besarnya kontribusi setiap kota tahun lalu.",
+          "reason": "Giliran tidak menilai akibat intervensi yang tersedia saat ini."
+        },
+        {
+          "id": "o2",
+          "text": "Pilih usulan dengan dukungan penduduk terbanyak di kota pengusulnya.",
+          "reason": "Ukuran kota pengusul menggeser dampak pada tetangga."
+        },
+        {
+          "id": "o1",
+          "text": "Bandingkan jumlah petugas tiap kota yang terbebas setelah perbaikan.",
+          "reason": "Waktu petugas belum menunjukkan perubahan gangguan warga."
+        },
+        {
+          "id": "o4",
+          "text": "Utamakan penurunan terbesar pada biaya pemeliharaan di kota sumber dana.",
+          "reason": "Penghematan satu penyandang dana bisa memindahkan beban ke hilir."
+        },
+        {
+          "id": "o3",
+          "text": "Prioritaskan berkurangnya jam gangguan kumulatif sepanjang aliran sungai.",
+          "reason": "Dampak pada ketiga kota masuk dalam satu ukuran manfaat."
+        }
+      ],
+      "explanation": "Telusuri siapa yang menerima manfaat. Satu jam gangguan pada seratus warga menyumbang seratus jam warga. Menggabungkannya dari hulu ke hilir memperhitungkan dampak di luar wilayah pengusul.",
+      "correctId": "o3"
+    },
+    {
+      "id": "p01-twk-05",
+      "subtest": "TWK",
+      "topic": "Nasionalisme",
+      "difficulty": "sukar",
+      "stem": "Dalam lomba pidato antardaerah, rubrik memberi nilai pada keterpahaman pesan. Dua rekaman bernaskah sama berbeda nilai. Penilai menyebut logat, sedangkan teknisi melaporkan volume rekaman kedua lebih rendah. Pemeriksaan mana paling adil terhadap perbedaan bahasa peserta?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Bandingkan transkrip anonim lalu sesuaikan skor berdasarkan kesamaan naskah.",
+          "reason": "Kesetaraan isi tertulis belum menunjukkan keterpahaman lisan."
+        },
+        {
+          "id": "o5",
+          "text": "Perdengarkan kedua rekaman asli kepada lebih banyak penilai dari setiap daerah.",
+          "reason": "Perbedaan volume tetap dapat menggeser penilaian."
+        },
+        {
+          "id": "o4",
+          "text": "Gunakan pembaca tunggal untuk merekam ulang kedua naskah pada volume sama.",
+          "reason": "Keterpahaman penampilan peserta tidak lagi dinilai."
+        },
+        {
+          "id": "o3",
+          "text": "Uji pendengar lintas wilayah memakai audio anonim dengan tingkat suara setara.",
+          "reason": "Gangguan teknis dan petunjuk identitas dikurangi, isi tetap diuji."
+        },
+        {
+          "id": "o2",
+          "text": "Minta penutur sedaerah menilai tiap rekaman setelah penyesuaian volume.",
+          "reason": "Keakraban pendengar dengan logat berbeda untuk tiap rekaman."
+        }
+      ],
+      "explanation": "Atasi gangguan yang dapat dikendalikan tanpa menghilangkan kemampuan yang diuji. Pendengar yang sama dari beragam daerah dapat menjawab pertanyaan isi setelah mendengarkan tiap rekaman.",
+      "correctId": "o3"
+    },
+    {
+      "id": "p01-twk-06",
+      "subtest": "TWK",
+      "topic": "Nasionalisme",
+      "difficulty": "sedang",
+      "stem": "Tim Indonesia memakai mesin impor untuk menghasilkan serat lokal. Rancangan komponen pengganti buatan tim berhasil diuji selama satu bulan di satu pabrik. Indikator lanjutan mana paling kuat menunjukkan berkurangnya ketergantungan teknis dalam negeri?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "Peningkatan porsi pekerja lokal pada bagian pengemasan hasil produksi",
+          "reason": "Bagian pengemasan tidak menguji keterampilan teknis yang dimaksud."
+        },
+        {
+          "id": "o5",
+          "text": "Penurunan nilai impor mesin pada bulan uji coba dibanding bulan lalu",
+          "reason": "Pembelian bisa berkurang karena jadwal investasi."
+        },
+        {
+          "id": "o4",
+          "text": "Jumlah pabrik yang mendaftar untuk menerima komponen hasil rancangan tim",
+          "reason": "Minat belum membuktikan kemampuan membuat dan memasang."
+        },
+        {
+          "id": "o1",
+          "text": "Persentase bahan baku lokal dalam serat yang dijual pabrik perintis",
+          "reason": "Asal bahan serat berbeda dari kemampuan merawat mesin."
+        },
+        {
+          "id": "o2",
+          "text": "Keberhasilan teknisi lokal membuat dan memasang pengganti di pabrik lain",
+          "reason": "Kemampuan dapat diulang di luar lokasi pengembangan."
+        }
+      ],
+      "explanation": "Kemampuan nasional yang hendak diuji adalah mengatasi kebutuhan komponen secara mandiri. Bukti penerapan di tempat lain lebih kuat daripada minat atau perubahan belanja sesaat.",
+      "correctId": "o2"
+    },
+    {
+      "id": "p01-twk-07",
+      "subtest": "TWK",
+      "topic": "Integritas",
+      "difficulty": "sukar",
+      "stem": "Rekap biaya sudah dikirim ke dua unit. Satu kuitansi masuk dua kali di rekap, tetapi buku kas menunjukkan satu pembayaran. Unit A belum memakai rekap. Unit B sudah memasukkan totalnya ke laporan sementara. Koreksi mana menjaga keterlacakan tanpa mengubah transaksi yang sah?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Kirim koreksi ke B saja karena A belum mengambil angka rekap.",
+          "reason": "Salinan keliru tetap beredar di A."
+        },
+        {
+          "id": "o5",
+          "text": "Sampaikan pembetulan ke A dan B sambil memeriksa dampaknya di B.",
+          "reason": "Kesalahan sumber dan penggunaan turunannya tertangani."
+        },
+        {
+          "id": "o4",
+          "text": "Balik satu pembayaran di kas lalu kirim saldo terbaru ke kedua unit.",
+          "reason": "Kas sudah mencatat jumlah transaksi yang benar."
+        },
+        {
+          "id": "o2",
+          "text": "Sesuaikan total bulan berikut dengan selisih kuitansi beserta catatan.",
+          "reason": "Periode yang salah tetap salah dan periode berikut ikut terpengaruh."
+        },
+        {
+          "id": "o3",
+          "text": "Perbarui laporan B dan pertahankan rekap awal sampai penutupan periode.",
+          "reason": "A masih dapat memakai rekap yang salah."
+        }
+      ],
+      "explanation": "Temukan lapisan tempat kesalahan terjadi. Duplikasi ada pada rekap, sehingga kas harus dipertahankan. Kedua penerima memerlukan versi baru dan angka turunan B perlu diperiksa.",
+      "correctId": "o5"
+    },
+    {
+      "id": "p01-twk-08",
+      "subtest": "TWK",
+      "topic": "Integritas",
+      "difficulty": "sedang",
+      "stem": "Aturan juri meminta anggota yang menjadi pembimbing peserta keluar dari pembahasan dan penilaian peserta itu. Nilai akhir adalah rata-rata juri yang berhak. Seorang pembimbing baru melapor setelah memberi angka dan memimpin diskusi. Perbaikan mana memulihkan kedua syarat?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Ulangi pembahasan serta penilaian proposal itu dengan juri yang berhak.",
+          "reason": "Pengaruh diskusi lama dan angka pembimbing ditangani."
+        },
+        {
+          "id": "o4",
+          "text": "Ganti angka pembimbing dengan rata-rata juri lain lalu umumkan koreksi.",
+          "reason": "Rata-rata mungkin sama tetapi diskusi belum bebas dari pengaruh."
+        },
+        {
+          "id": "o3",
+          "text": "Minta juri pengganti memberi angka berdasarkan risalah diskusi pertama.",
+          "reason": "Pengganti tetap mengandalkan pembahasan yang dipimpin pembimbing."
+        },
+        {
+          "id": "o5",
+          "text": "Ulangi diskusi tanpa pembimbing sambil mempertahankan seluruh nilai lama.",
+          "reason": "Angka yang tidak berhak masih dihitung."
+        },
+        {
+          "id": "o2",
+          "text": "Hapus angka pembimbing dan hitung rata-rata baru dari lembar semula.",
+          "reason": "Pertimbangan juri lain masih dibentuk diskusi lama."
+        }
+      ],
+      "explanation": "Ada dua sumber pengaruh, yakni suara saat pembahasan dan angka pada lembar nilai. Menghapus satu angka saja belum memulihkan proses pengambilan keputusan.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-twk-09",
+      "subtest": "TWK",
+      "topic": "Integritas",
+      "difficulty": "sukar",
+      "stem": "Dari 90 warga yang diundang, 18 menjawab survei awal dan 15 mendukung usul. Pada tindak lanjut, 12 orang menjawab, termasuk enam responden awal. Kesembilan pendukung pada tahap kedua mencakup empat pendukung lama yang tetap mendukung. Tak ada responden lama yang beralih sikap. Kalimat mana tepat tentang dukungan di antara responden unik?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "Tercatat 24 pendukung di antara 30 orang berbeda.",
+          "reason": "Jawaban berulang masih dihitung sebagai orang berbeda."
+        },
+        {
+          "id": "o3",
+          "text": "Hasil gabungan mencakup 15 pendukung dari 18 warga.",
+          "reason": "Rasio kebetulan sama tetapi jumlah responden unik tidak diperbarui."
+        },
+        {
+          "id": "o4",
+          "text": "Dari 90 undangan, 20 menyatakan menolak usul.",
+          "reason": "Angka 20 merujuk pada pendukung, sementara banyak warga tidak menjawab."
+        },
+        {
+          "id": "o2",
+          "text": "Tercatat 20 pendukung di antara 24 orang berbeda.",
+          "reason": "Ada lima pendukung baru di antara enam responden baru."
+        },
+        {
+          "id": "o1",
+          "text": "Dari 24 warga yang menjawab, 18 mendukung usul.",
+          "reason": "Semua responden berulang dikurangkan dari pendukung padahal hanya empat mendukung."
+        }
+      ],
+      "explanation": "Hitung orang yang berbeda. Responden unik berjumlah 18 + 12 − 6 = 24. Pendukung unik berjumlah 15 + 9 − 4 = 20. Hasil ini belum mewakili sikap semua undangan.",
+      "correctId": "o2"
+    },
+    {
+      "id": "p01-twk-10",
+      "subtest": "TWK",
+      "topic": "Integritas",
+      "difficulty": "sukar",
+      "stem": "Panitia melarang penggunaan fasilitas dari peserta tender selama penilaian, termasuk melalui perantara. Aula komunitas biasanya gratis. Untuk rapat kali ini biaya kebersihannya diam-diam ditanggung satu peserta lewat pengelola. Pengelola bisa membatalkan subsidi dan menagih panitia sesuai tarif umum sebelum rapat. Tindakan mana mempertahankan penggunaan aula sesuai aturan?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Gunakan aula gratis dan cantumkan nama pembayar kebersihan dalam notula.",
+          "reason": "Keterbukaan tidak menghentikan manfaat yang dilarang."
+        },
+        {
+          "id": "o4",
+          "text": "Bayar tarif umum dari kas panitia sesudah pembatalan subsidi.",
+          "reason": "Dukungan peserta benar-benar dihentikan sebelum fasilitas dipakai."
+        },
+        {
+          "id": "o5",
+          "text": "Alihkan tanda terima biaya kebersihan kepada pengelola sebagai pemilik aula.",
+          "reason": "Perubahan penerima tanda terima tidak mengubah asal pembiayaan."
+        },
+        {
+          "id": "o3",
+          "text": "Minta peserta lain ikut menanggung biaya agar manfaat terbagi setara.",
+          "reason": "Dukungan dari beberapa peserta tetap termasuk pembiayaan terlarang."
+        },
+        {
+          "id": "o2",
+          "text": "Bayar biaya rapat berikutnya untuk mengganti nilai subsidi pada rapat ini.",
+          "reason": "Manfaat pada masa penilaian tetap diterima."
+        }
+      ],
+      "explanation": "Bedakan tarif sewa umum yang memang nol dari subsidi khusus untuk satu rapat. Pemutusan sumber pembiayaan khusus perlu terjadi sebelum rapat berlangsung.",
+      "correctId": "o4"
+    },
+    {
+      "id": "p01-twk-11",
+      "subtest": "TWK",
+      "topic": "Integritas",
+      "difficulty": "sedang",
+      "stem": "Nomor seri laptop yang hilang dari rak muncul dalam buku pinjam. Nama peminjam terbaca, kolom pengembalian kosong. Rekaman pintu menunjukkan orang itu membawa tas kembali, tetapi isi tas tak tampak. Apa simpulan paling tepat untuk berita acara sementara?",
+      "options": [
+        {
+          "id": "o4",
+          "text": "Peminjam terlambat mengembalikan laptop sesuai jadwal.",
+          "reason": "Batas waktu pinjaman tidak tersedia."
+        },
+        {
+          "id": "o5",
+          "text": "Laptop telah kembali tetapi belum ditempatkan di rak.",
+          "reason": "Tas yang terlihat belum membuktikan barang di dalamnya."
+        },
+        {
+          "id": "o2",
+          "text": "Laptop masih berada dalam penguasaan peminjam terakhir.",
+          "reason": "Kolom kosong tidak menetapkan lokasi terkini."
+        },
+        {
+          "id": "o3",
+          "text": "Peminjaman tercatat, pengembalian unit belum terverifikasi.",
+          "reason": "Status dokumen dan batas bukti fisik dibedakan."
+        },
+        {
+          "id": "o1",
+          "text": "Kehilangan terjadi setelah peminjam memasuki ruang penyimpanan.",
+          "reason": "Waktu dan tempat kehilangan belum terbukti."
+        }
+      ],
+      "explanation": "Tanyakan apa yang benar-benar diperlihatkan oleh tiap bukti. Nomor seri menghubungkan unit dengan peminjaman. Catatan dan rekaman belum menunjukkan serah terima kembali.",
+      "correctId": "o3"
+    },
+    {
+      "id": "p01-twk-12",
+      "subtest": "TWK",
+      "topic": "Integritas",
+      "difficulty": "sukar",
+      "stem": "Laporan kegiatan mengukur relawan unik dan jam kontribusi nyata. Ina menjaga meja pukul 08.00–11.00 serta menjawab telepon pukul 10.00–12.00. Budi menjaga meja pukul 10.00–12.00. Satu orang yang menjalankan dua tugas bersamaan dihitung sekali untuk durasi itu. Ringkasan mana benar?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "Dua relawan dengan tujuh jam kontribusi",
+          "reason": "Jam tumpang tindih pada Ina terhitung dua kali."
+        },
+        {
+          "id": "o5",
+          "text": "Dua relawan dengan enam jam kontribusi",
+          "reason": "Ina empat jam dan Budi dua jam."
+        },
+        {
+          "id": "o2",
+          "text": "Dua relawan dengan lima jam kontribusi",
+          "reason": "Kebersamaan dua orang berbeda tidak mengurangi kontribusi salah satunya."
+        },
+        {
+          "id": "o4",
+          "text": "Dua relawan dengan empat jam kontribusi",
+          "reason": "Rentang kegiatan dihitung tanpa memperhatikan jumlah orang."
+        },
+        {
+          "id": "o1",
+          "text": "Tiga relawan dengan tujuh jam kontribusi",
+          "reason": "Tiap penugasan keliru diperlakukan sebagai orang berbeda."
+        }
+      ],
+      "explanation": "Gabungkan interval milik orang yang sama dahulu. Ina bekerja dari 08.00 hingga 12.00. Tambahkan dua jam Budi meskipun ia bertugas bersamaan dengan Ina.",
+      "correctId": "o5"
+    },
+    {
+      "id": "p01-twk-13",
+      "subtest": "TWK",
+      "topic": "Bela negara",
+      "difficulty": "sedang",
+      "stem": "Bahan diskusi menyebut pembelaan negara sebagai hak warga, lalu menyimpulkan bahwa kedudukan rakyat sama dengan TNI dan Polri dalam sistem pertahanan dan keamanan rakyat semesta. Koreksi mana sesuai UUD NRI Tahun 1945?",
+      "options": [
+        {
+          "id": "o4",
+          "text": "Rakyat menjadi kekuatan pendukung sehingga pembelaan negara merupakan kewajiban tanpa hak.",
+          "reason": "Rumusan hak warga dihilangkan."
+        },
+        {
+          "id": "o1",
+          "text": "Warga mempunyai hak memilih ikut serta, sedangkan kewajiban melekat pada kekuatan utama.",
+          "reason": "Kewajiban warga tidak hilang karena kedudukannya sebagai pendukung."
+        },
+        {
+          "id": "o2",
+          "text": "Warga juga berkewajiban ikut serta, rakyat berkedudukan sebagai kekuatan pendukung.",
+          "reason": "Hak dan kewajiban warga dibedakan dari pembagian peran kelembagaan."
+        },
+        {
+          "id": "o3",
+          "text": "Warga berkewajiban ikut serta karena rakyat merupakan kekuatan utama bersama TNI.",
+          "reason": "Kedudukan rakyat sebagai pendukung bergeser menjadi utama."
+        },
+        {
+          "id": "o5",
+          "text": "Kedudukan rakyat dan Polri sama sebagai pendukung bagi kekuatan utama TNI.",
+          "reason": "Polri juga disebut sebagai kekuatan utama dalam rumusan sistem tersebut."
+        }
+      ],
+      "explanation": "Pasal 27 ayat (3) memasangkan hak dan kewajiban warga. Pasal 30 ayat (2) membedakan kekuatan utama, yaitu TNI dan Polri, dari kekuatan pendukung, yaitu rakyat.",
+      "correctId": "o2",
+      "sources": [
+        {
+          "label": "UUD NRI Tahun 1945 · Pasal 27 ayat (3) dan Pasal 30 ayat (2)",
+          "url": "https://jdih.dpr.go.id/index/uu1945"
+        }
+      ]
+    },
+    {
+      "id": "p01-twk-14",
+      "subtest": "TWK",
+      "topic": "Bela negara",
+      "difficulty": "sukar",
+      "stem": "Simulasi banjir menguji keberlanjutan kabar bila pos pusat terputus. Pos Barat dapat menghubungi Utara lewat radio. Pos Selatan memakai jaringan pusat untuk semua pesan, kecuali satu telepon langsung ke Utara. Hanya Barat menerima perubahan awal. Bukti latihan mana paling kuat menunjukkan kabar benar-benar mencapai Selatan tanpa pusat?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "Barat mencatat dua tanda kirim pada saat pusat dimatikan.",
+          "reason": "Keberhasilan pengiriman dari awal belum membuktikan penerimaan di akhir."
+        },
+        {
+          "id": "o2",
+          "text": "Selatan menyebut kode latihan sebelumnya saat sambungan pusat diputus.",
+          "reason": "Kode lama mungkin sudah diketahui sebelum gangguan."
+        },
+        {
+          "id": "o3",
+          "text": "Utara mencocokkan daftar kontak Selatan dengan catatan pusat sesudah latihan.",
+          "reason": "Daftar yang benar belum menguji keberhasilan penyampaian pesan."
+        },
+        {
+          "id": "o4",
+          "text": "Utara membaca perubahan dari Barat setelah menguji telepon ke Selatan.",
+          "reason": "Hubungan telepon tersedia tetapi isi baru belum dikonfirmasi dari Selatan."
+        },
+        {
+          "id": "o1",
+          "text": "Ketika pusat terputus, Selatan membalas lewat Utara dengan sandi terbaru.",
+          "reason": "Kode yang baru dibuat dapat menempuh jalur alternatif pergi dan kembali."
+        }
+      ],
+      "explanation": "Lacak rute Barat ke Utara lalu ke Selatan. Untuk membuktikan pesan sampai, penerima terakhir harus dapat menunjukkan isi yang baru tersedia selama pemutusan.",
+      "correctId": "o1"
+    },
+    {
+      "id": "p01-twk-15",
+      "subtest": "TWK",
+      "topic": "Bela negara",
+      "difficulty": "sedang",
+      "stem": "Kabar mengenai air bersih beredar dengan menyertakan rekaman asli pengelola pulau. Rekaman itu dibuat sebelum perbaikan pompa. Pengumuman terbaru menyebut pasokan kembali di pesisir dan pemeriksaan masih berlangsung di bukit. Apa isi pembaruan yang paling menjaga kesiapan warga?",
+      "options": [
+        {
+          "id": "o2",
+          "text": "Sampaikan bahwa bukit masih tanpa air sedangkan pesisir telah pulih.",
+          "reason": "Pemeriksaan berlangsung belum membuktikan pasokan terputus."
+        },
+        {
+          "id": "o1",
+          "text": "Pertahankan peringatan lama untuk kedua wilayah sampai pemeriksaan selesai.",
+          "reason": "Data pemulihan pesisir diabaikan."
+        },
+        {
+          "id": "o4",
+          "text": "Nyatakan gangguan sudah berakhir karena rekaman mendahului perbaikan pompa.",
+          "reason": "Status bukit belum diketahui."
+        },
+        {
+          "id": "o5",
+          "text": "Cantumkan waktu rekaman beserta perkembangan terakhir di pesisir dan bukit.",
+          "reason": "Urutan kejadian dan batas wilayah memperjelas keadaan yang diketahui."
+        },
+        {
+          "id": "o3",
+          "text": "Sebut rekaman lama sebagai rekayasa karena isinya berbeda dari pengumuman baru.",
+          "reason": "Perubahan keadaan tidak menjadikan rekaman asli palsu."
+        }
+      ],
+      "explanation": "Pisahkan keaslian rekaman dari kemutakhirannya. Kesiapan bersama bergantung pada informasi sesuai wilayah, termasuk kejelasan mengenai apa yang belum dipastikan.",
+      "correctId": "o5"
+    },
+    {
+      "id": "p01-twk-16",
+      "subtest": "TWK",
+      "topic": "Bela negara",
+      "difficulty": "sedang",
+      "stem": "Tim relawan perpustakaan pulau berlatih agar layanan belajar berjalan selama pengelola absen. Dalam uji pertama semua peminjaman selesai, tetapi relawan menelepon pengelola untuk setiap nomor anggota ganda. Apa bukti paling kuat bahwa kelemahan itu sudah diatasi pada uji kedua?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Dua relawan dapat menjelaskan prosedur nomor ganda kepada relawan lain.",
+          "reason": "Pemahaman lisan belum membuktikan kesiapan menjalankan layanan."
+        },
+        {
+          "id": "o4",
+          "text": "Jumlah buku yang dipinjam naik saat pengelola bertugas di tempat lain.",
+          "reason": "Jumlah transaksi tidak menunjukkan apakah kasus ganda terjadi."
+        },
+        {
+          "id": "o3",
+          "text": "Waktu panggilan kepada pengelola berkurang ketika kasus ganda ditangani.",
+          "reason": "Ketergantungan tetap ada selama panggilan masih diperlukan."
+        },
+        {
+          "id": "o5",
+          "text": "Relawan menyelesaikan seluruh kasus ganda dari daftar jawaban latihan awal.",
+          "reason": "Hasil dapat berasal dari mengingat pasangan yang pernah diselesaikan."
+        },
+        {
+          "id": "o2",
+          "text": "Duplikasi baru diselesaikan secara mandiri dengan hasil sesuai acuan.",
+          "reason": "Kasus yang menimbulkan ketergantungan diuji dalam kondisi sasaran."
+        }
+      ],
+      "explanation": "Uji kemampuan yang diperlukan warga saat pengelola tidak tersedia. Kasus baru menguji penerapan prosedur, sedangkan acuan memastikan hasilnya benar.",
+      "correctId": "o2"
+    },
+    {
+      "id": "p01-twk-17",
+      "subtest": "TWK",
+      "topic": "Bela negara",
+      "difficulty": "sukar",
+      "stem": "Kapal terakhir sebelum musim gelombang tinggi hanya memuat satu peti. Pos A perlu modul pengganti untuk pemancar utama dan memiliki cadangan yang bertahan satu pekan. Pos B masih punya modul tetapi tidak punya operator cadangan. Pelayaran berikutnya tiga pekan lagi. Instruktur di A dapat melatih B melalui radio selama dua hari ini. Pilihan mana paling melindungi kesinambungan kedua pos?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "Kirim modul ke A sambil memanfaatkan radio untuk melatih pengganti di B.",
+          "reason": "Kekurangan peralatan dan keterampilan diselesaikan melalui saluran berbeda."
+        },
+        {
+          "id": "o1",
+          "text": "Kirim modul ke A dan jadwalkan latihan B bersama pelayaran berikutnya.",
+          "reason": "Kesempatan melatih pengganti sebelum jeda panjang hilang."
+        },
+        {
+          "id": "o4",
+          "text": "Isi peti dengan panduan operator untuk B lalu tunggu laporan cadangan A.",
+          "reason": "Panduan mengambil ruang yang dibutuhkan A padahal ada instruktur jarak jauh."
+        },
+        {
+          "id": "o5",
+          "text": "Kirim modul ke B agar operator pengganti dapat berlatih dengan dua unit.",
+          "reason": "B sudah memiliki modul dan cadangan A akan habis sebelum kapal kembali."
+        },
+        {
+          "id": "o2",
+          "text": "Kirim perlengkapan latihan ke B dan pindahkan cadangan A sesudah satu pekan.",
+          "reason": "Rencana bergantung pada pelayaran yang tidak tersedia."
+        }
+      ],
+      "explanation": "Petakan hambatan tiap pos. A kekurangan dua pekan daya dukung peralatan. B memerlukan orang yang bisa menggunakan alat. Hanya kebutuhan A yang harus memakai ruang kapal.",
+      "correctId": "o3"
+    },
+    {
+      "id": "p01-twk-18",
+      "subtest": "TWK",
+      "topic": "Bela negara",
+      "difficulty": "sukar",
+      "stem": "Dalam latihan pengamatan perbatasan, warga diminta menyampaikan lokasi dan waktu kejadian yang mereka lihat sendiri. Dua laporan menyebut perahu berlambang serupa di teluk berbeda pada jam yang sama. Salah satu jam pos diketahui maju 20 menit, tetapi belum diketahui pos yang mana. Apa bentuk laporan gabungan yang paling berguna untuk verifikasi?",
+      "options": [
+        {
+          "id": "o4",
+          "text": "Pertahankan dua catatan asli dengan keterangan ketidakpastian selisih jam.",
+          "reason": "Petugas dapat menguji identitas perahu dan urutan waktu secara terpisah."
+        },
+        {
+          "id": "o5",
+          "text": "Nyatakan ada dua perahu karena lokasi berbeda pada jam pengamatan yang sama.",
+          "reason": "Kesamaan jam tercatat belum berarti kesamaan waktu nyata."
+        },
+        {
+          "id": "o2",
+          "text": "Susun satu lintasan perahu dengan mengurangi waktu pada pos yang letaknya lebih timur.",
+          "reason": "Letak geografis tidak menentukan jam mana yang salah."
+        },
+        {
+          "id": "o3",
+          "text": "Gunakan waktu tengah kedua laporan sebagai perkiraan tunggal untuk dua lokasi.",
+          "reason": "Perataan menghilangkan kemungkinan urutan kunjungan yang berbeda."
+        },
+        {
+          "id": "o1",
+          "text": "Gabungkan menjadi satu pengamatan karena lambang perahu tampak serupa.",
+          "reason": "Kemiripan lambang belum membuktikan identitas perahu."
+        }
+      ],
+      "explanation": "Simpan fakta pengamatan dan pisahkan dugaan. Tanpa mengetahui jam yang maju, dua urutan waktu masih mungkin. Tanpa identitas tambahan, jumlah perahu juga belum pasti.",
+      "correctId": "o4"
+    },
+    {
+      "id": "p01-twk-19",
+      "subtest": "TWK",
+      "topic": "Empat konsensus kebangsaan",
+      "difficulty": "sedang",
+      "stem": "Dua catatan pameran menyebut Garuda Pancasila sebagai lambang negara dan menyarankan agar semua kisah daerah memakai satu ragam budaya demi Bhinneka Tunggal Ika. Bagaimana membedakan isi Pasal 36A UUD NRI Tahun 1945 dari tafsir penyusun?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "Kedua catatan merupakan ketentuan pasal jika pameran mewakili Indonesia.",
+          "reason": "Skala pameran tidak menambahkan perintah penyeragaman."
+        },
+        {
+          "id": "o5",
+          "text": "Nama lambang termuat dalam pasal, sedangkan semboyan berasal dari tafsir penyusun.",
+          "reason": "Semboyannya juga tercantum langsung."
+        },
+        {
+          "id": "o1",
+          "text": "Pasal itu memuat lambang beserta semboyan tanpa mewajibkan budaya seragam.",
+          "reason": "Pasal menyebut identitas simbol negara tanpa mengatur bentuk cerita daerah."
+        },
+        {
+          "id": "o4",
+          "text": "Hanya semboyan yang disebut, pilihan lambang diserahkan kepada penyelenggara.",
+          "reason": "Garuda Pancasila disebut sebagai lambang negara."
+        },
+        {
+          "id": "o2",
+          "text": "Nama lambang dan ketentuan budaya seragam termuat, pilihan semboyan bebas.",
+          "reason": "Kedudukan semboyan dan isi pasal justru tertukar."
+        }
+      ],
+      "explanation": "Pasal 36A mengaitkan Garuda Pancasila dan Bhinneka Tunggal Ika. Menggunakan satu ragam budaya merupakan pilihan kurator yang tidak dapat diklaim sebagai perintah pasal itu.",
+      "correctId": "o1",
+      "sources": [
+        {
+          "label": "UUD NRI Tahun 1945 · Pasal 36A",
+          "url": "https://jdih.dpr.go.id/index/uu1945"
+        }
+      ]
+    },
+    {
+      "id": "p01-twk-20",
+      "subtest": "TWK",
+      "topic": "Empat konsensus kebangsaan",
+      "difficulty": "sukar",
+      "stem": "Forum perwakilan pedagang menyepakati dua tujuan penataan pasar, yakni jalur masuk tetap terbuka dan pedagang kecil tetap mendapat tempat. Setelah suara awal berimbang, muncul pilihan ketiga yang belum dibahas. Langkah mana paling mencerminkan sila keempat Pancasila untuk tahap ini?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "Minta pengusul ketiga memilih satu kubu agar tersedia suara penentu.",
+          "reason": "Usulan baru dijadikan tambahan suara tanpa memeriksa isinya."
+        },
+        {
+          "id": "o1",
+          "text": "Gabungkan separuh isi kedua rencana awal berdasarkan jumlah dukungan.",
+          "reason": "Pembagian setara belum memastikan kedua tujuan tetap terpenuhi."
+        },
+        {
+          "id": "o5",
+          "text": "Uji ketiga pilihan terhadap tujuan tadi bersama wakil yang membawa keberatan.",
+          "reason": "Pertimbangan bersama mendahului penetapan hasil dan mencakup keberatan."
+        },
+        {
+          "id": "o4",
+          "text": "Serahkan pilihan ketiga kepada ketua untuk diputuskan atas nama kedua pihak.",
+          "reason": "Perwakilan terputus dari pembahasan alternatif baru."
+        },
+        {
+          "id": "o2",
+          "text": "Kembalikan rencana kepada kelompok masing-masing untuk memperkuat mandat awal.",
+          "reason": "Mandat lama diperkuat tetapi keberatan lintas kelompok belum dipertemukan."
+        }
+      ],
+      "explanation": "Pembukaan UUD NRI Tahun 1945 alinea keempat memuat prinsip permusyawaratan dan perwakilan. Ketika ada alternatif baru, menilai alasannya bersama lebih sesuai daripada hanya mengubah hitungan suara.",
+      "correctId": "o5",
+      "sources": [
+        {
+          "label": "UUD NRI Tahun 1945 · Pembukaan alinea keempat",
+          "url": "https://jdih.dpr.go.id/index/uu1945"
+        }
+      ]
+    },
+    {
+      "id": "p01-twk-21",
+      "subtest": "TWK",
+      "topic": "Empat konsensus kebangsaan",
+      "difficulty": "sukar",
+      "stem": "Dua pengelola daerah menyusun jam angkutan berbeda. Seorang peserta diskusi menganggap perbedaan itu sendiri membuktikan negara federal. Peserta lain menyimpulkan bahwa otonomi membolehkan daerah mengambil semua urusan pusat. Penilaian mana paling tepat berdasarkan UUD NRI Tahun 1945?",
+      "options": [
+        {
+          "id": "o2",
+          "text": "Simpulan pertama keliru dan kedua benar jika seluruh daerah menyepakati pengambilalihan.",
+          "reason": "Kesepakatan tidak dengan sendirinya memindahkan urusan yang ditetapkan undang-undang."
+        },
+        {
+          "id": "o4",
+          "text": "Kedua simpulan melampaui bukti. Negara kesatuan mengenal otonomi dengan batas urusan.",
+          "reason": "Perbedaan lokal tidak mengubah bentuk negara atau menghapus batas kewenangan."
+        },
+        {
+          "id": "o1",
+          "text": "Simpulan kedua tepat karena otonomi seluas-luasnya memindahkan seluruh urusan ke daerah.",
+          "reason": "Ada pengecualian untuk urusan yang ditentukan sebagai urusan pusat."
+        },
+        {
+          "id": "o5",
+          "text": "Simpulan pertama tepat bila jadwal ditetapkan di daerah, yang kedua perlu dibatasi.",
+          "reason": "Penetapan lokal tidak menentukan bentuk negara."
+        },
+        {
+          "id": "o3",
+          "text": "Keduanya keliru sebab bentuk kesatuan mensyaratkan seluruh keputusan dibuat pusat.",
+          "reason": "Penolakan itu justru meniadakan ruang otonomi."
+        }
+      ],
+      "explanation": "Pasal 1 ayat (1) menetapkan bentuk negara. Pasal 18 ayat (2) dan (5) memberi ruang otonomi serta mengecualikan urusan pemerintah pusat yang ditentukan undang-undang. Keabsahan jadwal tertentu masih memerlukan aturan sektoralnya.",
+      "correctId": "o4",
+      "sources": [
+        {
+          "label": "UUD NRI Tahun 1945 · Pasal 1 ayat (1) dan Pasal 18 ayat (2) serta ayat (5)",
+          "url": "https://jdih.dpr.go.id/index/uu1945"
+        }
+      ]
+    },
+    {
+      "id": "p01-twk-22",
+      "subtest": "TWK",
+      "topic": "Empat konsensus kebangsaan",
+      "difficulty": "sukar",
+      "stem": "Dua warga negara dengan kelengkapan sama mendapat daftar syarat berbeda. Satu diminta surat tambahan karena asal keluarganya. Petugas membela diri dengan menyebut kewajiban menaati pemerintah. Pertanyaan mana paling langsung menguji pembelaan itu berdasarkan Pasal 27 ayat (1) UUD NRI Tahun 1945?",
+      "options": [
+        {
+          "id": "o2",
+          "text": "Apakah kedua warga masih sanggup memenuhi syarat sebelum tenggat?",
+          "reason": "Kemampuan memenuhi syarat tidak menjelaskan pembedaannya."
+        },
+        {
+          "id": "o4",
+          "text": "Sudah berapa lama keluarga pemohon memakai layanan yang sama?",
+          "reason": "Lama pemakaian tidak membenarkan syarat berbasis asal keluarga."
+        },
+        {
+          "id": "o5",
+          "text": "Apakah pejabat yang meminta surat telah lama bertugas di daerah itu?",
+          "reason": "Masa tugas tidak menguji persamaan di hadapan pemerintah."
+        },
+        {
+          "id": "o3",
+          "text": "Apakah syarat tambahan sudah diumumkan kepada semua warga dari daerah asal itu?",
+          "reason": "Pemberitahuan merata dalam satu kelompok belum menguji dasar perbedaan antarkelompok."
+        },
+        {
+          "id": "o1",
+          "text": "Apa dasar pembedaan bagi dua warga dengan kedudukan hukum yang sebanding?",
+          "reason": "Kewajiban menaati hukum dibaca bersama persamaan kedudukan."
+        }
+      ],
+      "explanation": "Pasal 27 ayat (1) memuat persamaan kedudukan warga dalam hukum dan pemerintahan serta kewajiban menjunjungnya. Menyebut kewajiban saja tidak menjawab alasan perlakuan berbeda.",
+      "correctId": "o1",
+      "sources": [
+        {
+          "label": "UUD NRI Tahun 1945 · Pasal 27 ayat (1)",
+          "url": "https://jdih.dpr.go.id/index/uu1945"
+        }
+      ]
+    },
+    {
+      "id": "p01-twk-23",
+      "subtest": "TWK",
+      "topic": "Empat konsensus kebangsaan",
+      "difficulty": "sedang",
+      "stem": "Balai bersama memiliki dua ruang yang dapat dipakai beribadah. Setiap kelompok mendapat durasi sama, tetapi satu kelompok selalu mendapat jam saat pintu balai masih terkunci. Pengelola bisa menyesuaikan akses tanpa menggeser jadwal. Penilaian mana paling sesuai dengan jaminan dalam Pasal 29 ayat (2) UUD NRI Tahun 1945?",
+      "options": [
+        {
+          "id": "o5",
+          "text": "Bandingkan total jam yang dialokasikan setiap bulan sebagai ukuran akhir kebebasan.",
+          "reason": "Total waktu mengabaikan jam yang tidak bisa digunakan."
+        },
+        {
+          "id": "o2",
+          "text": "Gilir jam terkunci antarkelompok agar kendala dialami bergantian.",
+          "reason": "Hambatan dibagi alih-alih diselesaikan meski akses dapat diatur."
+        },
+        {
+          "id": "o4",
+          "text": "Periksa apakah tiap kelompok benar-benar dapat masuk selama jadwal ibadahnya.",
+          "reason": "Durasi di atas kertas tidak bermakna jika akses terhalang."
+        },
+        {
+          "id": "o3",
+          "text": "Alihkan jam tidak terpakai kepada kelompok dengan angka kehadiran lebih tinggi.",
+          "reason": "Rendahnya kehadiran mungkin justru akibat pintu terkunci."
+        },
+        {
+          "id": "o1",
+          "text": "Pertahankan jadwal karena pintu terkunci untuk setiap orang pada jam tersebut.",
+          "reason": "Aturan yang sama menutup seluruh waktu satu kelompok saja."
+        }
+      ],
+      "explanation": "Pasal 29 ayat (2) menjamin kemerdekaan penduduk untuk beribadat. Dalam kasus ini, yang diuji adalah apakah kesempatan nyata tersedia. Pasal itu tidak menentukan jadwal balai.",
+      "correctId": "o4",
+      "sources": [
+        {
+          "label": "UUD NRI Tahun 1945 · Pasal 29 ayat (2)",
+          "url": "https://jdih.dpr.go.id/index/uu1945"
+        }
+      ]
+    },
+    {
+      "id": "p01-twk-24",
+      "subtest": "TWK",
+      "topic": "Empat konsensus kebangsaan",
+      "difficulty": "sukar",
+      "stem": "Editor museum menyebut penerjemahan cerita rakyat ke bahasa Indonesia membuat pencatatan bahasa asal tak lagi bernilai bagi negara. Editor lain ingin menyebut semua bahasa koleksi sebagai bahasa negara. Rumusan mana mengoreksi keduanya sesuai UUD NRI Tahun 1945?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "Semua bahasa koleksi memperoleh kedudukan yang sama jika dipakai dalam kegiatan budaya nasional.",
+          "reason": "Kedudukan sebagai kekayaan budaya berbeda dari bahasa negara."
+        },
+        {
+          "id": "o1",
+          "text": "Bahasa negara menggantikan fungsi pemeliharaan bahasa asal setelah cerita dialihbahasakan.",
+          "reason": "Penerjemahan isi tidak meniadakan perhatian terhadap bahasa asal."
+        },
+        {
+          "id": "o4",
+          "text": "Bahasa negara ialah bahasa Indonesia. Bahasa daerah termasuk kekayaan budaya nasional.",
+          "reason": "Dua kedudukan itu dapat berjalan bersama."
+        },
+        {
+          "id": "o2",
+          "text": "Bahasa daerah menjadi bahasa negara ketika digunakan dalam koleksi museum milik pemerintah.",
+          "reason": "Kepemilikan koleksi tidak mengubah status bahasa."
+        },
+        {
+          "id": "o5",
+          "text": "Pemeliharaan bahasa daerah menjadi kewajiban warga asal setelah tersedia terjemahan nasional.",
+          "reason": "Peran negara tidak berakhir dengan penerjemahan."
+        }
+      ],
+      "explanation": "Baca Pasal 36 untuk kedudukan bahasa Indonesia dan Pasal 32 ayat (2) untuk penghormatan serta pemeliharaan bahasa daerah. Keduanya tidak menetapkan bahasa pengantar tunggal untuk semua koleksi.",
+      "correctId": "o4",
+      "sources": [
+        {
+          "label": "UUD NRI Tahun 1945 · Pasal 32 ayat (2) dan Pasal 36",
+          "url": "https://jdih.dpr.go.id/index/uu1945"
+        }
+      ]
+    },
+    {
+      "id": "p01-twk-25",
+      "subtest": "TWK",
+      "topic": "Bahasa Indonesia",
+      "difficulty": "sedang",
+      "stem": "Pengumuman berbunyi, “Pada Rabu loket tutup. Pengajuan daring tetap diterima, kecuali permintaan penggantian kartu yang memerlukan foto baru. Permintaan dengan foto tersimpan mengikuti alur daring biasa.” Nia mengganti kartu memakai foto tersimpan dan Rio mengajukan kartu pertama. Apa yang dapat dipastikan pada Rabu?",
+      "options": [
+        {
+          "id": "o3",
+          "text": "Keduanya dapat mengajukan secara daring, waktu selesai belum disebutkan.",
+          "reason": "Nia mendapat penegasan dan Rio tidak termasuk pengecualian penggantian."
+        },
+        {
+          "id": "o5",
+          "text": "Hanya Nia yang dapat mengajukan karena foto Rio belum tersimpan.",
+          "reason": "Syarat pengecualian menyangkut penggantian kartu."
+        },
+        {
+          "id": "o1",
+          "text": "Keduanya dapat mengambil kartu setelah pengajuan daring diterima.",
+          "reason": "Penerimaan pengajuan tidak sama dengan pengambilan kartu."
+        },
+        {
+          "id": "o2",
+          "text": "Hanya Rio yang dapat mengajukan karena Nia mengganti kartu.",
+          "reason": "Foto tersimpan mengeluarkan Nia dari pengecualian."
+        },
+        {
+          "id": "o4",
+          "text": "Nia dapat mengajukan, sedangkan jalur untuk Rio baru tersedia saat loket buka.",
+          "reason": "Penutupan loket tidak menutup jalur umum kartu pertama."
+        }
+      ],
+      "explanation": "Periksa dua batas pada kata kecuali. Permintaan harus berupa penggantian dan memerlukan foto baru. Tak satu pun dari dua pemohon memenuhi keduanya.",
+      "correctId": "o3"
+    },
+    {
+      "id": "p01-twk-26",
+      "subtest": "TWK",
+      "topic": "Bahasa Indonesia",
+      "difficulty": "sedang",
+      "stem": "Catatan awal menyebut bahwa alat diperiksa di ruang uji sebelum dikirim ke gudang. Kalimat mana mempertahankan urutan, tempat, dan penulisan kata depan yang benar?",
+      "options": [
+        {
+          "id": "o2",
+          "text": "Setelah diperiksa di ruang uji, alat dikirim kegudang.",
+          "reason": "Kata depan ke harus terpisah dari gudang."
+        },
+        {
+          "id": "o4",
+          "text": "Setelah diperiksa di gudang, alat dikirim ke ruang uji.",
+          "reason": "Asal dan tujuan bertukar walau ejaan tepat."
+        },
+        {
+          "id": "o1",
+          "text": "Setelah diperiksa di ruang uji, alat dikirim ke gudang.",
+          "reason": "Lokasi pemeriksaan dan arah pengiriman tepat."
+        },
+        {
+          "id": "o3",
+          "text": "Setelah dikirim ke gudang, alat diperiksa di ruang uji.",
+          "reason": "Penulisan benar tetapi urutan berbalik."
+        },
+        {
+          "id": "o5",
+          "text": "Setelah diperiksa diruang uji, alat dikirim ke gudang.",
+          "reason": "Penanda lokasi di harus dipisahkan dari ruang."
+        }
+      ],
+      "explanation": "Menurut EYD V bagian Kata Depan, di dan ke yang menunjukkan tempat atau tujuan ditulis terpisah. Periksa juga kejadian mana yang mendahului pengiriman.",
+      "correctId": "o1",
+      "sources": [
+        {
+          "label": "EYD V · Penulisan Kata, D. Kata Depan",
+          "url": "https://ejaan.kemendikdasmen.go.id/eyd/penulisan-kata/kata-depan/"
+        }
+      ]
+    },
+    {
+      "id": "p01-twk-27",
+      "subtest": "TWK",
+      "topic": "Bahasa Indonesia",
+      "difficulty": "sukar",
+      "stem": "Pernyataan laporan berbunyi, “Jumlah kunjungan Selasa naik dari 40 menjadi 52 sejak jam buka ditambah. Pada pekan yang sama dua kelas mulai berkunjung wajib. Jumlah pengunjung unik belum dihitung.” Ringkasan mana paling setia pada laporan?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Tambahan jam buka menarik 12 pengunjung baru di luar dua kelas wajib.",
+          "reason": "Orang unik dan kontribusi kelas belum diketahui."
+        },
+        {
+          "id": "o4",
+          "text": "Pertambahan 30 persen pengunjung unik terjadi sejak dua kelas dijadwalkan.",
+          "reason": "Rasio berlaku pada kunjungan, bukan jumlah orang berbeda."
+        },
+        {
+          "id": "o3",
+          "text": "Kunjungan bebas meningkat 12 kali meski dua kelas kini diwajibkan hadir.",
+          "reason": "Data tidak memisahkan jenis kunjungan dan kenaikannya bukan dua belas kali lipat."
+        },
+        {
+          "id": "o2",
+          "text": "Ada 12 kunjungan tambahan pada Selasa bersamaan dengan dua perubahan kegiatan.",
+          "reason": "Perubahan jumlah dan waktunya benar tanpa menetapkan penyebab."
+        },
+        {
+          "id": "o5",
+          "text": "Dua kelas wajib menyumbang seluruh selisih kunjungan Selasa pada masa uji.",
+          "reason": "Besarnya kontribusi kelas tidak tersedia."
+        }
+      ],
+      "explanation": "Selisih 52 − 40 adalah 12 kunjungan. Dua perubahan berlangsung bersamaan. Laporan tidak memisahkan efek keduanya dan tidak menghitung orang unik.",
+      "correctId": "o2"
+    },
+    {
+      "id": "p01-twk-28",
+      "subtest": "TWK",
+      "topic": "Bahasa Indonesia",
+      "difficulty": "sedang",
+      "stem": "Maksud memo ialah koordinator meminta pemeriksaan ulang, petugas kemudian menghubungi pemasok, dan pemasok akhirnya mengirim pengganti. Revisi mana menjaga pelaku dan urutan secara tegas?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Petugas meminta pemeriksaan ulang kepada koordinator lalu menghubungi pemasok yang mengirim pengganti.",
+          "reason": "Petugas menjadi pihak yang meminta pemeriksaan."
+        },
+        {
+          "id": "o5",
+          "text": "Setelah koordinator meminta pemeriksaan ulang, petugas menghubungi pemasok lalu mengirim pengganti.",
+          "reason": "Pelaku pengiriman masih petugas."
+        },
+        {
+          "id": "o4",
+          "text": "Setelah petugas menghubungi pemasok, koordinator meminta pemeriksaan ulang. Pemasok kemudian mengirim pengganti.",
+          "reason": "Permintaan terjadi sesudah kontak."
+        },
+        {
+          "id": "o3",
+          "text": "Atas permintaan koordinator, pemasok menghubungi petugas untuk memeriksa ulang pengganti yang sudah dikirim.",
+          "reason": "Arah kontak dan urutan pengiriman berubah."
+        },
+        {
+          "id": "o2",
+          "text": "Koordinator meminta pemeriksaan ulang. Petugas menghubungi pemasok sesudahnya. Pemasok lantas mengirim pengganti.",
+          "reason": "Subjek pengiriman adalah pemasok dan urutannya jelas."
+        }
+      ],
+      "explanation": "Susun tiga pasangan pelaku dan tindakan. Frasa atas permintaan menunjukkan pemrakarsa. Kata yang setelah pemasok menghubungkan pengiriman dengan pemasok.",
+      "correctId": "o2"
+    },
+    {
+      "id": "p01-twk-29",
+      "subtest": "TWK",
+      "topic": "Bahasa Indonesia",
+      "difficulty": "sukar",
+      "stem": "Petugas hanya menutup loket jika seluruh nomor telah dipanggil. Pilih kalimat yang mempertahankan syarat perlu tersebut tanpa menambahkan janji bahwa loket langsung tutup, serta mengikuti kaidah koma.",
+      "options": [
+        {
+          "id": "o5",
+          "text": "Jika masih ada nomor yang belum dipanggil petugas tidak menutup loket.",
+          "reason": "Batas anak kalimat di depan perlu diberi koma."
+        },
+        {
+          "id": "o3",
+          "text": "Jika masih ada nomor yang belum dipanggil, petugas tidak menutup loket.",
+          "reason": "Syarat perlu dinyatakan dari sisi ketika syarat itu belum terpenuhi."
+        },
+        {
+          "id": "o2",
+          "text": "Jika petugas tidak menutup loket, masih ada nomor yang belum dipanggil.",
+          "reason": "Loket juga dapat tetap buka karena alasan lain."
+        },
+        {
+          "id": "o1",
+          "text": "Jika semua nomor telah dipanggil, petugas langsung menutup loket.",
+          "reason": "Kalimat menambahkan jaminan waktu penutupan."
+        },
+        {
+          "id": "o4",
+          "text": "Petugas tidak menutup loket, jika masih ada nomor yang belum dipanggil.",
+          "reason": "Anak kalimat di belakang dipisahkan dengan koma."
+        }
+      ],
+      "explanation": "Penutupan mengharuskan semua nomor telah dipanggil. Satu nomor tersisa cukup untuk mencegah penutupan. EYD V bagian Tanda Koma butir 3–4 memisahkan anak kalimat yang mendahului induk kalimat dengan koma.",
+      "correctId": "o3",
+      "sources": [
+        {
+          "label": "EYD V · Penggunaan Tanda Baca, B. Tanda Koma butir 3–4",
+          "url": "https://ejaan.kemendikdasmen.go.id/eyd/penggunaan-tanda-baca/tanda-koma/"
+        }
+      ]
+    },
+    {
+      "id": "p01-twk-30",
+      "subtest": "TWK",
+      "topic": "Bahasa Indonesia",
+      "difficulty": "sukar",
+      "stem": "Siaran internal menyatakan, “Petugas membantu pemindaian hanya atas permintaan pemohon. Berkas yang dipindai petugas perlu disetujui pemohon sebelum dikirim, kecuali salinan yang dikirim kembali kepada pemohon itu sendiri.” Pemohon meminta bantuan dan hasilnya akan dikirim ke unit verifikasi serta ke alamatnya sendiri. Apa implikasinya?",
+      "options": [
+        {
+          "id": "o4",
+          "text": "Persetujuan masih diperlukan untuk pengiriman ke unit verifikasi.",
+          "reason": "Pengecualian berlaku pada tujuan pengiriman tertentu saja."
+        },
+        {
+          "id": "o2",
+          "text": "Persetujuan diperlukan untuk salinan pribadi saja karena dikirim ke luar unit.",
+          "reason": "Keterangan kecuali justru menyebut penerima salinan pribadi."
+        },
+        {
+          "id": "o3",
+          "text": "Kedua salinan bebas persetujuan jika dikirim dalam satu kali pengiriman.",
+          "reason": "Kesamaan waktu tidak mengubah tujuan masing-masing salinan."
+        },
+        {
+          "id": "o1",
+          "text": "Permintaan bantuan sudah mencakup persetujuan untuk kedua pengiriman.",
+          "reason": "Meminta pemindaian dan menyetujui pengiriman merupakan dua tindakan."
+        },
+        {
+          "id": "o5",
+          "text": "Keduanya memerlukan persetujuan karena petugas yang melakukan pemindaian.",
+          "reason": "Pengecualian bagi pemohon sendiri terlewat."
+        }
+      ],
+      "explanation": "Baca aturan menurut urutan tindakan. Permintaan mengizinkan bantuan. Untuk pengiriman, uji tujuan setiap salinan secara terpisah. Hanya salinan kembali kepada pemohon yang dikecualikan.",
+      "correctId": "o4"
+    }
+  ]
+}

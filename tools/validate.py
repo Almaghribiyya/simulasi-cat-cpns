@@ -201,6 +201,19 @@ def validate_release(entry, version, release, rulebook, progress=False, strict_p
         except (ValueError, TypeError, KeyError, ET.ParseError, OSError) as error:
             ident = question.get("id", "?") if isinstance(question, dict) else "?"
             errors.append(f"{ident}: {error}")
+    if "studyGuide" in release:
+        try:
+            guide = read_json(release["studyGuide"])
+            require(guide["packageId"] == entry["id"] and guide["version"] == version,
+                    "Identitas panduan belajar tidak sesuai dengan versi paket")
+            items = guide["items"]
+            require(isinstance(items, dict) and set(items) == ids, "ID panduan belajar tidak cocok dengan bank soal")
+            for ident, item in items.items():
+                require(isinstance(item, dict) and nonempty(item.get("tip")) and nonempty(item.get("basics")),
+                        f"{ident}: Tips atau materi prasyarat kosong")
+                require(item["tip"].strip() != item["basics"].strip(), f"{ident}: Tips sama dengan materi prasyarat")
+        except (ValueError, TypeError, KeyError, OSError) as error:
+            errors.append(f"{release['studyGuide']}: {error}")
     status = entry["status"]
     if entry["current"] != version:
         status = "kandidat" if strict_positions else "arsip"

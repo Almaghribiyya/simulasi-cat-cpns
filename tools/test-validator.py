@@ -63,6 +63,25 @@ class ValidatorTest(unittest.TestCase):
             validate.main()
         return output.getvalue()
 
+    def test_study_guide_matches_release_and_questions(self):
+        catalog = json.loads((self.root / "data/paket.json").read_text(encoding="utf-8"))
+        path = "data/panduan.json"
+        catalog["packages"][0]["versions"]["v1"]["studyGuide"] = path
+        self.write("data/paket.json", catalog)
+        items = {q["id"]: {"tip": "Uji langkahnya", "basics": q["topic"]}
+                 for q in self.banks["paket-01"]["questions"]}
+        guide = {"packageId": "paket-01", "version": "v1", "items": items}
+        self.write(path, guide)
+        self.assertIn("Katalog valid", self.run_validator([]))
+        self.write(path, dict(guide, version="v2"))
+        self.assertIn("Identitas panduan", self.run_validator([], expect_error=True))
+        items["paket-01-hitung"]["basics"] = " "
+        self.write(path, guide)
+        self.assertIn("materi prasyarat kosong", self.run_validator([], expect_error=True))
+        del items["paket-01-hitung"]
+        self.write(path, guide)
+        self.assertIn("ID panduan belajar", self.run_validator([], expect_error=True))
+
     def test_progress_and_strict_quota(self):
         bank = self.banks["paket-02"]
         bank["questions"].pop()

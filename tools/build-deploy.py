@@ -21,6 +21,9 @@ def public_bank_files(catalog):
             continue
 
         for release in entry["versions"].values():
+            if guide := release.get("studyGuide"):
+                require(guide.startswith("data/paket-01-"), f"Panduan di luar jalur publik: {guide}")
+                files.add(guide)
             for path in release["files"]:
                 require(path.startswith("data/paket-01-"), f"Bank Paket 01 di luar jalur publik: {path}")
                 files.add(path)
