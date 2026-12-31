@@ -12,6 +12,7 @@ if (!browser) throw new Error("Jalankan dengan path Chrome atau Chromium sebagai
 const { values: args } = parseArgs({ args: flags, options: {
   paket: { type: "string", default: "paket-01" },
   version: { type: "string" },
+  previous: { type: "string" },
   draft: { type: "boolean" },
   fixture: { type: "boolean" },
   images: { type: "string" },
@@ -22,7 +23,7 @@ const readJSON = async path => JSON.parse(await readFile(join(root, path), "utf8
 const originalCatalog = await readJSON("data/paket.json");
 const catalog = structuredClone(originalCatalog);
 const rules = await readJSON("data/aturan.json");
-const overrides = {};
+const overrides = { "/data/paket.json": catalog };
 const selectedEntry = catalog.packages.find(entry => entry.id === args.paket);
 const oldEntry = catalog.packages.find(entry => entry.id === "paket-01");
 
@@ -58,7 +59,6 @@ assert.equal(selectedEntry?.status, args.draft && !revisionPreview ? "draft" : "
 if (args.draft) {
   selectedEntry.current = args.version ?? selectedEntry.current;
   selectedEntry.status = "active";
-  overrides["/data/paket.json"] = catalog;
 }
 const release = selectedEntry.versions?.[selectedEntry.current];
 const rule = rules.versions[release?.ruleVersion];
@@ -226,6 +226,35 @@ const goHome = async tab => {
   await tab.click("nav a[href='#beranda']");
   await tab.heading("CAT SKD CPNS 2026");
 };
+
+async function checkButtonRows(tab, width, groups) {
+  await tab.send("Emulation.setDeviceMetricsOverride", {
+    width, height: 844, deviceScaleFactor: 1, mobile: width <= 480,
+  });
+  const failures = await tab.run(selectors => {
+    const issues = [];
+    if (document.documentElement.scrollWidth > innerWidth) issues.push("halaman melebar");
+    for (const selector of selectors) {
+      for (const group of document.querySelectorAll(selector)) {
+        const box = group.getBoundingClientRect();
+        const buttons = [...group.querySelectorAll(":scope > .button")].filter(button => button.getClientRects().length);
+        const rects = buttons.map(button => button.getBoundingClientRect());
+        for (const [index, rect] of rects.entries()) {
+          if (rect.left < box.left - 1 || rect.right > box.right + 1) {
+            issues.push(buttons[index].textContent + " melewati wadah");
+          }
+          for (const other of rects.slice(index + 1)) {
+            const horizontalGap = Math.max(rect.left - other.right, other.left - rect.right);
+            const verticalGap = Math.max(rect.top - other.bottom, other.top - rect.bottom);
+            if (Math.max(horizontalGap, verticalGap) < 6) issues.push(selector + " memiliki tombol berimpitan");
+          }
+        }
+      }
+    }
+    return issues;
+  }, groups);
+  assert.deepEqual(failures, [], `Tata letak tombol pada ${width} px`);
+}
 
 try {
   const portFile = join(profile, "python-port");
@@ -410,6 +439,9 @@ try {
   await tab.clickText("Selesaikan ujian");
   await tab.until(blank => document.querySelector("#modal[open] p")?.textContent.includes(`${blank} soal kosong dan 2 soal ditandai`),
     "konfirmasi data sesi", count - answeredCount);
+  for (const width of [320, 390, 768, 1366]) {
+    await checkButtonRows(tab, width, [".exam-actions", ".exam-footer", "#modal .actions", "#modal .attention-actions"]);
+  }
   await tab.clickText("Ke soal ditandai berikutnya", "#modal");
   await tab.heading(questionHeading(2));
   await tab.clickText("Ke soal ditandai berikutnya");
@@ -421,6 +453,8 @@ try {
   await tab.until(() => document.activeElement.matches(".exam-actions .primary") &&
     !document.querySelector("#modal").open, "fokus kembali dari dialog selesai");
   await tab.clickText("Selesaikan ujian");
+  assert.equal(await tab.run(() => document.querySelectorAll(".study-note").length), 0);
+  if (release.studyGuide) assert.ok(!events.includes(base + "/" + release.studyGuide));
   await tab.clickText("Ya, selesaikan", "#modal");
   await tab.heading(`Hasil ${title}`);
   await peer.heading(`Hasil ${title}`);
@@ -430,6 +464,16 @@ try {
   assert.equal(final.packageVersion, selectedEntry.current);
   assert.equal(final.result.total, expectedTotal);
   assert.equal(final.result.subtests.TKP.points, 9);
+  for (const width of [320, 390, 768, 1366]) {
+    await checkButtonRows(tab, width, [".result-actions", ".all-subtests"]);
+    const gap = await tab.run(() => document.querySelector(".result-actions").getBoundingClientRect().top -
+      document.querySelector(".training-goal").getBoundingClientRect().bottom);
+    assert.ok(gap >= 16, `Kotak target berimpitan dengan tombol hasil pada ${width} px`);
+    if (width === 390 || width === 1366) {
+      await tab.run(() => document.querySelector(".training-goal").scrollIntoView({ block: "center" }));
+      await tab.image(`tombol-hasil-${width}`);
+    }
+  }
   await tab.click(".review-item summary");
   await tab.until((letter) => document.querySelector(".review-body .notice")?.textContent.includes(`Kunci ${letter}`),
     "huruf kunci sesuai urutan bank", "ABCDE"[keyed.options.findIndex(option => option.id === picked)]);
@@ -443,6 +487,29 @@ try {
       "huruf kunci TIU-07 di ulasan", item, bestLetter);
     assert.deepEqual(await tab.run(selector => [...document.querySelectorAll(`${selector} .review-options li > p:last-child`)]
       .map(node => node.textContent), item), hypothesis.options.map(option => option.reason));
+  }
+  await tab.run(() => document.querySelectorAll(".review-item").forEach(item => { item.open = true; }));
+  await tab.until(n => document.querySelectorAll(".study-note:not([hidden])").length === n,
+    "panduan belajar untuk semua nomor", count);
+  const notes = await tab.run(() => [...document.querySelectorAll(".study-note")].map(note =>
+    [...note.querySelectorAll("dd")].map(node => node.textContent)));
+  assert.ok(notes.every(values => values.length === 2 && values.every(value => value.trim())));
+  if (release.studyGuide) {
+    const { items } = await readJSON(release.studyGuide);
+    assert.deepEqual(notes, questions.map(q => [items[q.id].tip, items[q.id].basics]));
+  }
+  const series = questions.findIndex(q => q.topic === "Deret angka");
+  if (series >= 0) {
+    await tab.run(n => {
+      for (const item of document.querySelectorAll(".review-item")) item.open = Number(item.dataset.number) === n;
+      document.querySelector(".review-item[open]").scrollIntoView();
+    }, series + 1);
+    await tab.image("pembahasan-deret");
+    await tab.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+    await tab.run(() => document.querySelector(".review-item[open] .study-note").scrollIntoView({ block: "center" }));
+    assert.ok(await tab.run(() => document.documentElement.scrollWidth <= innerWidth));
+    await tab.image("pembahasan-ponsel");
+    await tab.send("Emulation.setDeviceMetricsOverride", { width: 1366, height: 768, deviceScaleFactor: 1, mobile: false });
   }
   const filter = (id, value) => tab.run((selector, next) => {
     const field = document.querySelector(selector);
@@ -484,6 +551,11 @@ try {
   await tab.send("Page.navigate", { url: base + "/#riwayat" });
   await tab.heading("Riwayat latihan");
   assert.equal(await tab.run(() => document.querySelectorAll(".history-list li").length), 2);
+  await tab.click(".history-list .actions button");
+  for (const width of [320, 390, 768, 1366]) {
+    await checkButtonRows(tab, width, [".history-list .actions", "#modal .actions"]);
+  }
+  await tab.clickText("Batal", "#modal");
   await tab.clickText("Buka hasil");
   await tab.heading(`Hasil ${title}`);
   assert.deepEqual(await tab.run(session), final);
@@ -516,8 +588,19 @@ try {
   await tab.until(() => !document.querySelector(".recovery"), "pemulihan satu catatan rusak");
   assert.equal((await tab.run(records)).length, 2);
 
-  const priorEntry = revisionPreview ? originalCatalog.packages.find(entry => entry.id === args.paket) : oldEntry;
-  if (args.draft && (args.paket !== priorEntry.id || selectedEntry.current !== priorEntry.current)) {
+  const previousCatalog = structuredClone(originalCatalog);
+  const priorId = args.draft && !revisionPreview && !args.previous ? oldEntry.id : args.paket;
+  const priorEntry = previousCatalog.packages.find(entry => entry.id === priorId);
+  if (args.previous) {
+    assert.ok(Object.hasOwn(priorEntry.versions, args.previous) && args.previous !== selectedEntry.current,
+      "Pilih versi arsip lain untuk --previous");
+    priorEntry.current = args.previous;
+    priorEntry.status = "active";
+  } else if (!args.draft) {
+    const versions = Object.keys(priorEntry.versions);
+    priorEntry.current = versions[versions.indexOf(selectedEntry.current) - 1] ?? selectedEntry.current;
+  }
+  if (args.paket !== priorEntry.id || selectedEntry.current !== priorEntry.current) {
     const oldVersion = priorEntry.current;
     const oldRule = priorEntry.versions[oldVersion].ruleVersion;
     const oldFile = await readJSON(priorEntry.versions[oldVersion].files[0]);
@@ -525,15 +608,16 @@ try {
     const oldCount = rules.versions[oldRule].questionCount;
     const oldHeading = n => `Soal ${n} dari ${oldCount}`;
     // Seed old sessions on the same origin before making the candidate visible again.
-    overrides["/data/paket.json"] = originalCatalog;
+    overrides["/data/paket.json"] = previousCatalog;
     await writeFile(overlay, JSON.stringify(overrides));
-    await tab.send("Page.reload");
+    await tab.send("Page.reload", { ignoreCache: true });
     await tab.heading("Riwayat latihan");
     const openOld = async () => {
       await goHome(tab);
       await tab.click(`.catalog a[href="#paket/${priorEntry.id}"]`);
       await tab.clickText("Mulai simulasi");
       await tab.heading(oldHeading(1));
+      assert.equal((await tab.run(session)).packageVersion, oldVersion);
       await tab.click(radio(firstOld.correctId));
       await tab.until(id => document.querySelector(".selected input")?.value === id, "jawaban versi lama", firstOld.correctId);
       await tab.clickText("◇ Tandai ragu-ragu");
@@ -558,7 +642,7 @@ try {
     }
     overrides["/data/paket.json"] = catalog;
     await writeFile(overlay, JSON.stringify(overrides));
-    await tab.send("Page.reload");
+    await tab.send("Page.reload", { ignoreCache: true });
     await tab.heading(oldHeading(2));
     assert.deepEqual(await tab.run(session), oldActive);
     await tab.click('[aria-label^="Soal 1,"]');
@@ -578,6 +662,20 @@ try {
       "pembahasan versi lama", firstOld.stem);
     await tab.until(letter => document.querySelector(".review-body .notice")?.textContent.includes(`Kunci ${letter}`),
       "huruf kunci pada pembahasan versi lama", oldLetter);
+    if (!priorEntry.versions[oldVersion].studyGuide) {
+      await tab.until(() => document.querySelector(".study-note dt")?.textContent === "Tips submateri",
+        "panduan umum pada riwayat tanpa panduan khusus");
+    } else {
+      const archive = priorEntry.versions[oldVersion];
+      const { items } = await readJSON(archive.studyGuide);
+      const archivedQuestions = (await Promise.all(archive.files.map(readJSON))).flatMap(file => file.questions);
+      await tab.run(() => document.querySelectorAll(".review-item").forEach(item => { item.open = true; }));
+      await tab.until(n => document.querySelectorAll(".study-note:not([hidden])").length === n,
+        "panduan belajar versi arsip", oldCount);
+      const archivedNotes = await tab.run(() => [...document.querySelectorAll(".study-note")].map(note =>
+        [...note.querySelectorAll("dd")].map(node => node.textContent)));
+      assert.deepEqual(archivedNotes, archivedQuestions.map(q => [items[q.id].tip, items[q.id].basics]));
+    }
     await tab.clickText("Buka riwayat");
     await tab.heading("Riwayat latihan");
     assert.equal(await tab.run(() => document.querySelectorAll(".history-list li").length), 4);
@@ -610,7 +708,8 @@ try {
   assert.ok(release.files.every(path => resources.includes(base + "/" + path)));
   assert.ok(resources.every(url => url.startsWith(base + "/")), "Permintaan aset eksternal");
   const permittedFiles = new Set(catalog.packages.filter(entry => entry.status === "active")
-    .flatMap(entry => Object.values(entry.versions).flatMap(version => version.files)));
+    .flatMap(entry => Object.values(entry.versions).flatMap(version =>
+      version.studyGuide ? [...version.files, version.studyGuide] : version.files)));
   const banks = resources.map(url => new URL(url).pathname.slice(1))
     .filter(path => path.startsWith("data/") && !["data/paket.json", "data/aturan.json"].includes(path));
   assert.ok(banks.every(path => permittedFiles.has(path)), "Bank slot kosong diminta");

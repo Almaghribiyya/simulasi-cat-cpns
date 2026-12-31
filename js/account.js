@@ -2,7 +2,7 @@ import { button, h, heading, link } from "./view.js";
 
 let authReady;
 
-function loadAuth() {
+export function loadAuth() {
   authReady ??= (async () => {
     const response = await fetch("/api/auth/config");
     if (!response.ok) throw new Error("Konfigurasi login belum dapat dimuat.");
@@ -46,13 +46,14 @@ function signInError(error) {
   }
 }
 
-export function accountPage() {
+export function accountPage(entry) {
   const status = h("p", { role: "status" }, "Memuat layanan akun…");
   const actions = h("div", { class: "actions" });
   const page = h("div", { class: "narrow" },
     link("← Kembali ke beranda", "#beranda", "back"), heading("Akun", "Login Google"),
     h("section", { class: "panel account-panel" }, status, actions,
-      h("p", { class: "muted" }, "Paket 01 dapat dimainkan tanpa login. Riwayat latihan Paket 01 tersimpan di browser ini.")));
+      h("p", { class: "muted" }, "Paket 01 bisa dicoba tanpa login. Riwayat tersimpan di browser ini. Kelola skor yang dibagikan di halaman ",
+        link("Peringkat", "#peringkat"), ".")));
   let disposed = false;
   let unsubscribe;
   let pending;
@@ -102,7 +103,10 @@ export function accountPage() {
         show("Memverifikasi akun…", signOut);
         try {
           await syncAccount(user, controller.signal);
-          if (!controller.signal.aborted) show(`Masuk sebagai ${user.email || user.displayName || "pengguna Google"}.`, signOut);
+          if (!controller.signal.aborted) show(`Masuk sebagai ${user.email || user.displayName || "pengguna Google"}.`,
+            entry ? link("Kembali ke " + entry.title, "#paket/" + entry.id, "button primary")
+              : link("Pilih paket", "#katalog", "button primary"),
+            link("Lihat peringkat", "#peringkat", "button"), signOut);
         } catch (error) {
           if (!controller.signal.aborted) show(error.message,
             button("Coba lagi", () => update(auth.currentUser), "button primary"), signOut);

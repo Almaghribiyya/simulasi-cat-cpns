@@ -1,8 +1,10 @@
 import { setup, loadPackage } from "./config.js";
 import { matchesReview, reviewData } from "./score.js";
+import { loadStudyGuide, studyNote } from "./study.js";
 import { remaining, savedRecords, sessionStore, storagePrefix, verifySession } from "./session.js";
 import { h, button, link, assetImage, heading, formatClock, formatDate, letter, sourceLinks } from "./view.js";
 import { accountPage } from "./account.js";
+import { rankingPage, rankingPanel, saveProgress, startRanked } from "./leaderboard.js";
 
 const main = document.querySelector("#app");
 const modal = document.querySelector("#modal");
@@ -13,7 +15,7 @@ let routeRevision = 0;
 let exam;
 let notice;
 let opening = false;
-let closeAccount;
+let closePage;
 
 function setContent(content, focus = true) {
   main.replaceChildren(content);
@@ -32,7 +34,7 @@ function storageError(error) {
 
 function dialog(title, content, actions) {
   if (modal.open) modal.close();
-  modal.replaceChildren(h("h2", { id: "modal-title" }, title), content, h("div", { class: "actions" }, actions));
+  modal.replaceChildren(h("h2", { id: "modal-title" }, title), content, h("div", { class: "actions dialog-actions" }, actions));
   modal.showModal();
 }
 
@@ -101,27 +103,35 @@ function home() {
   if (location.hash === "#katalog") document.querySelector("#katalog").scrollIntoView();
 }
 
-async function begin(pack) {
+async function begin(pack, ranked) {
   if (opening) return;
   opening = true;
+  const route = routeRevision;
+  let online;
   try {
-    const record = await store.start(pack);
-    go(`#percobaan/${record.id}`);
+    if (ranked) {
+      showNotice("Menyiapkan sesi daring…");
+      online = await startRanked(pack);
+      if (route !== routeRevision) return;
+    }
+    const record = await store.start(pack, online);
+    if (route === routeRevision) go(`#percobaan/${record.id}`);
   } catch (error) {
-    showNotice(storageError(error), true);
+    if (route === routeRevision) showNotice(ranked && !online ? error.message : storageError(error), true);
   } finally {
     opening = false;
   }
 }
 
 function instructions(pack) {
+  const ranked = config.catalog.online && pack.entry.access === "free" ? h("input", { type: "checkbox" }) : null;
   const previous = savedRecords().records.find((record) =>
     record.status === "active" && record.packageId === pack.entry.id);
   const startNew = () => {
-    if (!previous) return begin(pack);
+    if (!previous) return begin(pack, ranked?.checked);
     dialog("Mulai percobaan baru?", h("p", {}, "Sesi sebelumnya tetap tersimpan dan waktunya terus berjalan."), [
       button("Kembali", closeDialog),
-      button("Mulai percobaan baru", () => { closeDialog(); begin(pack); }, "button primary"),
+      button("Mulai percobaan baru", () => { closeDialog(); begin(pack, ranked?.checked); }, "button primary"),
     ]);
   };
   setContent(h("div", { class: "narrow" },
@@ -138,6 +148,10 @@ function instructions(pack) {
         h("li", {}, "Anda dapat melompat nomor, mengganti atau menghapus jawaban, dan menandai soal ragu-ragu. Jawaban dan tanda tersimpan di browser ini."),
         h("li", {}, "Waktu terus berjalan saat halaman ditutup. Gunakan alamat dan profil browser yang sama untuk melanjutkan."),
         h("li", {}, "Pembahasan dan bobot tiap opsi terbuka setelah ujian selesai. Soal disusun sebagai latihan orisinal.")),
+      ranked && h("div", { class: "rank-opt" },
+        h("label", {}, ranked, "Siapkan skor untuk peringkat"),
+        h("p", {}, "Masuk melalui ", link("Akun", "#akun/" + pack.entry.id), " sebelum mulai. Server menerima jawaban untuk menghitung skor. Skor pribadi berlaku 90 hari setelah tenggat. Saat waktu habis, skor terakhir yang tersinkron akan dipakai."),
+        h("p", {}, "Setelah selesai, Anda bisa memilih untuk tetap pribadi, tampil anonim, atau memakai nama akun.")),
       h("div", { class: "actions" },
         previous && link("Lanjutkan sesi", `#percobaan/${previous.id}`, "button"),
         button("Mulai simulasi", startNew, "button primary")))));
@@ -262,10 +276,10 @@ function renderExam(focusKey) {
     h("div", { class: "exam-top panel" },
       h("div", {}, h("p", { class: "eyebrow" }, pack.entry.title),
         h("p", { class: "exam-count", "aria-live": "polite" }, `${answered} terjawab · ${blank} kosong · ${marked} ditandai`)),
+      h("div", { class: "timer" }, h("span", {}, "Sisa waktu"),
+        h("strong", { id: "timer", role: "timer", "aria-live": "off" }, formatClock(remaining(record)))),
       h("div", { class: "exam-actions" },
-        button("Peta soal", () => focusSection("#exam-map"), "button small mobile-map"),
-        h("div", { class: "timer" }, h("span", {}, "Sisa waktu"),
-          h("strong", { id: "timer", role: "timer", "aria-live": "off" }, formatClock(remaining(record)))),
+        button("Peta soal", () => focusSection("#exam-map"), "button mobile-map"),
         button("Selesaikan ujian", confirmFinish, "button primary"))),
     h("div", { class: "exam-grid" },
       h("section", { class: "panel question", "aria-labelledby": "question-title" },
@@ -280,14 +294,16 @@ function renderExam(focusKey) {
           h("legend", { class: "sr-only" }, "Pilih satu jawaban"),
           h("ul", { class: `options ${question.asset ? "figure-options" : ""}` },
             question.options.map((option, index) => examOption(option, index, currentAnswer)))),
-        h("p", { class: "response-status", role: "status" },
-          currentAnswer ? `Jawaban ${letter(question.options.findIndex((option) => option.id === currentAnswer))} tersimpan.` : "Belum dijawab."),
+        h("div", { class: "answer-status" },
+          h("p", { class: "response-status", role: "status" },
+            currentAnswer ? `Jawaban ${letter(question.options.findIndex((option) => option.id === currentAnswer))} tersimpan.` : "Belum dijawab."),
+          button("Hapus pilihan", () => change({ type: "answer", value: null }, "question"),
+            "button quiet small", { id: "clear-answer", disabled: !currentAnswer })),
+        config.catalog.online && record.rankedAttempt && h("p", { class: "rank-sync muted", role: "status" }, exam.syncStatus || "Sesi daring · Skor pribadi"),
         last && h("p", { class: "muted last-question" }, "Ini soal terakhir. Periksa peta soal atau tinjau ringkasan sebelum selesai."),
         h("div", { class: "exam-footer" },
           button("← Sebelumnya", () => change({ type: "position", value: record.position - 1 }, "question"),
             "button", { disabled: record.position === 0 }),
-          button("Hapus pilihan", () => change({ type: "answer", value: null }, "question"),
-            "button quiet", { id: "clear-answer", disabled: !currentAnswer }),
           last ? button("Tinjau sebelum selesai", confirmFinish, "button primary")
             : button("Berikutnya →", () => change({ type: "position", value: record.position + 1 }, "question"),
               "button primary"))),
@@ -315,6 +331,17 @@ function applyRecord(live, response, focus, announce = false) {
   }
 }
 
+async function syncScore(live) {
+  const record = live.record;
+  live.syncRevision = record.revision;
+  const saved = await saveProgress(live.pack, record).catch(() => false);
+  if (exam !== live || live.syncRevision !== record.revision) return;
+  live.syncStatus = saved ? "Sesi daring · Skor pribadi tersinkron" :
+    "Jawaban tersimpan di perangkat. Sinkronisasi skor tertunda. Periksa koneksi dan akun.";
+  const label = main.querySelector(".rank-sync");
+  if (label) label.textContent = live.syncStatus;
+}
+
 async function change(action, focus, expectedRevision = exam?.record.revision) {
   const live = exam;
   if (!live) return;
@@ -332,7 +359,11 @@ async function change(action, focus, expectedRevision = exam?.record.revision) {
   let committedRevision;
   try {
     const response = await store.update(live.record.id, live.pack, action, expectedRevision);
+    const sendScore = config.catalog.online && live.record.rankedAttempt && !response.stale && action.type === "answer" &&
+      response.record.status === "active";
+    if (sendScore) live.syncStatus = "Menyinkronkan skor pribadi…";
     applyRecord(live, response, focus);
+    if (sendScore && exam === live) void syncScore(live);
     if (!response.stale) committedRevision = response.record.revision;
   } catch (error) {
     if (exam === live) {
@@ -386,13 +417,13 @@ function signed(points) {
   return points > 0 ? `+${points}` : String(points);
 }
 
-function previousResult(record, records) {
+function previousResults(record, records) {
   const attempts = records.filter(candidate =>
     candidate.status === "finished" && candidate.packageId === record.packageId &&
     candidate.packageVersion === record.packageVersion && candidate.ruleVersion === record.ruleVersion)
     .sort((a, b) => a.finishedAt - b.finishedAt || a.startedAt - b.startedAt || a.id.localeCompare(b.id));
   const position = attempts.findIndex(candidate => candidate.id === record.id);
-  return position > 0 ? attempts[position - 1] : undefined;
+  return position > 0 ? attempts.slice(0, position) : [];
 }
 
 function describeSubtest(summary) {
@@ -405,11 +436,25 @@ function describeSubtest(summary) {
 
 function resultPage(pack, record) {
   const result = record.result;
+  let ranking;
+  if (config.catalog.online && pack.entry.access === "free") {
+    if (record.rankedAttempt) {
+      const { panel, close } = rankingPanel(pack, record);
+      closePage = close;
+      ranking = panel;
+    } else {
+      ranking = h("section", { class: "panel" }, h("h2", {}, "Peringkat latihan"),
+        h("p", {}, "Hasil ini tersimpan di perangkat. Untuk berbagi skor, pilih “Siapkan skor untuk peringkat” sebelum memulai sesi berikutnya."),
+        link("Lihat peringkat", "#peringkat", "button"));
+    }
+  }
+  const guide = loadStudyGuide(pack);
   const status = result.met
     ? "Memenuhi ambang batas simulasi kebutuhan umum"
     : "Belum memenuhi ambang batas simulasi kebutuhan umum";
   const { rows, subtests } = reviewData(pack.questions, record.answers, record.marked, pack.rule);
-  const earlier = previousResult(record, savedRecords().records);
+  const past = previousResults(record, savedRecords().records);
+  const earlier = past.at(-1);
   const list = h("div", { class: "review-list", id: "review-list" });
   const count = h("p", { class: "muted", role: "status", id: "review-count" });
   const subtestFilter = h("select", { id: "filter-subtest" }, h("option", { value: "" }, "Semua subtes"),
@@ -436,7 +481,7 @@ function resultPage(pack, record) {
         () => open(index - 1), "button small"),
       index + 1 < matches.length && button(`Soal ${matches[index + 1].number} berikutnya dalam filter →`,
         () => open(index + 1), "button small"),
-    ])) : [h("p", {}, "Tidak ada soal yang cocok dengan filter.")]));
+    ], guide)) : [h("p", {}, "Tidak ada soal yang cocok dengan filter.")]));
   }
   function updateTopics(selected = "") {
     const topics = subtestFilter.value
@@ -446,10 +491,10 @@ function resultPage(pack, record) {
       ...topics.map(topic => h("option", { value: topic }, topic)));
     topicFilter.value = topics.includes(selected) ? selected : "";
   }
-  function showReview(id, topic = "") {
+  function showReview(id, topic = "", answer = "") {
     subtestFilter.value = id;
     updateTopics(topic);
-    answerFilter.value = "";
+    answerFilter.value = answer;
     markedFilter.checked = false;
     update();
     focusSection("#review-title");
@@ -458,6 +503,27 @@ function resultPage(pack, record) {
   subtestFilter.addEventListener("change", () => { updateTopics(topicFilter.value); update(); });
   for (const filter of [topicFilter, answerFilter, markedFilter]) filter.addEventListener("change", update);
   updateTopics();
+
+  function trainingGoal() {
+    const closest = Object.entries(result.subtests).filter(([, sub]) => !sub.met)
+      .sort((a, b) => b[1].margin - a[1].margin)[0];
+    if (closest) {
+      const [id, sub] = closest;
+      const stats = subtests[id];
+      const filter = stats.incorrect ? "incorrect" : stats.weighted && stats.weights.slice(0, 4).some(Boolean) ? "weighted" : "blank";
+      const label = { incorrect: "jawaban salah", weighted: "jawaban berbobot 1–4", blank: "soal kosong" }[filter];
+      return h("div", { class: "notice training-goal" },
+        h("div", {}, h("strong", {}, "Target berikutnya"),
+          h("p", {}, `Tambah setidaknya ${-sub.margin} poin di ${id} untuk mencapai ambang ${sub.threshold}.`)),
+        button(`Ulas ${label} ${id}`, () => showReview(id, "", filter), "button"));
+    }
+    const best = past.reduce((value, item) => Math.max(value, item.result.total), result.total);
+    return h("div", { class: "notice training-goal" },
+      h("div", {}, h("strong", {}, "Target berikutnya"),
+        h("p", {}, best === result.max
+          ? "Rekor di perangkat ini sudah mencapai skor penuh. Coba pertahankan hasilnya saat berlatih lagi."
+          : `Rekor untuk versi ini adalah ${best} poin. Target latihan berikutnya adalah ${Math.min(best + 5, result.max)} poin.`)));
+  }
 
   const scoreTable = h("table", { class: "score-table" },
     h("caption", { class: "sr-only" }, "Skor dan ambang batas per subtes"),
@@ -477,9 +543,11 @@ function resultPage(pack, record) {
         `Perubahan dari percobaan selesai ${formatDate(earlier.finishedAt)} · Total ${signed(result.total - earlier.result.total)} poin`,
         Object.entries(result.subtests).map(([id, values]) =>
           earlier.result.subtests[id] && ` · ${id} ${signed(values.points - earlier.result.subtests[id].points)}`)),
-      h("div", { class: "actions" },
+      trainingGoal(),
+      h("div", { class: "actions result-actions" },
         link("Ulangi paket", `#paket/${pack.entry.id}`, "button primary"),
         link("Buka riwayat", "#riwayat", "button"))),
+    ranking,
     h("section", { class: "panel", "aria-labelledby": "topics-title" },
       h("h2", { id: "topics-title" }, "Ringkasan per submateri"),
       h("p", { class: "muted" }, "Pilih submateri untuk membuka soal terkait. Perhatikan jumlah soal saat menafsirkan hasil latihan."),
@@ -495,7 +563,7 @@ function resultPage(pack, record) {
         button(`Ulas ${id}`, () => showReview(id), "button small")))),
     h("section", { class: "panel", "aria-labelledby": "review-title" },
       reviewTitle,
-      h("p", { class: "muted" }, "Buka nomor untuk melihat pilihan, poin, dan alasannya. Bobot TKP disusun untuk latihan."),
+      h("p", { class: "muted" }, "Buka nomor untuk melihat cara menalar, tips, dan materi prasyarat. Bobot TKP disusun untuk latihan."),
       h("div", { class: "filters" },
         h("label", {}, "Subtes", subtestFilter),
         h("label", {}, "Submateri", topicFilter),
@@ -505,7 +573,7 @@ function resultPage(pack, record) {
   update();
 }
 
-function reviewQuestion({ question, number, answer, points, weighted, marked }, navigation) {
+function reviewQuestion({ question, number, answer, points, weighted, marked }, navigation, guide) {
   const picked = question.options.findIndex((option) => option.id === answer);
   const key = question.options.findIndex((option) => option.id === question.correctId);
   const response = picked < 0 ? "Kosong" : `Pilihan ${letter(picked)}`;
@@ -526,6 +594,7 @@ function reviewQuestion({ question, number, answer, points, weighted, marked }, 
       question.asset && figure(question.asset, question.topic === "Penalaran matriks" ? "matrix" : "strip"),
       h("p", { class: "notice" }, `Jawaban Anda · ${response}${weighted ? "" : ` · Kunci ${letter(key)}`} · ${points} poin${marked ? " · Ditandai" : ""}`),
       h("h3", {}, "Cara menalar"), h("p", {}, question.explanation),
+      studyNote(question, guide),
       comparison,
       h("ol", { class: "review-options", type: "A" }, question.options.map((option, position) =>
         h("li", {},
@@ -550,7 +619,8 @@ function exportRecord(id, raw) {
 function historyPage() {
   const { records, corrupt } = savedRecords();
   const restore = (key, raw, id) => dialog("Keluarkan catatan dari riwayat?", h("p", {},
-    "Unduh salinannya bila perlu. Tindakan ini menghapus satu catatan yang dipilih dari browser ini."), [
+    "Unduh salinannya bila perlu. Tindakan ini menghapus satu catatan yang dipilih dari browser ini.",
+    config.catalog.online && " Skor yang dibagikan tetap tampil sampai Anda menariknya dari menu Peringkat atau masa tayangnya habis."), [
     button("Batal", closeDialog),
     button("Unduh salinan", () => exportRecord(id, raw)),
     button("Keluarkan catatan", async () => {
@@ -578,7 +648,9 @@ function historyPage() {
               .map(([subtest, values]) => `${subtest} ${values.points}/${values.max}`).join(" · "))),
           h("div", { class: "actions" },
             link(finished ? "Buka hasil" : remaining(record) ? "Lanjutkan" : "Buka sesi", `#percobaan/${record.id}`, "button"),
-            button("Opsi catatan", () => restore(key, raw, record.id), "button quiet small",
+            config.catalog.online && record.rankedAttempt && finished &&
+              link("Peringkat", `#peringkat/${record.packageId}/${record.packageVersion}`, "button"),
+            button("Opsi catatan", () => restore(key, raw, record.id), "button quiet",
               { "aria-label": `Opsi catatan ${title}, ${formatDate(record.startedAt)}` })));
       })) : h("p", {}, "Belum ada percobaan tersimpan."),
       corrupt.length > 0 && h("section", { class: "recovery" }, h("h2", {}, "Catatan tidak terbaca"),
@@ -592,11 +664,11 @@ function historyPage() {
 async function renderRoute() {
   const current = ++routeRevision;
   closeDialog();
-  closeAccount?.();
-  closeAccount = undefined;
+  closePage?.();
+  closePage = undefined;
   exam = null;
   window.scrollTo(0, 0);
-  const [route, id] = location.hash.slice(1).split("/");
+  const [route, id, version] = location.hash.slice(1).split("/");
   try {
     if (route === "paket") {
       const entry = config.catalog.packages.find((item) => item.id === id);
@@ -614,12 +686,14 @@ async function renderRoute() {
       else {
         exam = { pack, record: resolved };
         renderExam("question");
+        if (resolved.rankedAttempt && config.catalog.online && resolved.revision) void syncScore(exam);
         tick();
       }
     } else if (route === "riwayat") historyPage();
-    else if (route === "akun" && config.catalog.online === true) {
-      const { page, close } = accountPage();
-      closeAccount = close;
+    else if (["akun", "peringkat"].includes(route) && config.catalog.online === true) {
+      const entry = config.catalog.packages.find(item => item.id === id && item.status === "active" && item.access === "free");
+      const { page, close } = route === "akun" ? accountPage(entry) : rankingPage(config.catalog, id, version);
+      closePage = close;
       setContent(page);
     }
     else home();
@@ -635,6 +709,10 @@ try {
   config = await setup();
   store = sessionStore();
   document.querySelector("#account-link").hidden = config.catalog.online !== true;
+  document.querySelector("#ranking-link").hidden = config.catalog.online !== true;
+  window.addEventListener("online", () => {
+    if (exam?.record.rankedAttempt && config.catalog.online) void syncScore(exam);
+  });
   window.addEventListener("hashchange", renderRoute);
   window.addEventListener("pageshow", () => sync());
   window.addEventListener("focus", () => sync());

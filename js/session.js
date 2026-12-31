@@ -17,6 +17,7 @@ function isResult(value) {
 function parseRecord(raw, id) {
   const record = JSON.parse(raw);
   if (!isMap(record) || record.id !== id || !uuid.test(id) ||
+      (record.rankedAttempt !== undefined && (typeof record.rankedAttempt !== "string" || !uuid.test(record.rankedAttempt))) ||
       !["packageId", "packageVersion", "ruleVersion"].every((key) => typeof record[key] === "string") ||
       !["startedAt", "deadline", "revision", "position"].every((key) => Number.isSafeInteger(record[key])) ||
       record.deadline <= record.startedAt || record.revision < 0 || record.position < 0 ||
@@ -94,11 +95,12 @@ export function sessionStore({
     return record;
   }
 
-  function start(pack) {
+  function start(pack, online) {
     return atomic(() => {
-      const startedAt = now();
+      const startedAt = online?.startedAt ?? now();
       return write({
         id: newId(), packageId: pack.entry.id, packageVersion: pack.version, ruleVersion: pack.ruleVersion,
+        ...(online && { rankedAttempt: online.attempt }),
         startedAt, deadline: startedAt + pack.rule.durationMinutes * 60_000,
         status: "active", revision: 0, position: 0, answers: {}, marked: {},
       });
